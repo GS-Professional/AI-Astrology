@@ -1,0 +1,10 @@
+.venv/
+workspace/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Keep local reference texts and research downloads out of the public checkout.
+/references/*.md
+/research/
+/uploads/

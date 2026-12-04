@@ -1,0 +1,2733 @@
+{
+  "fixture_id": "anon_mangaluru_1990",
+  "description": "Anonymized reference fixture from verified PyJHora 48e57d29b47a3143519910a24866758116467485 build (1990-05-15 10:30, 12.9141N 74.856E, UTC+05:30, ref 2026-11-18).",
+  "engine_baseline": {
+    "pyjhora_commit": "48e57d29b47a3143519910a24866758116467485",
+    "pyjhora_version": "5.0",
+    "pyswisseph": "2.10.3.2",
+    "ayanamsa": "LAHIRI",
+    "nodes": "True",
+    "houses": "whole-sign",
+    "dasha_year_days": 365.25493
+  },
+  "birth": {
+    "name": "Fixture Native",
+    "date": "1990-05-15",
+    "time": "10:30:00",
+    "local_datetime": "1990-05-15 10:30:00",
+    "utc_datetime": "1990-05-15T05:00:00+00:00",
+    "place": "Mangaluru (synthetic fixture)",
+    "latitude": 12.9141,
+    "longitude": 74.856,
+    "utc_offset_hours": 5.5,
+    "iana_timezone": "Asia/Kolkata",
+    "timezone_source": "explicit_offset_at_birth",
+    "gender": "unspecified",
+    "time_accuracy": "stated"
+  },
+  "expected_invariants": {
+    "lagna_sign": "Cancer",
+    "lagna_longitude": 91.8797,
+    "d1_mercury_sign": "Aries",
+    "d1_mercury_sign_index": 0,
+    "d1_mercury_house": 10,
+    "d1_mercury_degree": 14.3245,
+    "d1_mercury_retrograde": true,
+    "d1_mercury_sun_separation_deg": 16.0702,
+    "d1_mercury_retro_orb_deg": 12.0,
+    "d1_mercury_combust_authoritative": false,
+    "d1_mercury_combust_legacy_library": true,
+    "d9_mercury_sign": "Leo",
+    "d9_mercury_degree": 8.92,
+    "d9_mercury_legacy_inline_degree": 14.3245,
+    "d10_lagna_minus_5m": "Pisces",
+    "d10_lagna_plus_5m": "Aries",
+    "rahu_md_end_sidereal": "2029-12-12 03:41",
+    "rahu_sun_ad": [
+      "2026-06-30 02:29",
+      "2027-05-23 17:19"
+    ],
+    "narayana_taurus_end_sidereal": "2033-05-15 09:35",
+    "feb_2027_fine_calendar_rows": 9
+  },
+  "chart_excerpt": {
+    "__meta__": {
+      "schema_version": 1,
+      "engine": "PyJHora",
+      "engine_version": "5.0",
+      "calculation_version": 3,
+      "pyjhora_commit": "48e57d29b47a3143519910a24866758116467485",
+      "method": "Drik sidereal",
+      "ayanamsa": "LAHIRI",
+      "nodes": "True",
+      "houses": "whole-sign from Ascendant",
+      "query_profile": null,
+      "birth": {
+        "name": "Fixture Native",
+        "date": "1990-05-15",
+        "time": "10:30:00",
+        "lat": 12.9141,
+        "lon": 74.856,
+        "tz": 5.5,
+        "place": "Explicit coordinates",
+        "iana_timezone": null,
+        "utc_datetime": "1990-05-15T05:00:00+00:00"
+      },
+      "place_resolved": {
+        "name": "Explicit coordinates",
+        "lat": 12.9141,
+        "lon": 74.856,
+        "tz": 5.5,
+        "source": "explicit_offset_at_birth"
+      },
+      "native_gender": "unspecified",
+      "birth_time_accuracy": "stated",
+      "now_reference_date": "2026-11-18",
+      "dasha_year_duration": "library default (TRUE_SIDEREAL_YEAR)",
+      "serialization_masked_count": 0,
+      "sections_computed": [
+        "aayu",
+        "all_dashas",
+        "alt_engines",
+        "applicability",
+        "arudhas",
+        "ashtakavarga",
+        "ashtakavarga_deep",
+        "avakahada",
+        "chakras",
+        "charts_extras",
+        "core",
+        "dasha",
+        "dasha_decoded",
+        "doshas",
+        "eclipses",
+        "fine_dasha",
+        "hijri",
+        "house_systems",
+        "house_vars",
+        "karakas",
+        "muhurta",
+        "narayana",
+        "panchanga",
+        "planet_flags",
+        "prediction",
+        "progressions",
+        "raja_yogas",
+        "rasi_dasha",
+        "remedies",
+        "running_dashas",
+        "sahams",
+        "special",
+        "sphutas",
+        "strength_full",
+        "strengths",
+        "tajaka",
+        "tajaka_deep",
+        "transits",
+        "varga_transits",
+        "vargas",
+        "vargas_all",
+        "verdicts",
+        "vratha",
+        "yogas",
+        "yogas_all"
+      ]
+    },
+    "core": {
+      "lagna": {
+        "sign_index": 3,
+        "sign": "Cancer",
+        "sankrit": "Karka",
+        "longitude": 91.8797,
+        "nakshatra": "Punarvasu",
+        "nakshatra_pada": 4,
+        "nakshatra_lord": "Jupiter",
+        "navamsa_sign_index": 3,
+        "navamsa_sign": "Cancer",
+        "pushkara_bhaga": {
+          "degree_standard_table": 7.0,
+          "distance_from_standard_deg": -5.1203,
+          "in_pushkara_bhaga_orb_1deg": false,
+          "degree_jathaka_paarijaatha_table": 8.0,
+          "distance_from_jathaka_paarijaatha_deg": -6.1203,
+          "in_pushkara_bhaga_jathaka_paarijaatha_orb_1deg": false,
+          "in_library_membership_band": false
+        },
+        "kp": {
+          "kp_sub_number": 65,
+          "sign": "Cancer",
+          "nakshatra": "Punarvasu",
+          "sub_start_degree_in_sign": 1.3333,
+          "sub_end_degree_in_sign": 3.3333,
+          "sign_lord": "Moon",
+          "star_lord": "Jupiter",
+          "sub_lord": "Rahu",
+          "source": "utils.get_KP_details_from_planet_longitude (KP-249 table)"
+        },
+        "library_navamsa": {
+          "sign_index": 3,
+          "sign": "Cancer",
+          "degree_in_navamsa": 1.8797,
+          "source": "drik.navamsa_from_long"
+        }
+      },
+      "planets": [
+        {
+          "name": "Sun",
+          "sign_index": 1,
+          "sign": "Taurus",
+          "sankrit": "Vrishabha",
+          "degree": 0.3947,
+          "longitude": 30.3947,
+          "house": 11,
+          "dignity": "In_other_sign",
+          "nakshatra": "Krittika",
+          "nakshatra_pada": 2,
+          "nakshatra_lord": "Sun",
+          "navamsa_sign_index": 9,
+          "navamsa_sign": "Capricorn",
+          "absolute_longitude": 30.3947,
+          "is_retrograde": false,
+          "is_combust": false,
+          "angular_distance_from_sun": 0.0,
+          "library_navamsa": {
+            "sign_index": 9,
+            "sign": "Capricorn",
+            "degree_in_navamsa": 0.3947,
+            "source": "drik.navamsa_from_long"
+          },
+          "library_is_combust": false
+        },
+        {
+          "name": "Moon",
+          "sign_index": 8,
+          "sign": "Sagittarius",
+          "sankrit": "Dhanu",
+          "degree": 29.8426,
+          "longitude": 269.8426,
+          "house": 6,
+          "dignity": "In_other_sign",
+          "nakshatra": "Uttara Ashadha",
+          "nakshatra_pada": 1,
+          "nakshatra_lord": "Sun",
+          "navamsa_sign_index": 8,
+          "navamsa_sign": "Sagittarius",
+          "absolute_longitude": 269.8426,
+          "is_retrograde": false,
+          "is_combust": false,
+          "angular_distance_from_sun": 120.5521,
+          "library_navamsa": {
+            "sign_index": 8,
+            "sign": "Sagittarius",
+            "degree_in_navamsa": 29.8426,
+            "source": "drik.navamsa_from_long"
+          },
+          "library_is_combust": false
+        },
+        {
+          "name": "Mars",
+          "sign_index": 10,
+          "sign": "Aquarius",
+          "sankrit": "Kumbha",
+          "degree": 24.3977,
+          "longitude": 324.3977,
+          "house": 8,
+          "dignity": "In_other_sign",
+          "nakshatra": "Purva Bhadrapada",
+          "nakshatra_pada": 2,
+          "nakshatra_lord": "Jupiter",
+          "navamsa_sign_index": 1,
+          "navamsa_sign": "Taurus",
+          "absolute_longitude": 324.3977,
+          "is_retrograde": false,
+          "is_combust": false,
+          "angular_distance_from_sun": 65.997,
+          "library_navamsa": {
+            "sign_index": 1,
+            "sign": "Taurus",
+            "degree_in_navamsa": 24.3977,
+            "source": "drik.navamsa_from_long"
+          },
+          "library_is_combust": false
+        },
+        {
+          "name": "Mercury",
+          "sign_index": 0,
+          "sign": "Aries",
+          "sankrit": "Mesha",
+          "degree": 14.3245,
+          "longitude": 14.3245,
+          "house": 10,
+          "dignity": "In_other_sign",
+          "nakshatra": "Bharani",
+          "nakshatra_pada": 1,
+          "nakshatra_lord": "Venus",
+          "navamsa_sign_index": 4,
+          "navamsa_sign": "Leo",
+          "absolute_longitude": 14.3245,
+          "is_retrograde": true,
+          "is_combust": false,
+          "angular_distance_from_sun": 16.0702,
+          "library_navamsa": {
+            "sign_index": 4,
+            "sign": "Leo",
+            "degree_in_navamsa": 14.3245,
+            "source": "drik.navamsa_from_long"
+          },
+          "library_is_combust": true
+        },
+        {
+          "name": "Jupiter",
+          "sign_index": 2,
+          "sign": "Gemini",
+          "sankrit": "Mithuna",
+          "degree": 15.7672,
+          "longitude": 75.7672,
+          "house": 12,
+          "dignity": "In_other_sign",
+          "nakshatra": "Ardra",
+          "nakshatra_pada": 3,
+          "nakshatra_lord": "Rahu",
+          "navamsa_sign_index": 10,
+          "navamsa_sign": "Aquarius",
+          "absolute_longitude": 75.7672,
+          "is_retrograde": false,
+          "is_combust": false,
+          "angular_distance_from_sun": 45.3725,
+          "library_navamsa": {
+            "sign_index": 10,
+            "sign": "Aquarius",
+            "degree_in_navamsa": 15.7672,
+            "source": "drik.navamsa_from_long"
+          },
+          "library_is_combust": false
+        },
+        {
+          "name": "Venus",
+          "sign_index": 11,
+          "sign": "Pisces",
+          "sankrit": "Meena",
+          "degree": 18.7667,
+          "longitude": 348.7667,
+          "house": 9,
+          "dignity": "Exalted",
+          "nakshatra": "Revati",
+          "nakshatra_pada": 1,
+          "nakshatra_lord": "Mercury",
+          "navamsa_sign_index": 8,
+          "navamsa_sign": "Sagittarius",
+          "absolute_longitude": 348.7667,
+          "is_retrograde": false,
+          "is_combust": false,
+          "angular_distance_from_sun": 41.628,
+          "library_navamsa": {
+            "sign_index": 8,
+            "sign": "Sagittarius",
+            "degree_in_navamsa": 18.7667,
+            "source": "drik.navamsa_from_long"
+          },
+          "library_is_combust": false
+        },
+        {
+          "name": "Saturn",
+          "sign_index": 9,
+          "sign": "Capricorn",
+          "sankrit": "Makara",
+          "degree": 1.5276,
+          "longitude": 271.5276,
+          "house": 7,
+          "dignity": "Own_sign",
+          "nakshatra": "Uttara Ashadha",
+          "nakshatra_pada": 2,
+          "nakshatra_lord": "Sun",
+          "navamsa_sign_index": 9,
+          "navamsa_sign": "Capricorn",
+          "absolute_longitude": 271.5276,
+          "is_retrograde": true,
+          "is_combust": false,
+          "angular_distance_from_sun": 118.8671,
+          "library_navamsa": {
+            "sign_index": 9,
+            "sign": "Capricorn",
+            "degree_in_navamsa": 1.5276,
+            "source": "drik.navamsa_from_long"
+          },
+          "library_is_combust": false
+        },
+        {
+          "name": "Rahu",
+          "sign_index": 9,
+          "sign": "Capricorn",
+          "sankrit": "Makara",
+          "degree": 16.5402,
+          "longitude": 286.5402,
+          "house": 7,
+          "dignity": "In_other_sign",
+          "nakshatra": "Shravana",
+          "nakshatra_pada": 2,
+          "nakshatra_lord": "Moon",
+          "navamsa_sign_index": 1,
+          "navamsa_sign": "Taurus",
+          "absolute_longitude": 286.5402,
+          "is_retrograde": true,
+          "is_combust": false,
+          "angular_distance_from_sun": 103.8545,
+          "library_navamsa": {
+            "sign_index": 1,
+            "sign": "Taurus",
+            "degree_in_navamsa": 16.5402,
+            "source": "drik.navamsa_from_long"
+          },
+          "library_is_combust": false
+        },
+        {
+          "name": "Ketu",
+          "sign_index": 3,
+          "sign": "Cancer",
+          "sankrit": "Karka",
+          "degree": 16.5402,
+          "longitude": 106.5402,
+          "house": 1,
+          "dignity": "In_other_sign",
+          "nakshatra": "Pushya",
+          "nakshatra_pada": 4,
+          "nakshatra_lord": "Saturn",
+          "navamsa_sign_index": 7,
+          "navamsa_sign": "Scorpio",
+          "absolute_longitude": 106.5402,
+          "is_retrograde": true,
+          "is_combust": false,
+          "angular_distance_from_sun": 76.1455,
+          "library_navamsa": {
+            "sign_index": 7,
+            "sign": "Scorpio",
+            "degree_in_navamsa": 16.5402,
+            "source": "drik.navamsa_from_long"
+          },
+          "library_is_combust": false
+        }
+      ],
+      "houses": [
+        {
+          "house": 1,
+          "sign_index": 3,
+          "sign": "Cancer",
+          "sign_lord": "Moon",
+          "planets_in_house": [
+            "Ketu"
+          ]
+        },
+        {
+          "house": 2,
+          "sign_index": 4,
+          "sign": "Leo",
+          "sign_lord": "Sun",
+          "planets_in_house": []
+        },
+        {
+          "house": 3,
+          "sign_index": 5,
+          "sign": "Virgo",
+          "sign_lord": "Mercury",
+          "planets_in_house": []
+        },
+        {
+          "house": 4,
+          "sign_index": 6,
+          "sign": "Libra",
+          "sign_lord": "Venus",
+          "planets_in_house": []
+        },
+        {
+          "house": 5,
+          "sign_index": 7,
+          "sign": "Scorpio",
+          "sign_lord": "Mars",
+          "planets_in_house": []
+        },
+        {
+          "house": 6,
+          "sign_index": 8,
+          "sign": "Sagittarius",
+          "sign_lord": "Jupiter",
+          "planets_in_house": [
+            "Moon"
+          ]
+        },
+        {
+          "house": 7,
+          "sign_index": 9,
+          "sign": "Capricorn",
+          "sign_lord": "Saturn",
+          "planets_in_house": [
+            "Saturn",
+            "Rahu"
+          ]
+        },
+        {
+          "house": 8,
+          "sign_index": 10,
+          "sign": "Aquarius",
+          "sign_lord": "Saturn",
+          "planets_in_house": [
+            "Mars"
+          ]
+        },
+        {
+          "house": 9,
+          "sign_index": 11,
+          "sign": "Pisces",
+          "sign_lord": "Jupiter",
+          "planets_in_house": [
+            "Venus"
+          ]
+        },
+        {
+          "house": 10,
+          "sign_index": 0,
+          "sign": "Aries",
+          "sign_lord": "Mars",
+          "planets_in_house": [
+            "Mercury"
+          ]
+        },
+        {
+          "house": 11,
+          "sign_index": 1,
+          "sign": "Taurus",
+          "sign_lord": "Venus",
+          "planets_in_house": [
+            "Sun"
+          ]
+        },
+        {
+          "house": 12,
+          "sign_index": 2,
+          "sign": "Gemini",
+          "sign_lord": "Mercury",
+          "planets_in_house": [
+            "Jupiter"
+          ]
+        }
+      ]
+    },
+    "planet_flags": {
+      "retrograde": [
+        "Mercury",
+        "Saturn",
+        "Rahu",
+        "Ketu"
+      ],
+      "combust": [],
+      "library_combust": [
+        "Mercury"
+      ],
+      "combustion_detail": {
+        "Moon": {
+          "angular_distance_from_sun": 120.5521,
+          "is_retrograde": false,
+          "standard_orb_deg": 12.0,
+          "orb_variant": "standard",
+          "combust_per_standard_orb": false,
+          "cazimi_within_17_arcmin": false,
+          "library_is_combust": false,
+          "library_vs_standard_mismatch": false
+        },
+        "Mars": {
+          "angular_distance_from_sun": 65.997,
+          "is_retrograde": false,
+          "standard_orb_deg": 17.0,
+          "orb_variant": "standard",
+          "combust_per_standard_orb": false,
+          "cazimi_within_17_arcmin": false,
+          "library_is_combust": false,
+          "library_vs_standard_mismatch": false
+        },
+        "Mercury": {
+          "angular_distance_from_sun": 16.0702,
+          "is_retrograde": true,
+          "standard_orb_deg": 12.0,
+          "orb_variant": "retrograde-reduced",
+          "combust_per_standard_orb": false,
+          "cazimi_within_17_arcmin": false,
+          "library_is_combust": true,
+          "library_vs_standard_mismatch": true
+        },
+        "Jupiter": {
+          "angular_distance_from_sun": 45.3725,
+          "is_retrograde": false,
+          "standard_orb_deg": 11.0,
+          "orb_variant": "standard",
+          "combust_per_standard_orb": false,
+          "cazimi_within_17_arcmin": false,
+          "library_is_combust": false,
+          "library_vs_standard_mismatch": false
+        },
+        "Venus": {
+          "angular_distance_from_sun": 41.628,
+          "is_retrograde": false,
+          "standard_orb_deg": 10.0,
+          "orb_variant": "standard",
+          "combust_per_standard_orb": false,
+          "cazimi_within_17_arcmin": false,
+          "library_is_combust": false,
+          "library_vs_standard_mismatch": false
+        },
+        "Saturn": {
+          "angular_distance_from_sun": 118.8671,
+          "is_retrograde": true,
+          "standard_orb_deg": 15.0,
+          "orb_variant": "standard",
+          "combust_per_standard_orb": false,
+          "cazimi_within_17_arcmin": false,
+          "library_is_combust": false,
+          "library_vs_standard_mismatch": false
+        },
+        "Sun": {
+          "evaluated": false,
+          "note": "the Sun is the combustion reference body"
+        },
+        "Rahu": {
+          "evaluated": false,
+          "note": "the nodes are not classically evaluated for combustion"
+        },
+        "Ketu": {
+          "evaluated": false,
+          "note": "the nodes are not classically evaluated for combustion"
+        }
+      }
+    },
+    "house_vars": {
+      "yogakaraka": [
+        "Moon"
+      ],
+      "marakas": [
+        "Sun",
+        "Saturn",
+        "Rahu"
+      ]
+    },
+    "karakas": {
+      "chara_karaka_scheme": "8-karaka (Rahu included, Ketu excluded)",
+      "chara_karaka_roles": {
+        "Moon": "Atmakaraka",
+        "Mars": "Amatyakaraka",
+        "Venus": "Bhratrikaraka",
+        "Jupiter": "Matrikaraka",
+        "Mercury": "Pitrikaraka",
+        "Rahu": "Putrakaraka",
+        "Saturn": "Gnatikaraka",
+        "Sun": "Darakaraka"
+      },
+      "atmakaraka": "Moon",
+      "amatyakaraka": "Mars",
+      "darakaraka": "Sun"
+    },
+    "vargas": {
+      "D9": {
+        "lagna_sign": "Cancer",
+        "planets": {
+          "Sun": {
+            "sign": "Capricorn",
+            "degree": 3.552,
+            "house": 7
+          },
+          "Moon": {
+            "sign": "Sagittarius",
+            "degree": 28.584,
+            "house": 6
+          },
+          "Mars": {
+            "sign": "Taurus",
+            "degree": 9.579,
+            "house": 11
+          },
+          "Mercury": {
+            "sign": "Leo",
+            "degree": 8.92,
+            "house": 2
+          },
+          "Jupiter": {
+            "sign": "Aquarius",
+            "degree": 21.905,
+            "house": 8
+          },
+          "Venus": {
+            "sign": "Sagittarius",
+            "degree": 18.901,
+            "house": 6
+          },
+          "Saturn": {
+            "sign": "Capricorn",
+            "degree": 13.748,
+            "house": 7
+          },
+          "Rahu": {
+            "sign": "Taurus",
+            "degree": 28.862,
+            "house": 11
+          },
+          "Ketu": {
+            "sign": "Scorpio",
+            "degree": 28.862,
+            "house": 5
+          }
+        },
+        "lagna": {
+          "sign": "Cancer",
+          "sign_index": 3,
+          "degree": 16.918,
+          "longitude": 106.918
+        },
+        "nodes": {
+          "Rahu": {
+            "sign": "Taurus",
+            "degree": 28.862,
+            "house": 11
+          },
+          "Ketu": {
+            "sign": "Scorpio",
+            "degree": 28.862,
+            "house": 5
+          }
+        },
+        "bodies": "Lagna + 9 grahas (Sun..Saturn, Rahu, Ketu). PyJHora's divisional_chart exposes THIS exact set; at varga level it does not compute house cusps or any further non-planet point."
+      },
+      "D10": {
+        "lagna_sign": "Pisces",
+        "planets": {
+          "Sun": {
+            "sign": "Capricorn",
+            "degree": 3.947,
+            "house": 11
+          },
+          "Moon": {
+            "sign": "Virgo",
+            "degree": 28.426,
+            "house": 7
+          },
+          "Mars": {
+            "sign": "Libra",
+            "degree": 3.977,
+            "house": 8
+          },
+          "Mercury": {
+            "sign": "Leo",
+            "degree": 23.245,
+            "house": 6
+          },
+          "Jupiter": {
+            "sign": "Scorpio",
+            "degree": 7.672,
+            "house": 9
+          },
+          "Venus": {
+            "sign": "Taurus",
+            "degree": 7.667,
+            "house": 3
+          },
+          "Saturn": {
+            "sign": "Virgo",
+            "degree": 15.276,
+            "house": 7
+          },
+          "Rahu": {
+            "sign": "Aquarius",
+            "degree": 15.402,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Leo",
+            "degree": 15.402,
+            "house": 6
+          }
+        },
+        "lagna": {
+          "sign": "Pisces",
+          "sign_index": 11,
+          "degree": 18.797,
+          "longitude": 348.797
+        },
+        "nodes": {
+          "Rahu": {
+            "sign": "Aquarius",
+            "degree": 15.402,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Leo",
+            "degree": 15.402,
+            "house": 6
+          }
+        },
+        "bodies": "Lagna + 9 grahas (Sun..Saturn, Rahu, Ketu). PyJHora's divisional_chart exposes THIS exact set; at varga level it does not compute house cusps or any further non-planet point."
+      },
+      "D7": {
+        "lagna_sign": "Capricorn",
+        "planets": {
+          "Sun": {
+            "sign": "Scorpio",
+            "degree": 2.763,
+            "house": 11
+          },
+          "Moon": {
+            "sign": "Gemini",
+            "degree": 28.898,
+            "house": 6
+          },
+          "Mars": {
+            "sign": "Cancer",
+            "degree": 20.784,
+            "house": 7
+          },
+          "Mercury": {
+            "sign": "Cancer",
+            "degree": 10.271,
+            "house": 7
+          },
+          "Jupiter": {
+            "sign": "Virgo",
+            "degree": 20.371,
+            "house": 9
+          },
+          "Venus": {
+            "sign": "Capricorn",
+            "degree": 11.367,
+            "house": 1
+          },
+          "Saturn": {
+            "sign": "Cancer",
+            "degree": 10.693,
+            "house": 7
+          },
+          "Rahu": {
+            "sign": "Libra",
+            "degree": 25.781,
+            "house": 10
+          },
+          "Ketu": {
+            "sign": "Aries",
+            "degree": 25.781,
+            "house": 4
+          }
+        },
+        "lagna": {
+          "sign": "Capricorn",
+          "sign_index": 9,
+          "degree": 13.158,
+          "longitude": 283.158
+        },
+        "nodes": {
+          "Rahu": {
+            "sign": "Libra",
+            "degree": 25.781,
+            "house": 10
+          },
+          "Ketu": {
+            "sign": "Aries",
+            "degree": 25.781,
+            "house": 4
+          }
+        },
+        "bodies": "Lagna + 9 grahas (Sun..Saturn, Rahu, Ketu). PyJHora's divisional_chart exposes THIS exact set; at varga level it does not compute house cusps or any further non-planet point."
+      },
+      "D2": {
+        "lagna_sign": "Scorpio",
+        "planets": {
+          "Sun": {
+            "sign": "Cancer",
+            "degree": 29.211,
+            "house": 9
+          },
+          "Moon": {
+            "sign": "Virgo",
+            "degree": 29.685,
+            "house": 11
+          },
+          "Mars": {
+            "sign": "Capricorn",
+            "degree": 18.795,
+            "house": 3
+          },
+          "Mercury": {
+            "sign": "Aries",
+            "degree": 28.649,
+            "house": 6
+          },
+          "Jupiter": {
+            "sign": "Virgo",
+            "degree": 1.534,
+            "house": 11
+          },
+          "Venus": {
+            "sign": "Aquarius",
+            "degree": 22.467,
+            "house": 4
+          },
+          "Saturn": {
+            "sign": "Scorpio",
+            "degree": 26.945,
+            "house": 1
+          },
+          "Rahu": {
+            "sign": "Libra",
+            "degree": 26.92,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Libra",
+            "degree": 26.92,
+            "house": 12
+          }
+        },
+        "lagna": {
+          "sign": "Scorpio",
+          "sign_index": 7,
+          "degree": 26.241,
+          "longitude": 236.241
+        },
+        "nodes": {
+          "Rahu": {
+            "sign": "Libra",
+            "degree": 26.92,
+            "house": 12
+          },
+          "Ketu": {
+            "sign": "Libra",
+            "degree": 26.92,
+            "house": 12
+          }
+        },
+        "bodies": "Lagna + 9 grahas (Sun..Saturn, Rahu, Ketu). PyJHora's divisional_chart exposes THIS exact set; at varga level it does not compute house cusps or any further non-planet point."
+      }
+    },
+    "strengths": {
+      "shad_bala_summary": {
+        "components_by_planet": {
+          "sthana_bala": {
+            "Sun": 160.08,
+            "Moon": 131.45,
+            "Mars": 223.7,
+            "Mercury": 244.15,
+            "Jupiter": 192.34,
+            "Venus": 199.76,
+            "Saturn": 253.66
+          },
+          "kaala_bala": {
+            "Sun": 198.55,
+            "Moon": 42.47,
+            "Mars": 88.92,
+            "Mercury": 187.94,
+            "Jupiter": 249.64,
+            "Venus": 153.79,
+            "Saturn": 106.91
+          },
+          "dig_bala": {
+            "Sun": 50.07,
+            "Moon": 89.75,
+            "Mars": 47.93,
+            "Mercury": 85.85,
+            "Jupiter": 65.37,
+            "Venus": 116.06,
+            "Saturn": 59.88
+          },
+          "cheshta_bala": {
+            "Sun": 0.0,
+            "Moon": 0.0,
+            "Mars": 91.71,
+            "Mercury": 73.98,
+            "Jupiter": 16.24,
+            "Venus": 31.99,
+            "Saturn": 79.98
+          },
+          "naisargika_bala": {
+            "Sun": 60.0,
+            "Moon": 51.43,
+            "Mars": 17.14,
+            "Mercury": 25.71,
+            "Jupiter": 34.29,
+            "Venus": 42.86,
+            "Saturn": 8.57
+          },
+          "drik_bala": {
+            "Sun": -18.8,
+            "Moon": 13.59,
+            "Mars": 7.24,
+            "Mercury": -21.4,
+            "Jupiter": -14.72,
+            "Venus": -24.41,
+            "Saturn": 13.18
+          }
+        },
+        "total_points_by_planet": {
+          "Sun": 449.9,
+          "Moon": 328.69,
+          "Mars": 476.64,
+          "Mercury": 596.23,
+          "Jupiter": 543.16,
+          "Venus": 520.05,
+          "Saturn": 522.18
+        },
+        "total_rupas_by_planet": {
+          "Sun": 7.5,
+          "Moon": 5.48,
+          "Mars": 7.94,
+          "Mercury": 9.94,
+          "Jupiter": 9.05,
+          "Venus": 8.67,
+          "Saturn": 8.7
+        },
+        "required_minimum_rupas_by_planet": {
+          "Sun": 5.0,
+          "Moon": 6.0,
+          "Mars": 5.0,
+          "Mercury": 7.0,
+          "Jupiter": 6.5,
+          "Venus": 5.5,
+          "Saturn": 5.0
+        },
+        "strength_ratio_by_planet": {
+          "Sun": 1.5,
+          "Moon": 0.91,
+          "Mars": 1.59,
+          "Mercury": 1.42,
+          "Jupiter": 1.39,
+          "Venus": 1.58,
+          "Saturn": 1.74
+        },
+        "meets_required_minimum": {
+          "Sun": true,
+          "Moon": false,
+          "Mars": true,
+          "Mercury": true,
+          "Jupiter": true,
+          "Venus": true,
+          "Saturn": true
+        },
+        "__note__": "Decoded from the library's own 9-row shad_bala() return [sthana, kaala, dig, cheshta, naisargika, drik, total_points, total_rupas, strength_ratio]; every row is Sun..Saturn order. strength_ratio = total rupas / required minimum (const.shad_bala_factors \u2014 the library's BPHS minimums: Sun 5, Moon 6, Mars 5, Mercury 7, Jupiter 6.5, Venus 5.5, Saturn 5 rupas; 1 rupa = 60 virupas/shashtiamsas). DISPUTE DISCLOSED: popularly cited BPHS tables give the Sun minimum as 6.5 rupas (390 virupas) instead of 5 (300); the library's table is reported as primary and the variant noted \u2014 under the variant the Sun's ratio scales by 5/6.5. drik_bala is legitimately NEGATIVE under malefic aspect pressure. meets_required_minimum uses the library ratio (>= 1.0). The compact and detailed strength sections share this decoder and therefore expose identical values."
+      }
+    },
+    "doshas": {
+      "manglik": {
+        "present": true,
+        "present_before_exceptions": true,
+        "exceptions_applied": true,
+        "exception_indices": [
+          1,
+          7,
+          15
+        ],
+        "note": "reference = lagna, 2nd house included (South-Indian convention); library-exact semantics (correction): 'present' is the house-rule verdict from the apply_exceptions=True call \u2014 the library REPORTS BV Raman cancellations ALONGSIDE the verdict ('exceptions_applied'/'exception_indices') WITHOUT flipping the boolean; 'present_before_exceptions' is the raw-call verdict (identical by library design). see manglik_multi_reference for the Moon/Venus frames."
+      },
+      "manglik_multi_reference": {
+        "from_lagna": {
+          "reference": "Lagna",
+          "mars_house_from_reference": 8,
+          "present": true,
+          "present_before_exceptions": true,
+          "exceptions_applied": true,
+          "exception_indices": [
+            1,
+            7,
+            15
+          ],
+          "present_with_lagna_house_raw": true
+        },
+        "from_moon": {
+          "reference": "Moon",
+          "mars_house_from_reference": 3,
+          "present": false,
+          "present_before_exceptions": false,
+          "exceptions_applied": false,
+          "exception_indices": [],
+          "present_with_lagna_house_raw": false
+        },
+        "from_venus": {
+          "reference": "Venus",
+          "mars_house_from_reference": 12,
+          "present": true,
+          "present_before_exceptions": true,
+          "exceptions_applied": true,
+          "exception_indices": [
+            1,
+            7,
+            15
+          ],
+          "present_with_lagna_house_raw": true
+        },
+        "__note__": "Kuja/Manglik dosha evaluated from ALL THREE classical reference frames using the LIBRARY's own manglik_reference_planet parameter ('L' lagna / 1 Moon / 5 Venus) \u2014 no reimplementation. Library-exact semantics: 'present' is the house-rule verdict (the library's apply_exceptions REPORTS BV Raman cancellations alongside the verdict via 'exceptions_applied'/'exception_indices' WITHOUT flipping the boolean); 'present_before_exceptions' is the raw-call verdict. House set: library default [2, 4, 7, 8, 12] (South-Indian 2nd-house inclusion; the 1st house excluded per the library's Sanjay Rath citation \u2014 'lagna house not in ancient text'); an additional (1,2,4,7,8,12) union is exposed as present_with_lagna_house_raw. READERS: after lagna, the Moon-reference is the most widely used classical check; a dosha present from one frame but absent in another is a PARTIAL dosha \u2014 report the verdict per frame TOGETHER with its active BV Raman exception indices (where exceptions are active, many texts treat the dosha as cancelled or weakened \u2014 an interpretation call, disclosed not automated), and cross-check the partner via match.manglik_compatibility (lagna frame, identical library calls)."
+      },
+      "kalathra": false
+    },
+    "verdicts": {
+      "by_name": {
+        "adhi_yoga": {
+          "present": true,
+          "status": "present",
+          "evidence": {
+            "detail": true
+          },
+          "source": "yogas_all.yogas_present"
+        },
+        "amala_yoga": {
+          "present": true,
+          "status": "present",
+          "evidence": {
+            "detail": true
+          },
+          "source": "yogas_all.yogas_present"
+        },
+        "anaphaa_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "gaja_kesari_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "guru_mangala_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "chandra_mangala_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "parvata_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "kahala_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "sarala_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "sarpa_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "matsya_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "kalanidhi_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "hara_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "asubha_yoga": {
+          "present": true,
+          "status": "present",
+          "evidence": {
+            "detail": true
+          },
+          "source": "yogas_all.yogas_present"
+        },
+        "lakshmi_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "ruchaka_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "bhadra_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "hamsa_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "maalavya_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "sasa_yoga": {
+          "present": true,
+          "status": "present",
+          "evidence": {
+            "detail": true
+          },
+          "source": "yogas_all.yogas_present"
+        },
+        "kemadruma_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "sunaphaa_yoga": {
+          "present": true,
+          "status": "present",
+          "evidence": {
+            "detail": true
+          },
+          "source": "yogas_all.yogas_present"
+        },
+        "duradhara_yoga": {
+          "present": false,
+          "status": "absent",
+          "source": "yogas_all.yogas_absent"
+        },
+        "vesi_yoga": {
+          "present": true,
+          "status": "present",
+          "evidence": {
+            "detail": true
+          },
+          "source": "yogas_all.yogas_present"
+        },
+        "vosi_yoga": {
+          "present": true,
+          "status": "present",
+          "evidence": {
+            "detail": true
+          },
+          "source": "yogas_all.yogas_present"
+        }
+      },
+      "present": [
+        "Manglik Dosha",
+        "Pitru Dosha",
+        "Shrapit Dosha",
+        "adhi_yoga",
+        "amala_yoga",
+        "anapathya_yoga",
+        "ardha_chandra_yoga",
+        "asubha_yoga",
+        "bhratruvriddhi_yoga",
+        "buddhi_jada_yoga",
+        "dehasthoulya_yoga",
+        "dharidhra_yoga",
+        "dhur_yoga",
+        "eka_puthra_yoga",
+        "kaahala_yoga",
+        "kaalanirdesat_puthranaasa_yoga",
+        "krisanga_yoga",
+        "manglik",
+        "matru_sneha_yoga",
+        "nishkapata_yoga",
+        "parijatha_yoga",
+        "pitru_dosha",
+        "rogagrastha_yoga",
+        "sasa_yoga",
+        "satru_malika_yoga",
+        "shrapit",
+        "sunaphaa_yoga",
+        "ubhayachara_yoga",
+        "vallaki_yoga",
+        "veenaa_yoga",
+        "vesi_yoga",
+        "vosi_yoga",
+        "yuddha_praveena_yoga"
+      ],
+      "absent": [
+        "Ganda Moola Dosha",
+        "Ghata Dosha",
+        "Guru Chandala Dosha",
+        "Kala Sarpa Dosha",
+        "Kalathra Dosha",
+        "_kaalanirdesat_puthra_yoga",
+        "_vishnu_yoga",
+        "amaranantha_dhana_yoga",
+        "amsaavatara_yoga",
+        "anaphaa_yoga",
+        "andha_yoga",
+        "andha_yoga_288",
+        "andha_yoga_289",
+        "angaheena_yoga",
+        "anthya_vayasi_dhana_yoga",
+        "apakeerthi_yoga",
+        "aputhra_yoga",
+        "asatyavadi_yoga",
+        "ayatna_griha_prapta_yoga",
+        "ayatnadhanalabha_yoga",
+        "bahu_puthra_yoga",
+        "bahu_sthree_yoga",
+        "bahudravyarjana_yoga",
+        "balya_dhana_yoga",
+        "bandhu_pujya_yoga"
+      ],
+      "unknown": [
+        "other_raja_yoga_3"
+      ],
+      "counts": {
+        "present": 33,
+        "absent": 224,
+        "unknown": 1,
+        "total": 258
+      }
+    },
+    "dasha": {
+      "dasha_year_duration_effective": {
+        "days": 365.25493,
+        "dhasa_duration_type": "library default (const.dhasa_year_duration_default)",
+        "passed_explicitly": false,
+        "vimsottari_options": "all library defaults",
+        "note": "Upstream issue naturalstupid/PyJHora#62 (string config values ignored, silent sidereal fallback) affected 4.8.7; fixed in the 5.0 dev line. This engine passes the enum EXPLICITLY regardless, so the mode is never ambient."
+      },
+      "running_vimsottari": [
+        {
+          "level": 1,
+          "lords": [
+            "Rahu"
+          ],
+          "start": "2011-12-12 13:03",
+          "end": "2029-12-12 03:41"
+        },
+        {
+          "level": 2,
+          "lords": [
+            "Rahu",
+            "Sun"
+          ],
+          "start": "2026-06-30 02:29",
+          "end": "2027-05-23 17:19"
+        },
+        {
+          "level": 3,
+          "lords": [
+            "Rahu",
+            "Sun",
+            "Jupiter"
+          ],
+          "start": "2026-10-22 01:58",
+          "end": "2026-12-03 21:58"
+        }
+      ],
+      "vimsottari_timeline": [
+        {
+          "mahadasha": "Rahu",
+          "antardasha": "Venus",
+          "start": "2023-06-30 07:45",
+          "end": "2026-06-30 02:29",
+          "duration_years": 3.0000424
+        },
+        {
+          "mahadasha": "Rahu",
+          "antardasha": "Sun",
+          "start": "2026-06-30 02:29",
+          "end": "2027-05-23 17:19",
+          "duration_years": 0.89695758
+        },
+        {
+          "mahadasha": "Rahu",
+          "antardasha": "Moon",
+          "start": "2027-05-23 17:19",
+          "end": "2028-11-24 03:53",
+          "duration_years": 1.507003
+        },
+        {
+          "mahadasha": "Rahu",
+          "antardasha": "Mars",
+          "start": "2028-11-24 03:53",
+          "end": "2029-12-12 03:41",
+          "duration_years": 1.04855976
+        },
+        {
+          "mahadasha": "Jupiter",
+          "antardasha": "Jupiter",
+          "start": "2029-12-12 03:41",
+          "end": "2032-01-28 19:28",
+          "duration_years": 2.1290818
+        }
+      ]
+    },
+    "fine_dasha": {
+      "depth": 4,
+      "from": "2027-02-01 00:00",
+      "to": "2027-03-01 00:00",
+      "calendar": [
+        {
+          "level": 4,
+          "lords": [
+            "Rahu",
+            "Sun",
+            "Mercury",
+            "Venus"
+          ],
+          "chidra": false,
+          "start": "2027-02-01 00:00",
+          "end": "2027-02-08 06:17",
+          "period_start": "2027-01-31 22:15",
+          "period_end": "2027-02-08 06:17"
+        },
+        {
+          "level": 3,
+          "lords": [
+            "Rahu",
+            "Sun",
+            "Mercury"
+          ],
+          "chidra": false,
+          "start": "2027-02-01 00:00",
+          "end": "2027-03-01 00:00",
+          "period_start": "2027-01-23 03:23",
+          "period_end": "2027-03-09 10:27",
+          "sandhi_zone": "2027-03-04 21:44 .. 2027-03-09 10:27"
+        },
+        {
+          "level": 2,
+          "lords": [
+            "Rahu",
+            "Sun"
+          ],
+          "chidra": false,
+          "start": "2027-02-01 00:00",
+          "end": "2027-03-01 00:00",
+          "period_start": "2026-06-30 02:29",
+          "period_end": "2027-05-23 17:19",
+          "sandhi_zone": "2027-04-20 23:01 .. 2027-05-23 17:19"
+        },
+        {
+          "level": 1,
+          "lords": [
+            "Rahu"
+          ],
+          "chidra": false,
+          "start": "2027-02-01 00:00",
+          "end": "2027-03-01 00:00",
+          "period_start": "2011-12-12 13:03",
+          "period_end": "2029-12-12 03:41",
+          "sandhi_zone": "2028-02-23 16:37 .. 2029-12-12 03:41"
+        },
+        {
+          "level": 4,
+          "lords": [
+            "Rahu",
+            "Sun",
+            "Mercury",
+            "Sun"
+          ],
+          "chidra": false,
+          "start": "2027-02-08 06:17",
+          "end": "2027-02-10 11:10",
+          "period_start": "2027-02-08 06:17",
+          "period_end": "2027-02-10 11:10"
+        },
+        {
+          "level": 4,
+          "lords": [
+            "Rahu",
+            "Sun",
+            "Mercury",
+            "Moon"
+          ],
+          "chidra": false,
+          "start": "2027-02-10 11:10",
+          "end": "2027-02-14 03:25",
+          "period_start": "2027-02-10 11:10",
+          "period_end": "2027-02-14 03:25"
+        },
+        {
+          "level": 4,
+          "lords": [
+            "Rahu",
+            "Sun",
+            "Mercury",
+            "Mars"
+          ],
+          "chidra": false,
+          "start": "2027-02-14 03:25",
+          "end": "2027-02-16 17:17",
+          "period_start": "2027-02-14 03:25",
+          "period_end": "2027-02-16 17:17"
+        },
+        {
+          "level": 4,
+          "lords": [
+            "Rahu",
+            "Sun",
+            "Mercury",
+            "Rahu"
+          ],
+          "chidra": false,
+          "start": "2027-02-16 17:17",
+          "end": "2027-02-23 08:43",
+          "period_start": "2027-02-16 17:17",
+          "period_end": "2027-02-23 08:43"
+        },
+        {
+          "level": 4,
+          "lords": [
+            "Rahu",
+            "Sun",
+            "Mercury",
+            "Jupiter"
+          ],
+          "chidra": false,
+          "start": "2027-02-23 08:43",
+          "end": "2027-03-01 00:00",
+          "period_start": "2027-02-23 08:43",
+          "period_end": "2027-03-01 06:48"
+        }
+      ],
+      "sandhi_chidra_legend": {
+        "chidra": "true on the LAST antardasha of each mahadasha (and the last pratyantar of each antardasha) \u2014 the classical rupture/closure sub-periods before a handover",
+        "sandhi_zone": "the final 10% of the row's own span \u2014 the handover overlap where both periods' results mix (--sandhi-percent)"
+      }
+    },
+    "narayana": {
+      "running": [
+        {
+          "level": 1,
+          "signs": [
+            "Taurus(Venus)"
+          ],
+          "sign_indices": [
+            1
+          ],
+          "start": "2022-05-15 14:17",
+          "end": "2033-05-15 09:35",
+          "event_tone": {
+            "house_from_lagna": 11,
+            "theme": "gains, income, networks, fulfilment of goals",
+            "sign_lord": "Venus",
+            "lord_house_from_lagna": 9,
+            "functional_status": "neutral"
+          }
+        },
+        {
+          "level": 2,
+          "signs": [
+            "Taurus(Venus)",
+            "Scorpio(Mars)"
+          ],
+          "sign_indices": [
+            1,
+            7
+          ],
+          "start": "2026-01-13 20:43",
+          "end": "2026-12-14 16:19",
+          "event_tone": {
+            "house_from_lagna": 5,
+            "theme": "creativity, children, romance, intellect, speculation",
+            "sign_lord": "Mars",
+            "lord_house_from_lagna": 8,
+            "functional_status": "functional benefic (trine/5th/9th)"
+          }
+        },
+        {
+          "level": 3,
+          "signs": [
+            "Taurus(Venus)",
+            "Scorpio(Mars)",
+            "Aries(Mars)"
+          ],
+          "sign_indices": [
+            1,
+            7,
+            0
+          ],
+          "start": "2026-11-16 18:41",
+          "end": "2026-12-14 16:19",
+          "event_tone": {
+            "house_from_lagna": 10,
+            "theme": "career, karma, status, government, public reputation",
+            "sign_lord": "Mars",
+            "lord_house_from_lagna": 8,
+            "functional_status": "kendra (result-giving)"
+          }
+        }
+      ],
+      "mahadasha_timeline": [],
+      "antardasha_timeline": [
+        {
+          "maha_sign": "Taurus",
+          "maha_lord": "Venus",
+          "antar_sign": "Libra",
+          "antar_lord": "Venus",
+          "start": "2026-12-14 16:19",
+          "duration_years": 0.917
+        }
+      ]
+    },
+    "transits": {
+      "date": "2026-11-18",
+      "transits": [
+        {
+          "planet": "Sun",
+          "transit_sign": "Scorpio",
+          "transit_sign_index": 7,
+          "transit_house_from_lagna": 5,
+          "transit_house_from_moon": 12,
+          "natal_sign": "Taurus",
+          "natal_house": 11,
+          "sarvashtakavarga_bindus_at_transit_sign": 29,
+          "kakshya": {
+            "kakshya_number": 1,
+            "span_in_sign_deg": [
+              0.0,
+              3.75
+            ],
+            "kakshya_lord": "Saturn",
+            "natal_bindu_from_kakshya_lord_at_transit_sign": 1,
+            "favorable": true
+          },
+          "motion_at_transit_date": "direct"
+        },
+        {
+          "planet": "Moon",
+          "transit_sign": "Aquarius",
+          "transit_sign_index": 10,
+          "transit_house_from_lagna": 8,
+          "transit_house_from_moon": 3,
+          "natal_sign": "Sagittarius",
+          "natal_house": 6,
+          "sarvashtakavarga_bindus_at_transit_sign": 30,
+          "kakshya": {
+            "kakshya_number": 3,
+            "span_in_sign_deg": [
+              7.5,
+              11.25
+            ],
+            "kakshya_lord": "Mars",
+            "natal_bindu_from_kakshya_lord_at_transit_sign": 0,
+            "favorable": false
+          },
+          "motion_at_transit_date": "direct"
+        },
+        {
+          "planet": "Mars",
+          "transit_sign": "Leo",
+          "transit_sign_index": 4,
+          "transit_house_from_lagna": 2,
+          "transit_house_from_moon": 9,
+          "natal_sign": "Aquarius",
+          "natal_house": 8,
+          "sarvashtakavarga_bindus_at_transit_sign": 28,
+          "kakshya": {
+            "kakshya_number": 1,
+            "span_in_sign_deg": [
+              0.0,
+              3.75
+            ],
+            "kakshya_lord": "Saturn",
+            "natal_bindu_from_kakshya_lord_at_transit_sign": 1,
+            "favorable": true
+          },
+          "motion_at_transit_date": "direct"
+        },
+        {
+          "planet": "Mercury",
+          "transit_sign": "Libra",
+          "transit_sign_index": 6,
+          "transit_house_from_lagna": 4,
+          "transit_house_from_moon": 11,
+          "natal_sign": "Aries",
+          "natal_house": 10,
+          "sarvashtakavarga_bindus_at_transit_sign": 29,
+          "kakshya": {
+            "kakshya_number": 4,
+            "span_in_sign_deg": [
+              11.25,
+              15.0
+            ],
+            "kakshya_lord": "Sun",
+            "natal_bindu_from_kakshya_lord_at_transit_sign": 1,
+            "favorable": true
+          },
+          "motion_at_transit_date": "direct"
+        },
+        {
+          "planet": "Jupiter",
+          "transit_sign": "Leo",
+          "transit_sign_index": 4,
+          "transit_house_from_lagna": 2,
+          "transit_house_from_moon": 9,
+          "natal_sign": "Gemini",
+          "natal_house": 12,
+          "sarvashtakavarga_bindus_at_transit_sign": 28,
+          "kakshya": {
+            "kakshya_number": 1,
+            "span_in_sign_deg": [
+              0.0,
+              3.75
+            ],
+            "kakshya_lord": "Saturn",
+            "natal_bindu_from_kakshya_lord_at_transit_sign": 0,
+            "favorable": false
+          },
+          "motion_at_transit_date": "direct"
+        },
+        {
+          "planet": "Venus",
+          "transit_sign": "Virgo",
+          "transit_sign_index": 5,
+          "transit_house_from_lagna": 3,
+          "transit_house_from_moon": 10,
+          "natal_sign": "Pisces",
+          "natal_house": 9,
+          "sarvashtakavarga_bindus_at_transit_sign": 28,
+          "kakshya": {
+            "kakshya_number": 8,
+            "span_in_sign_deg": [
+              26.25,
+              30.0
+            ],
+            "kakshya_lord": "Lagna",
+            "natal_bindu_from_kakshya_lord_at_transit_sign": 1,
+            "favorable": true
+          },
+          "motion_at_transit_date": "direct"
+        },
+        {
+          "planet": "Saturn",
+          "transit_sign": "Pisces",
+          "transit_sign_index": 11,
+          "transit_house_from_lagna": 9,
+          "transit_house_from_moon": 4,
+          "natal_sign": "Capricorn",
+          "natal_house": 7,
+          "sarvashtakavarga_bindus_at_transit_sign": 29,
+          "kakshya": {
+            "kakshya_number": 4,
+            "span_in_sign_deg": [
+              11.25,
+              15.0
+            ],
+            "kakshya_lord": "Sun",
+            "natal_bindu_from_kakshya_lord_at_transit_sign": 1,
+            "favorable": true
+          },
+          "motion_at_transit_date": "retrograde"
+        },
+        {
+          "planet": "Rahu",
+          "transit_sign": "Aquarius",
+          "transit_sign_index": 10,
+          "transit_house_from_lagna": 8,
+          "transit_house_from_moon": 3,
+          "natal_sign": "Capricorn",
+          "natal_house": 7,
+          "sarvashtakavarga_bindus_at_transit_sign": 30,
+          "motion_at_transit_date": "retrograde"
+        },
+        {
+          "planet": "Ketu",
+          "transit_sign": "Leo",
+          "transit_sign_index": 4,
+          "transit_house_from_lagna": 2,
+          "transit_house_from_moon": 9,
+          "natal_sign": "Cancer",
+          "natal_house": 1,
+          "sarvashtakavarga_bindus_at_transit_sign": 28,
+          "motion_at_transit_date": "retrograde"
+        }
+      ],
+      "saturn_gochara_from_natal_moon": {
+        "natal_moon_sign": "Sagittarius",
+        "transit_saturn_sign": "Pisces",
+        "house_from_natal_moon": 4,
+        "sade_sati": false,
+        "sade_sati_phase": null,
+        "ashtama_shani": false,
+        "kantaka_shani": true,
+        "ardhashtama_shani_4th_from_moon": true,
+        "panchama_shani_5th_from_moon": false,
+        "conventions": "Sade Sati = Saturn transiting the 12th/1st/2nd from the NATAL MOON (rising/peak/setting phases). Ashtama Shani = 8th. Kantaka (thorn) = 4th/7th/10th per common usage. Ardhashtama ('half of the 8th') = 4th from the natal Moon \u2014 it coincides with Kantaka and is classically rated about half as severe as Ashtama. Saturn in the 5th (Panchama) is flagged separately and is not ardhashtama. house_from_natal_moon is the authoritative number."
+      }
+    },
+    "birth_sensitivity": {
+      "margin_minutes": 5,
+      "cases": [
+        {
+          "offset_minutes": -5,
+          "status": "ok",
+          "core": {
+            "lagna": {
+              "sign": "Cancer",
+              "sign_index": 3,
+              "longitude": 90.7426
+            },
+            "planets": [
+              {
+                "name": "Sun",
+                "sign": "Taurus",
+                "sign_index": 1,
+                "degree": 0.3914,
+                "longitude": 30.3914,
+                "house": 11,
+                "dignity": "In_other_sign",
+                "is_retrograde": false,
+                "is_combust": false
+              },
+              {
+                "name": "Moon",
+                "sign": "Sagittarius",
+                "sign_index": 8,
+                "degree": 29.8,
+                "longitude": 269.8,
+                "house": 6,
+                "dignity": "In_other_sign",
+                "is_retrograde": false,
+                "is_combust": false
+              },
+              {
+                "name": "Mars",
+                "sign": "Aquarius",
+                "sign_index": 10,
+                "degree": 24.3951,
+                "longitude": 324.3951,
+                "house": 8,
+                "dignity": "In_other_sign",
+                "is_retrograde": false,
+                "is_combust": false
+              },
+              {
+                "name": "Mercury",
+                "sign": "Aries",
+                "sign_index": 0,
+                "degree": 14.325,
+                "longitude": 14.325,
+                "house": 10,
+                "dignity": "In_other_sign",
+                "is_retrograde": true,
+                "is_combust": false
+              },
+              {
+                "name": "Jupiter",
+                "sign": "Gemini",
+                "sign_index": 2,
+                "degree": 15.7666,
+                "longitude": 75.7666,
+                "house": 12,
+                "dignity": "In_other_sign",
+                "is_retrograde": false,
+                "is_combust": false
+              },
+              {
+                "name": "Venus",
+                "sign": "Pisces",
+                "sign_index": 11,
+                "degree": 18.7628,
+                "longitude": 348.7628,
+                "house": 9,
+                "dignity": "Exalted",
+                "is_retrograde": false,
+                "is_combust": false
+              },
+              {
+                "name": "Saturn",
+                "sign": "Capricorn",
+                "sign_index": 9,
+                "degree": 1.5276,
+                "longitude": 271.5276,
+                "house": 7,
+                "dignity": "Own_sign",
+                "is_retrograde": true,
+                "is_combust": false
+              },
+              {
+                "name": "Rahu",
+                "sign": "Capricorn",
+                "sign_index": 9,
+                "degree": 16.5403,
+                "longitude": 286.5403,
+                "house": 7,
+                "dignity": "In_other_sign",
+                "is_retrograde": true,
+                "is_combust": false
+              },
+              {
+                "name": "Ketu",
+                "sign": "Cancer",
+                "sign_index": 3,
+                "degree": 16.5403,
+                "longitude": 106.5403,
+                "house": 1,
+                "dignity": "In_other_sign",
+                "is_retrograde": true,
+                "is_combust": false
+              }
+            ],
+            "houses": [
+              {
+                "house": 1,
+                "sign_index": 3,
+                "sign": "Cancer",
+                "sign_lord": "Moon",
+                "planets_in_house": [
+                  "Ketu"
+                ]
+              },
+              {
+                "house": 2,
+                "sign_index": 4,
+                "sign": "Leo",
+                "sign_lord": "Sun",
+                "planets_in_house": []
+              },
+              {
+                "house": 3,
+                "sign_index": 5,
+                "sign": "Virgo",
+                "sign_lord": "Mercury",
+                "planets_in_house": []
+              },
+              {
+                "house": 4,
+                "sign_index": 6,
+                "sign": "Libra",
+                "sign_lord": "Venus",
+                "planets_in_house": []
+              },
+              {
+                "house": 5,
+                "sign_index": 7,
+                "sign": "Scorpio",
+                "sign_lord": "Mars",
+                "planets_in_house": []
+              },
+              {
+                "house": 6,
+                "sign_index": 8,
+                "sign": "Sagittarius",
+                "sign_lord": "Jupiter",
+                "planets_in_house": [
+                  "Moon"
+                ]
+              },
+              {
+                "house": 7,
+                "sign_index": 9,
+                "sign": "Capricorn",
+                "sign_lord": "Saturn",
+                "planets_in_house": [
+                  "Saturn",
+                  "Rahu"
+                ]
+              },
+              {
+                "house": 8,
+                "sign_index": 10,
+                "sign": "Aquarius",
+                "sign_lord": "Saturn",
+                "planets_in_house": [
+                  "Mars"
+                ]
+              },
+              {
+                "house": 9,
+                "sign_index": 11,
+                "sign": "Pisces",
+                "sign_lord": "Jupiter",
+                "planets_in_house": [
+                  "Venus"
+                ]
+              },
+              {
+                "house": 10,
+                "sign_index": 0,
+                "sign": "Aries",
+                "sign_lord": "Mars",
+                "planets_in_house": [
+                  "Mercury"
+                ]
+              },
+              {
+                "house": 11,
+                "sign_index": 1,
+                "sign": "Taurus",
+                "sign_lord": "Venus",
+                "planets_in_house": [
+                  "Sun"
+                ]
+              },
+              {
+                "house": 12,
+                "sign_index": 2,
+                "sign": "Gemini",
+                "sign_lord": "Mercury",
+                "planets_in_house": [
+                  "Jupiter"
+                ]
+              }
+            ]
+          },
+          "vargas": {
+            "D9": {
+              "lagna_sign": "Cancer",
+              "lagna": {
+                "sign": "Cancer",
+                "sign_index": 3,
+                "degree": 6.683,
+                "longitude": 96.683
+              },
+              "planets": {
+                "Sun": {
+                  "sign": "Capricorn",
+                  "degree": 3.522,
+                  "house": 7
+                },
+                "Moon": {
+                  "sign": "Sagittarius",
+                  "degree": 28.2,
+                  "house": 6
+                },
+                "Mars": {
+                  "sign": "Taurus",
+                  "degree": 9.556,
+                  "house": 11
+                },
+                "Mercury": {
+                  "sign": "Leo",
+                  "degree": 8.925,
+                  "house": 2
+                },
+                "Jupiter": {
+                  "sign": "Aquarius",
+                  "degree": 21.899,
+                  "house": 8
+                },
+                "Venus": {
+                  "sign": "Sagittarius",
+                  "degree": 18.865,
+                  "house": 6
+                },
+                "Saturn": {
+                  "sign": "Capricorn",
+                  "degree": 13.749,
+                  "house": 7
+                },
+                "Rahu": {
+                  "sign": "Taurus",
+                  "degree": 28.863,
+                  "house": 11
+                },
+                "Ketu": {
+                  "sign": "Scorpio",
+                  "degree": 28.863,
+                  "house": 5
+                }
+              }
+            },
+            "D10": {
+              "lagna_sign": "Pisces",
+              "lagna": {
+                "sign": "Pisces",
+                "sign_index": 11,
+                "degree": 7.426,
+                "longitude": 337.426
+              },
+              "planets": {
+                "Sun": {
+                  "sign": "Capricorn",
+                  "degree": 3.914,
+                  "house": 11
+                },
+                "Moon": {
+                  "sign": "Virgo",
+                  "degree": 28.0,
+                  "house": 7
+                },
+                "Mars": {
+                  "sign": "Libra",
+                  "degree": 3.951,
+                  "house": 8
+                },
+                "Mercury": {
+                  "sign": "Leo",
+                  "degree": 23.25,
+                  "house": 6
+                },
+                "Jupiter": {
+                  "sign": "Scorpio",
+                  "degree": 7.666,
+                  "house": 9
+                },
+                "Venus": {
+                  "sign": "Taurus",
+                  "degree": 7.628,
+                  "house": 3
+                },
+                "Saturn": {
+                  "sign": "Virgo",
+                  "degree": 15.276,
+                  "house": 7
+                },
+                "Rahu": {
+                  "sign": "Aquarius",
+                  "degree": 15.403,
+                  "house": 12
+                },
+                "Ketu": {
+                  "sign": "Leo",
+                  "degree": 15.403,
+                  "house": 6
+                }
+              }
+            }
+          },
+          "fine_dasha": {
+            "depth": 4,
+            "from": "2027-02-01 00:00",
+            "to": "2027-03-01 00:00",
+            "calendar": [
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Mercury"
+                ],
+                "chidra": false,
+                "start": "2027-02-01 00:00",
+                "end": "2027-02-05 03:41",
+                "period_start": "2027-01-29 21:47",
+                "period_end": "2027-02-05 03:41"
+              },
+              {
+                "level": 3,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury"
+                ],
+                "chidra": false,
+                "start": "2027-02-01 00:00",
+                "end": "2027-03-01 00:00",
+                "period_start": "2027-01-29 21:47",
+                "period_end": "2027-03-16 07:35",
+                "sandhi_zone": "2027-03-11 18:36 .. 2027-03-16 07:35"
+              },
+              {
+                "level": 2,
+                "lords": [
+                  "Rahu",
+                  "Sun"
+                ],
+                "chidra": false,
+                "start": "2027-02-01 00:00",
+                "end": "2027-03-01 00:00",
+                "period_start": "2026-07-07 08:26",
+                "period_end": "2027-05-30 22:02",
+                "sandhi_zone": "2027-04-28 03:52 .. 2027-05-30 22:02"
+              },
+              {
+                "level": 1,
+                "lords": [
+                  "Rahu"
+                ],
+                "chidra": false,
+                "start": "2027-02-01 00:00",
+                "end": "2027-03-01 00:00",
+                "period_start": "2011-12-19 08:06",
+                "period_end": "2029-12-18 22:43",
+                "sandhi_zone": "2028-03-01 11:39 .. 2029-12-18 22:43"
+              },
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Ketu"
+                ],
+                "chidra": false,
+                "start": "2027-02-05 03:41",
+                "end": "2027-02-07 17:28",
+                "period_start": "2027-02-05 03:41",
+                "period_end": "2027-02-07 17:28"
+              },
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Venus"
+                ],
+                "chidra": false,
+                "start": "2027-02-07 17:28",
+                "end": "2027-02-15 02:22",
+                "period_start": "2027-02-07 17:28",
+                "period_end": "2027-02-15 02:22"
+              },
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Sun"
+                ],
+                "chidra": false,
+                "start": "2027-02-15 02:22",
+                "end": "2027-02-17 07:33",
+                "period_start": "2027-02-15 02:22",
+                "period_end": "2027-02-17 07:33"
+              },
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Moon"
+                ],
+                "chidra": false,
+                "start": "2027-02-17 07:33",
+                "end": "2027-02-21 00:19",
+                "period_start": "2027-02-17 07:33",
+                "period_end": "2027-02-21 00:19"
+              },
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Mars"
+                ],
+                "chidra": false,
+                "start": "2027-02-21 00:19",
+                "end": "2027-02-23 14:32",
+                "period_start": "2027-02-21 00:19",
+                "period_end": "2027-02-23 14:32"
+              },
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Rahu"
+                ],
+                "chidra": false,
+                "start": "2027-02-23 14:32",
+                "end": "2027-03-01 00:00",
+                "period_start": "2027-02-23 14:32",
+                "period_end": "2027-03-02 06:50"
+              }
+            ],
+            "sandhi_chidra_legend": {
+              "chidra": "true on the LAST antardasha of each mahadasha (and the last pratyantar of each antardasha) \u2014 the classical rupture/closure sub-periods before a handover",
+              "sandhi_zone": "the final 10% of the row's own span \u2014 the handover overlap where both periods' results mix (--sandhi-percent)"
+            }
+          },
+          "transit_search": {
+            "queries": []
+          }
+        },
+        {
+          "offset_minutes": 5,
+          "status": "ok",
+          "core": {
+            "lagna": {
+              "sign": "Cancer",
+              "sign_index": 3,
+              "longitude": 93.0181
+            },
+            "planets": [
+              {
+                "name": "Sun",
+                "sign": "Taurus",
+                "sign_index": 1,
+                "degree": 0.398,
+                "longitude": 30.398,
+                "house": 11,
+                "dignity": "In_other_sign",
+                "is_retrograde": false,
+                "is_combust": false
+              },
+              {
+                "name": "Moon",
+                "sign": "Sagittarius",
+                "sign_index": 8,
+                "degree": 29.8853,
+                "longitude": 269.8853,
+                "house": 6,
+                "dignity": "In_other_sign",
+                "is_retrograde": false,
+                "is_combust": false
+              },
+              {
+                "name": "Mars",
+                "sign": "Aquarius",
+                "sign_index": 10,
+                "degree": 24.4003,
+                "longitude": 324.4003,
+                "house": 8,
+                "dignity": "In_other_sign",
+                "is_retrograde": false,
+                "is_combust": false
+              },
+              {
+                "name": "Mercury",
+                "sign": "Aries",
+                "sign_index": 0,
+                "degree": 14.324,
+                "longitude": 14.324,
+                "house": 10,
+                "dignity": "In_other_sign",
+                "is_retrograde": true,
+                "is_combust": false
+              },
+              {
+                "name": "Jupiter",
+                "sign": "Gemini",
+                "sign_index": 2,
+                "degree": 15.7679,
+                "longitude": 75.7679,
+                "house": 12,
+                "dignity": "In_other_sign",
+                "is_retrograde": false,
+                "is_combust": false
+              },
+              {
+                "name": "Venus",
+                "sign": "Pisces",
+                "sign_index": 11,
+                "degree": 18.7707,
+                "longitude": 348.7707,
+                "house": 9,
+                "dignity": "Exalted",
+                "is_retrograde": false,
+                "is_combust": false
+              },
+              {
+                "name": "Saturn",
+                "sign": "Capricorn",
+                "sign_index": 9,
+                "degree": 1.5275,
+                "longitude": 271.5275,
+                "house": 7,
+                "dignity": "Own_sign",
+                "is_retrograde": true,
+                "is_combust": false
+              },
+              {
+                "name": "Rahu",
+                "sign": "Capricorn",
+                "sign_index": 9,
+                "degree": 16.5401,
+                "longitude": 286.5401,
+                "house": 7,
+                "dignity": "In_other_sign",
+                "is_retrograde": true,
+                "is_combust": false
+              },
+              {
+                "name": "Ketu",
+                "sign": "Cancer",
+                "sign_index": 3,
+                "degree": 16.5401,
+                "longitude": 106.5401,
+                "house": 1,
+                "dignity": "In_other_sign",
+                "is_retrograde": true,
+                "is_combust": false
+              }
+            ],
+            "houses": [
+              {
+                "house": 1,
+                "sign_index": 3,
+                "sign": "Cancer",
+                "sign_lord": "Moon",
+                "planets_in_house": [
+                  "Ketu"
+                ]
+              },
+              {
+                "house": 2,
+                "sign_index": 4,
+                "sign": "Leo",
+                "sign_lord": "Sun",
+                "planets_in_house": []
+              },
+              {
+                "house": 3,
+                "sign_index": 5,
+                "sign": "Virgo",
+                "sign_lord": "Mercury",
+                "planets_in_house": []
+              },
+              {
+                "house": 4,
+                "sign_index": 6,
+                "sign": "Libra",
+                "sign_lord": "Venus",
+                "planets_in_house": []
+              },
+              {
+                "house": 5,
+                "sign_index": 7,
+                "sign": "Scorpio",
+                "sign_lord": "Mars",
+                "planets_in_house": []
+              },
+              {
+                "house": 6,
+                "sign_index": 8,
+                "sign": "Sagittarius",
+                "sign_lord": "Jupiter",
+                "planets_in_house": [
+                  "Moon"
+                ]
+              },
+              {
+                "house": 7,
+                "sign_index": 9,
+                "sign": "Capricorn",
+                "sign_lord": "Saturn",
+                "planets_in_house": [
+                  "Saturn",
+                  "Rahu"
+                ]
+              },
+              {
+                "house": 8,
+                "sign_index": 10,
+                "sign": "Aquarius",
+                "sign_lord": "Saturn",
+                "planets_in_house": [
+                  "Mars"
+                ]
+              },
+              {
+                "house": 9,
+                "sign_index": 11,
+                "sign": "Pisces",
+                "sign_lord": "Jupiter",
+                "planets_in_house": [
+                  "Venus"
+                ]
+              },
+              {
+                "house": 10,
+                "sign_index": 0,
+                "sign": "Aries",
+                "sign_lord": "Mars",
+                "planets_in_house": [
+                  "Mercury"
+                ]
+              },
+              {
+                "house": 11,
+                "sign_index": 1,
+                "sign": "Taurus",
+                "sign_lord": "Venus",
+                "planets_in_house": [
+                  "Sun"
+                ]
+              },
+              {
+                "house": 12,
+                "sign_index": 2,
+                "sign": "Gemini",
+                "sign_lord": "Mercury",
+                "planets_in_house": [
+                  "Jupiter"
+                ]
+              }
+            ]
+          },
+          "vargas": {
+            "D9": {
+              "lagna_sign": "Cancer",
+              "lagna": {
+                "sign": "Cancer",
+                "sign_index": 3,
+                "degree": 27.163,
+                "longitude": 117.163
+              },
+              "planets": {
+                "Sun": {
+                  "sign": "Capricorn",
+                  "degree": 3.582,
+                  "house": 7
+                },
+                "Moon": {
+                  "sign": "Sagittarius",
+                  "degree": 28.968,
+                  "house": 6
+                },
+                "Mars": {
+                  "sign": "Taurus",
+                  "degree": 9.602,
+                  "house": 11
+                },
+                "Mercury": {
+                  "sign": "Leo",
+                  "degree": 8.916,
+                  "house": 2
+                },
+                "Jupiter": {
+                  "sign": "Aquarius",
+                  "degree": 21.911,
+                  "house": 8
+                },
+                "Venus": {
+                  "sign": "Sagittarius",
+                  "degree": 18.936,
+                  "house": 6
+                },
+                "Saturn": {
+                  "sign": "Capricorn",
+                  "degree": 13.748,
+                  "house": 7
+                },
+                "Rahu": {
+                  "sign": "Taurus",
+                  "degree": 28.861,
+                  "house": 11
+                },
+                "Ketu": {
+                  "sign": "Scorpio",
+                  "degree": 28.861,
+                  "house": 5
+                }
+              }
+            },
+            "D10": {
+              "lagna_sign": "Aries",
+              "lagna": {
+                "sign": "Aries",
+                "sign_index": 0,
+                "degree": 0.181,
+                "longitude": 0.181
+              },
+              "planets": {
+                "Sun": {
+                  "sign": "Capricorn",
+                  "degree": 3.98,
+                  "house": 10
+                },
+                "Moon": {
+                  "sign": "Virgo",
+                  "degree": 28.853,
+                  "house": 6
+                },
+                "Mars": {
+                  "sign": "Libra",
+                  "degree": 4.003,
+                  "house": 7
+                },
+                "Mercury": {
+                  "sign": "Leo",
+                  "degree": 23.24,
+                  "house": 5
+                },
+                "Jupiter": {
+                  "sign": "Scorpio",
+                  "degree": 7.679,
+                  "house": 8
+                },
+                "Venus": {
+                  "sign": "Taurus",
+                  "degree": 7.707,
+                  "house": 2
+                },
+                "Saturn": {
+                  "sign": "Virgo",
+                  "degree": 15.275,
+                  "house": 6
+                },
+                "Rahu": {
+                  "sign": "Aquarius",
+                  "degree": 15.401,
+                  "house": 11
+                },
+                "Ketu": {
+                  "sign": "Leo",
+                  "degree": 15.401,
+                  "house": 5
+                }
+              }
+            }
+          },
+          "fine_dasha": {
+            "depth": 4,
+            "from": "2027-02-01 00:00",
+            "to": "2027-03-01 00:00",
+            "calendar": [
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Venus"
+                ],
+                "chidra": false,
+                "start": "2027-02-01 00:00",
+                "end": "2027-02-01 11:02",
+                "period_start": "2027-01-25 03:39",
+                "period_end": "2027-02-01 11:02"
+              },
+              {
+                "level": 3,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury"
+                ],
+                "chidra": false,
+                "start": "2027-02-01 00:00",
+                "end": "2027-03-01 00:00",
+                "period_start": "2027-01-16 09:29",
+                "period_end": "2027-03-02 14:15",
+                "sandhi_zone": "2027-02-26 01:46 .. 2027-03-02 14:15"
+              },
+              {
+                "level": 2,
+                "lords": [
+                  "Rahu",
+                  "Sun"
+                ],
+                "chidra": false,
+                "start": "2027-02-01 00:00",
+                "end": "2027-03-01 00:00",
+                "period_start": "2026-06-22 20:39",
+                "period_end": "2027-05-16 13:05",
+                "sandhi_zone": "2027-04-13 18:38 .. 2027-05-16 13:05"
+              },
+              {
+                "level": 1,
+                "lords": [
+                  "Rahu"
+                ],
+                "chidra": false,
+                "start": "2027-02-01 00:00",
+                "end": "2027-03-01 00:00",
+                "period_start": "2011-12-05 17:43",
+                "period_end": "2029-12-05 08:27",
+                "sandhi_zone": "2028-02-16 21:22 .. 2029-12-05 08:27"
+              },
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Sun"
+                ],
+                "chidra": false,
+                "start": "2027-02-01 11:02",
+                "end": "2027-02-03 15:42",
+                "period_start": "2027-02-01 11:02",
+                "period_end": "2027-02-03 15:42"
+              },
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Moon"
+                ],
+                "chidra": false,
+                "start": "2027-02-03 15:42",
+                "end": "2027-02-07 07:33",
+                "period_start": "2027-02-03 15:42",
+                "period_end": "2027-02-07 07:33"
+              },
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Mars"
+                ],
+                "chidra": false,
+                "start": "2027-02-07 07:33",
+                "end": "2027-02-09 21:06",
+                "period_start": "2027-02-07 07:33",
+                "period_end": "2027-02-09 21:06"
+              },
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Rahu"
+                ],
+                "chidra": false,
+                "start": "2027-02-09 21:06",
+                "end": "2027-02-16 11:41",
+                "period_start": "2027-02-09 21:06",
+                "period_end": "2027-02-16 11:41"
+              },
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Jupiter"
+                ],
+                "chidra": false,
+                "start": "2027-02-16 11:41",
+                "end": "2027-02-22 09:04",
+                "period_start": "2027-02-16 11:41",
+                "period_end": "2027-02-22 09:04"
+              },
+              {
+                "level": 4,
+                "lords": [
+                  "Rahu",
+                  "Sun",
+                  "Mercury",
+                  "Saturn"
+                ],
+                "chidra": true,
+                "start": "2027-02-22 09:04",
+                "end": "2027-03-01 00:00",
+                "period_start": "2027-02-22 09:04",
+                "period_end": "2027-03-02 14:15"
+              }
+            ],
+            "sandhi_chidra_legend": {
+              "chidra": "true on the LAST antardasha of each mahadasha (and the last pratyantar of each antardasha) \u2014 the classical rupture/closure sub-periods before a handover",
+              "sandhi_zone": "the final 10% of the row's own span \u2014 the handover overlap where both periods' results mix (--sandhi-percent)"
+            }
+          },
+          "transit_search": {
+            "queries": []
+          }
+        }
+      ]
+    },
+    "__errors__": [
+      {
+        "section": "alt_engines",
+        "path": ".synthetic_error",
+        "error": "ValueError: synthetic failure",
+        "code": "plain_string_error"
+      }
+    ],
+    "__status__": {
+      "core": {
+        "status": "ok",
+        "errors": 0
+      }
+    }
+  }
+}

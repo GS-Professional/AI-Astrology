@@ -1,0 +1,1692 @@
+{
+  "schema_version": 1,
+  "id_stability_policy": "All 9 source Markdown files in references/ are retained as immutable snapshots keyed by SHA-256 so existing BOOK:L000000 line citations never shift. Passage classifications, OCR quarantine flags, and legacy navigation redirects live here and in the derived SQLite index.",
+  "class_counts": {
+    "heading_only": 223,
+    "attributed_rule": 1437,
+    "metadata_only": 94,
+    "table_rule": 208,
+    "editorial_summary": 23,
+    "unresolved_ocr": 75,
+    "worked_example": 208,
+    "reconstruction": 1
+  },
+  "books": [
+    {
+      "code": "BPHS1",
+      "file": "Bphs Volume 1 Complete Notes.md",
+      "title": "Brihat Parashara Hora Shastra — Volume 1 notes",
+      "sha256": "5ad5abc19b51d1c7838ab1e3c25be8607b1133f5b291ea8dba54c29735213a7b",
+      "bytes": 228115,
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "tradition": "parashari"
+    },
+    {
+      "code": "BPHS2",
+      "file": "Bphs Volume 2 Complete Notes.md",
+      "title": "Brihat Parashara Hora Shastra — Volume 2 notes",
+      "sha256": "80db804617d626aa15d0f97ede7c20f2f0fe8d47da4c8cb33d0e06e61517801a",
+      "bytes": 131416,
+      "author": "Maharishi Parashara",
+      "translator": "Girish Chand Sharma / G. S. Kapoor",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 491–1000+)",
+      "tradition": "parashari"
+    },
+    {
+      "code": "BJ",
+      "file": "Brihat Jataka Complete Notes.md",
+      "title": "Brihat Jataka — complete notes",
+      "sha256": "f572ec87f72514bdf1d76eecdcaa203c6a6511433205648a9a05385d6151913d",
+      "bytes": 210355,
+      "author": "Varahamihira (c. 6th c. CE)",
+      "translator": "N. Chidambaram Iyer, B.A., F.T.S.",
+      "edition": "Thompson & Co. / Foster Press, Madras (with Bhattotpala commentary refs)",
+      "tradition": "classical-crosscheck"
+    },
+    {
+      "code": "SAR1",
+      "file": "Saravali Vol 1 Complete Notes.md",
+      "title": "Saravali — Volume 1 notes",
+      "sha256": "06f704b45a4370df545570c0157b9e64e13d071634ee8c860057f5460314fef9",
+      "bytes": 605915,
+      "author": "Kalyana Varma (c. 6th c. CE)",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi (Book pp. 1–360)",
+      "tradition": "classical-crosscheck"
+    },
+    {
+      "code": "SAR2",
+      "file": "Saravali Vol 2 Complete Notes.md",
+      "title": "Saravali — Volume 2 notes",
+      "sha256": "601bc1508afa8079f9764c898e98c374c9aaef25f097267f76f9484c1b8bc667",
+      "bytes": 675635,
+      "author": "Kalyana Varma (c. 6th c. CE)",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi (Book pp. 361–846)",
+      "tradition": "classical-crosscheck"
+    },
+    {
+      "code": "JP1",
+      "file": "Jataka Parijata Vol 1 Complete Notes.md",
+      "title": "Jataka Parijata — Volume I notes",
+      "sha256": "e22ec126c9b5a81c9c5c200ff557a6a2b5658ee805121fa58070bc6c4e23c84a",
+      "bytes": 140161,
+      "author": "Vaidyanatha Dikshita (c. 1425–1450 CE)",
+      "translator": "V. Subrahmanya Sastri, B.A.",
+      "edition": "V. B. Soobbiah & Sons, Bangalore (Vol. I)",
+      "tradition": "classical-crosscheck"
+    },
+    {
+      "code": "JP2",
+      "file": "Jataka Parijata Vol 2 Complete Notes.md",
+      "title": "Jataka Parijata — Volume II notes",
+      "sha256": "738bcb396be51bd4d56a736a9b7d27260d3b03335512d2bc8787130c31a4c08d",
+      "bytes": 85446,
+      "author": "Vaidyanatha Dikshita (c. 1425–1450 CE)",
+      "translator": "V. Subrahmanya Sastri, B.A.",
+      "edition": "V. B. Soobbiah & Sons, Bangalore (Vol. II)",
+      "tradition": "classical-crosscheck"
+    },
+    {
+      "code": "PHALA",
+      "file": "Phaladeepika Complete Notes.md",
+      "title": "Phaladeepika — English notes",
+      "sha256": "1c5d02c2d400befb1b962f38453bbfc1b3ae9c46d553df07d292c0f85496a398",
+      "bytes": 289864,
+      "author": "Mantreswara (13th c. CE)",
+      "translator": "Dr. G. S. Kapoor / V. Subrahmanya Sastri",
+      "edition": "Ranjan Publications, New Delhi (English translation & notes)",
+      "tradition": "classical-crosscheck"
+    },
+    {
+      "code": "BHR",
+      "file": "Bhrigu Samhita Complete English Notes.md",
+      "title": "Bhrigu Samhita — English notes",
+      "sha256": "f6b492a32bca27e5568a2aef520aa9c2ce7f22792cb675c0af248839ba44249a",
+      "bytes": 1056907,
+      "author": "Traditional Bhrigu compilation",
+      "translator": "Rajesh Dixit (compiler & commentator)",
+      "edition": "638 pp., 3 Khandas, 1,635 Kundali case entries",
+      "tradition": "bhrigu"
+    }
+  ],
+  "legacy_citation_redirects": {
+    "BPHS1:L000508": {
+      "default": "BPHS1:L000511",
+      "reason": "Chapter metadata stub -> 7.1 Four Varga Groupings (Shlokas 1-9)"
+    },
+    "BPHS1:L000671": {
+      "default": "BPHS1:L000672",
+      "reason": "Chapter metadata stub -> 10.1 Nine Cancellations of Balarishta"
+    },
+    "BPHS1:L000690": {
+      "default": "BPHS1:L000691",
+      "secondary": "BPHS1:L000691",
+      "reason": "Chapter metadata stub -> 11.1/11.2 Bhava Significations & Bhava Vriddhi"
+    },
+    "BPHS1:L000716": {
+      "default": "BPHS1:L000717",
+      "reason": "Chapter metadata stub -> 12.1 First House Shloka Rules"
+    },
+    "BPHS1:L001243": {
+      "default": "BPHS1:L001244",
+      "reason": "Chapter metadata stub -> 26.1 Planetary Aspects"
+    },
+    "BPHS1:L001271": {
+      "default": "BPHS1:L001272",
+      "secondary": "BPHS1:L001272",
+      "reason": "Chapter metadata stub -> 27.2 Minimum Required Shadbala"
+    },
+    "BPHS1:L001367": {
+      "default": "BPHS1:L001368",
+      "reason": "Chapter metadata stub -> 30.1 Upapada Marital Diagnostics"
+    },
+    "BPHS1:L001528": {
+      "default": "BPHS1:L001529",
+      "reason": "Chapter metadata stub -> 33.2 Karakamsa & Swamsa Effects"
+    },
+    "BPHS1:L001975": {
+      "default": "BPHS1:L001976",
+      "reason": "Chapter metadata stub -> 45.1 Baladi Avasthas"
+    },
+    "BPHS2:L000070": {
+      "default": "BPHS2:L000073",
+      "reason": "Chapter metadata stub -> 46.1 Vimshottari & Nakshatra Dasas"
+    },
+    "BPHS2:L000212": {
+      "default": "BPHS2:L000217",
+      "reason": "Chapter metadata stub -> 48.1 House-Lord Dasa Matrix"
+    },
+    "BPHS2:L000272": {
+      "default": "BPHS2:L000289",
+      "reason": "Chapter metadata stub -> 51.1 Antardasa Mathematical Rules"
+    },
+    "BPHS2:L000854": {
+      "default": "BPHS2:L000859",
+      "reason": "Chapter metadata stub -> 84.1 Navagraha Shanti Protocol"
+    },
+    "JP1:L000341": {
+      "default": "JP1:L000343",
+      "secondary": "JP1:L000354",
+      "reason": "Heading stub -> Drishti & Shadbala"
+    },
+    "JP1:L000691": {
+      "default": "JP1:L000701",
+      "reason": "Heading stub -> 8.2 Rajayogabhanga & Daridrayoga"
+    },
+    "JP2:L000206": {
+      "default": "JP2:L000230",
+      "by_topic": {
+        "nature": "JP2:L000216",
+        "money": "JP2:L000230"
+      },
+      "reason": "Heading stub -> 1st/2nd Bhava rules"
+    },
+    "JP2:L000254": {
+      "default": "JP2:L000271",
+      "by_topic": {
+        "property": "JP2:L000271",
+        "education": "JP2:L000271",
+        "parents": "JP2:L000271",
+        "siblings": "JP2:L000256",
+        "travel": "JP2:L000256"
+      },
+      "reason": "Combined 3rd/4th Bhava chapter heading split by semantic topic (4th Sukhabhava for property/education/mother; 3rd Bhratribhava for siblings/journeys)"
+    },
+    "JP2:L000293": {
+      "default": "JP2:L000309",
+      "by_topic": {
+        "children": "JP2:L000309",
+        "education": "JP2:L000309",
+        "health": "JP2:L000349"
+      },
+      "reason": "Combined 5th/6th Bhava chapter heading split by topic"
+    },
+    "JP2:L000295": {
+      "default": "JP2:L000309",
+      "reason": "Heading stub -> 5th Bhava Progeny rules"
+    },
+    "JP2:L000356": {
+      "default": "JP2:L000358",
+      "by_topic": {
+        "marriage": "JP2:L000358",
+        "travel": "JP2:L000378"
+      },
+      "reason": "Combined 7th/8th/9th Bhava chapter heading split by topic"
+    },
+    "JP2:L000386": {
+      "default": "JP2:L000422",
+      "by_topic": {
+        "career": "JP2:L000388",
+        "money": "JP2:L000422",
+        "travel": "JP2:L000422"
+      },
+      "reason": "Combined 10th/11th/12th Bhava chapter heading split by topic"
+    },
+    "PHALA:L000337": {
+      "default": "PHALA:L000343",
+      "reason": "Heading stub -> Shadbala Sthana Bala"
+    },
+    "PHALA:L000983": {
+      "default": "PHALA:L000985",
+      "reason": "Heading stub -> Twelve Ascendants & Moon Signs"
+    },
+    "PHALA:L001050": {
+      "default": "PHALA:L001052",
+      "reason": "Heading stub -> Kalatra Bhava Marital Felicity & Exceptions"
+    },
+    "PHALA:L001161": {
+      "default": "PHALA:L001163",
+      "reason": "Heading stub -> Putra Bhava Progeny & Exceptions"
+    },
+    "PHALA:L001581": {
+      "default": "PHALA:L001583",
+      "secondary": "PHALA:L001630",
+      "reason": "Heading stub -> House Effects & Transit Fructification"
+    },
+    "PHALA:L002555": {
+      "default": "PHALA:L002557",
+      "reason": "Heading stub -> Pravrajya & Moksha Yogas"
+    },
+    "SAR1:L003539": {
+      "default": "SAR1:L003563",
+      "reason": "Heading stub -> Pravrajya Sloka 2"
+    },
+    "SAR1:L004494": {
+      "default": "SAR1:L004515",
+      "reason": "Heading stub -> Chandra Charadhyaya Sloka 1"
+    },
+    "SAR2:L000450": {
+      "default": "SAR2:L000452",
+      "reason": "Heading stub -> 7x12 Planet-in-Bhava Matrix"
+    },
+    "SAR2:L000621": {
+      "default": "SAR2:L001283",
+      "by_topic": {
+        "career": "SAR2:L001283",
+        "health": "JP2:L000349"
+      },
+      "reason": "Quarantined unresolved OCR corruption (Mars in 6th); replaced with clean Karmadhyaya rule for career"
+    },
+    "SAR2:L001281": {
+      "default": "SAR2:L001283",
+      "reason": "Heading stub -> Karmadhyaya Livelihood Rules (Slokas 1-82)"
+    },
+    "SAR2:L001381": {
+      "default": "PHALA:L001583",
+      "reason": "Heading stub -> Bhava effects"
+    },
+    "SAR2:L002503": {
+      "default": "SAR2:L002507",
+      "reason": "Heading stub -> Trigunas Slokas 1-5"
+    },
+    "SAR2:L002589": {
+      "default": "SAR2:L002591",
+      "reason": "Heading stub -> Rajayoga Bhanga key rules"
+    },
+    "BPHS1:L000342": {
+      "default": "BPHS1:L000359",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000377": {
+      "default": "BPHS1:L000378",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000404": {
+      "default": "BPHS1:L000410",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000553": {
+      "default": "BPHS1:L000554",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000674": {
+      "default": "BPHS1:L000675",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000693": {
+      "default": "BPHS1:L000694",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000710": {
+      "default": "BPHS1:L000711",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000719": {
+      "default": "BPHS1:L000720",
+      "reason": "Re-anchored to first anchorable rule chunk in the target chapter (baseline anchorability fix, 2026-12-03)."
+    },
+    "BPHS1:L000798": {
+      "default": "BPHS1:L000804",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000803": {
+      "default": "BPHS1:L000804",
+      "reason": "BPHS1 house-route ref re-anchored to the correct house chapter's first chunk after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000823": {
+      "default": "BPHS1:L000824",
+      "reason": "BPHS1 house-route ref re-anchored to the correct house chapter's first chunk after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000844": {
+      "default": "BPHS1:L000845",
+      "reason": "BPHS1 house-route ref re-anchored to the correct house chapter's first chunk after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000865": {
+      "default": "BPHS1:L000866",
+      "reason": "BPHS1 house-route ref re-anchored to the correct house chapter's first chunk after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000889": {
+      "default": "BPHS1:L000890",
+      "reason": "BPHS1 house-route ref re-anchored to the correct house chapter's first chunk after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000920": {
+      "default": "BPHS1:L000921",
+      "reason": "BPHS1 house-route ref re-anchored to the correct house chapter's first chunk after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000938": {
+      "default": "BPHS1:L000952",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000968": {
+      "default": "BPHS1:L000969",
+      "reason": "BPHS1 house-route ref re-anchored to the correct house chapter's first chunk after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000974": {
+      "default": "BPHS1:L000989",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000988": {
+      "default": "BPHS1:L000989",
+      "reason": "BPHS1 house-route ref re-anchored to the correct house chapter's first chunk after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L001002": {
+      "default": "BPHS1:L001003",
+      "reason": "BPHS1 house-route ref re-anchored to the correct house chapter's first chunk after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L001016": {
+      "default": "BPHS1:L001018",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L001017": {
+      "default": "BPHS1:L001018",
+      "reason": "BPHS1 house-route ref re-anchored to the correct house chapter's first chunk after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L001033": {
+      "default": "BPHS1:L001034",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L001246": {
+      "default": "BPHS1:L001247",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L001274": {
+      "default": "BPHS1:L001275",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L001285": {
+      "default": "BPHS1:L001286",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L001370": {
+      "default": "BPHS1:L001371",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L001391": {
+      "default": "BPHS1:L001392",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L001545": {
+      "default": "BPHS1:L001546",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L001809": {
+      "default": "BPHS1:L001810",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L001839": {
+      "default": "BPHS1:L001840",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L001981": {
+      "default": "BPHS1:L001982",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS2:L000195": {
+      "default": "BPHS2:L000203",
+      "reason": "Re-anchored to first anchorable rule chunk in the target chapter (baseline anchorability fix, 2026-12-03)."
+    },
+    "BPHS2:L000215": {
+      "default": "BPHS2:L000217",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS2:L000247": {
+      "default": "BPHS2:L000263",
+      "reason": "Re-anchored to first anchorable rule chunk in the target chapter (baseline anchorability fix, 2026-12-03)."
+    },
+    "BPHS2:L000256": {
+      "default": "BPHS2:L000263",
+      "reason": "Re-anchored to first anchorable rule chunk in the target chapter (baseline anchorability fix, 2026-12-03)."
+    },
+    "BPHS2:L000275": {
+      "default": "BPHS2:L000289",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS2:L000857": {
+      "default": "BPHS2:L000859",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "JP1:L001190": {
+      "default": "JP1:L001088",
+      "reason": "Re-anchored to current chunk boundary after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    },
+    "BPHS1:L000951": {
+      "default": "BPHS1:L000952",
+      "reason": "BPHS1 house-route ref re-anchored to the correct house chapter's first chunk after BPHS MD line-structure update (2026-12-03 baseline fix)."
+    }
+  },
+  "quarantined_ocr_chunks": [
+    {
+      "ref_id": "SAR1:L004673",
+      "book": "SAR1",
+      "heading": "Saravali of Kalyana Varma — Volume I (Chapters 1–26): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 23: Effects of the Moon in Various Rasis & Aspects (Chandra Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 58 — Moon In Sagiitarids",
+      "lines": [
+        4673,
+        4684
+      ],
+      "ocr_score": 10,
+      "ocr_samples": [
+        "w1ll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000067",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 27: Effects of Jupiter in Various Signs & Aspects (Guru Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 3-4",
+      "lines": [
+        67,
+        78
+      ],
+      "ocr_score": 10,
+      "ocr_samples": [
+        "min1stership",
+        "stren9th",
+        "I1th",
+        "thc",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000081",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 27: Effects of Jupiter in Various Signs & Aspects (Guru Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 7-8 — Jupiter In Cancer",
+      "lines": [
+        81,
+        94
+      ],
+      "ocr_score": 7,
+      "ocr_samples": [
+        "enJo5dng",
+        "JUP0ER",
+        "de1rcnd",
+        "ttre",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000095",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 27: Effects of Jupiter in Various Signs & Aspects (Guru Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 7-8 — Jupiter In Cancer",
+      "lines": [
+        95,
+        100
+      ],
+      "ocr_score": 7,
+      "ocr_samples": [
+        "Accordir4l",
+        "de8th",
+        "wlll",
+        "ttre"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000109",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 27: Effects of Jupiter in Various Signs & Aspects (Guru Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 15-16 — Jupiter In Scorpio",
+      "lines": [
+        109,
+        118
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "S4gtttarius",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000119",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 27: Effects of Jupiter in Various Signs & Aspects (Guru Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 17-18",
+      "lines": [
+        119,
+        132
+      ],
+      "ocr_score": 8,
+      "ocr_samples": [
+        "min1ster",
+        "Sa9thtarius",
+        "monet4ry",
+        "rlg5ht",
+        "Spiritu^l",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000133",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 27: Effects of Jupiter in Various Signs & Aspects (Guru Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 17-18",
+      "lines": [
+        133,
+        138
+      ],
+      "ocr_score": 6,
+      "ocr_samples": [
+        "wher6as",
+        "s1ster",
+        "Badhaka5thana",
+        "Moneta4r",
+        "enJo5nnent",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000145",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 27: Effects of Jupiter in Various Signs & Aspects (Guru Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 25-30 — Jupiter In Aries/Scorpio In Aspect To Others",
+      "lines": [
+        145,
+        152
+      ],
+      "ocr_score": 4,
+      "ocr_samples": [
+        "th6re",
+        "f6Uowea",
+        "exalta6on"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000212",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 28: Effects of Venus in Various Signs & Aspects (Sukra Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 3-4",
+      "lines": [
+        212,
+        225
+      ],
+      "ocr_score": 6,
+      "ocr_samples": [
+        "stren9th",
+        "a5thma",
+        "patern4l",
+        "rrrafil^ge",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000226",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 28: Effects of Venus in Various Signs & Aspects (Sukra Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 7-8",
+      "lines": [
+        226,
+        233
+      ],
+      "ocr_score": 7,
+      "ocr_samples": [
+        "rllmln1strlng",
+        "ras0ng",
+        "l6ses",
+        "thc",
+        "wlll",
+        "ttre"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000234",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 28: Effects of Venus in Various Signs & Aspects (Sukra Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 910 — Wnus In Leo",
+      "lines": [
+        234,
+        241
+      ],
+      "ocr_score": 15,
+      "ocr_samples": [
+        "stren9th",
+        "etren9th",
+        "po5thon",
+        "I'eo",
+        "thc",
+        "wlll",
+        "l'er",
+        "ttre"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000258",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 28: Effects of Venus in Various Signs & Aspects (Sukra Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 15-16 — Venus In Scorpio",
+      "lines": [
+        258,
+        269
+      ],
+      "ocr_score": 8,
+      "ocr_samples": [
+        "Sa9thtartus",
+        "S2gittarius",
+        "q6i",
+        "wlll",
+        "rratlve",
+        "thc",
+        "yogakara^ka"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000270",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 28: Effects of Venus in Various Signs & Aspects (Sukra Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 15-16 — Venus In Scorpio",
+      "lines": [
+        270,
+        281
+      ],
+      "ocr_score": 7,
+      "ocr_samples": [
+        "d1stress",
+        "stren9ths",
+        "adver3e",
+        "rratlve",
+        "thc",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000282",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 28: Effects of Venus in Various Signs & Aspects (Sukra Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 15-16 — Venus In Scorpio",
+      "lines": [
+        282,
+        285
+      ],
+      "ocr_score": 4,
+      "ocr_samples": [
+        "stren9th",
+        "lnsl6yrtflcant",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000292",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 28: Effects of Venus in Various Signs & Aspects (Sukra Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 31.36 — Venus In Own House In Aspect To Oth. Ers",
+      "lines": [
+        292,
+        307
+      ],
+      "ocr_score": 6,
+      "ocr_samples": [
+        "stren9th",
+        "d1stress",
+        "thc"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000308",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 28: Effects of Venus in Various Signs & Aspects (Sukra Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 49.64",
+      "lines": [
+        308,
+        313
+      ],
+      "ocr_score": 5,
+      "ocr_samples": [
+        "rnhr1ster",
+        "thc"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000314",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 28: Effects of Venus in Various Signs & Aspects (Sukra Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 55.60",
+      "lines": [
+        314,
+        322
+      ],
+      "ocr_score": 4,
+      "ocr_samples": [
+        "stnen9th",
+        "fr4eriiury",
+        "HOT]SE",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000343",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 29: Effects of Saturn in Various Rasis & Aspects (Sani Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 6-6 — Saturn In Gemini",
+      "lines": [
+        343,
+        350
+      ],
+      "ocr_score": 9,
+      "ocr_samples": [
+        "d1stress",
+        "Sa9thtarlus",
+        "wlll",
+        "rratlve",
+        "thc"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000373",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 29: Effects of Saturn in Various Rasis & Aspects (Sani Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 13-14",
+      "lines": [
+        373,
+        378
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "wlll",
+        "l'credlble"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000379",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 29: Effects of Saturn in Various Rasis & Aspects (Sani Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 16-16 — Saturn In Scorpio",
+      "lines": [
+        379,
+        388
+      ],
+      "ocr_score": 10,
+      "ocr_samples": [
+        "stren9th",
+        "Sa9thtarfus",
+        "s1sters",
+        "wlll",
+        "ttre",
+        "wiII",
+        "thc"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000389",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 29: Effects of Saturn in Various Rasis & Aspects (Sani Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 16-16 — Saturn In Scorpio",
+      "lines": [
+        389,
+        398
+      ],
+      "ocr_score": 20,
+      "ocr_samples": [
+        "marrta4ps",
+        "po5thon",
+        "stren9th",
+        "l1sten",
+        "wlll",
+        "thc",
+        "lt^lgatlons"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000437",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 29: Effects of Saturn in Various Rasis & Aspects (Sani Charadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 55-60 — Saturn Injupiter'S Rasiand'N Aspectto Others",
+      "lines": [
+        437,
+        442
+      ],
+      "ocr_score": 4,
+      "ocr_samples": [
+        "Sa9thttartus",
+        "mln1ster",
+        "thc"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000501",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 6",
+      "lines": [
+        501,
+        512
+      ],
+      "ocr_score": 11,
+      "ocr_samples": [
+        "stren9th",
+        "misera6b",
+        "d1stressed",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000549",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 16",
+      "lines": [
+        549,
+        562
+      ],
+      "ocr_score": 7,
+      "ocr_samples": [
+        "not6e",
+        "THE5th",
+        "c10thes",
+        "stren9th",
+        "thc"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000563",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 20",
+      "lines": [
+        563,
+        570
+      ],
+      "ocr_score": 4,
+      "ocr_samples": [
+        "l5th",
+        "thc",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000597",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 26 — Mars In Ascendant",
+      "lines": [
+        597,
+        602
+      ],
+      "ocr_score": 5,
+      "ocr_samples": [
+        "wa1st",
+        "thc"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000607",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 28",
+      "lines": [
+        607,
+        614
+      ],
+      "ocr_score": 5,
+      "ocr_samples": [
+        "d1stressed",
+        "thc"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000615",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 30",
+      "lines": [
+        615,
+        620
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "thc"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000621",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 31",
+      "lines": [
+        621,
+        640
+      ],
+      "ocr_score": 26,
+      "ocr_samples": [
+        "at2T",
+        "l44RS",
+        "THE5th",
+        "de8th",
+        "nattvit5i",
+        "ll4ARS",
+        "lt4ARS",
+        "it4AR"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000641",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 31",
+      "lines": [
+        641,
+        644
+      ],
+      "ocr_score": 6,
+      "ocr_samples": [
+        "de8th",
+        "mathema0cs",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000645",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 39",
+      "lines": [
+        645,
+        652
+      ],
+      "ocr_score": 6,
+      "ocr_samples": [
+        "Mercu4i",
+        "s1sters",
+        "ttre",
+        "t]rat",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000677",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 45",
+      "lines": [
+        677,
+        684
+      ],
+      "ocr_score": 11,
+      "ocr_samples": [
+        "po5thon",
+        "TFI4pth",
+        "strcn9th",
+        "thc",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000685",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 47",
+      "lines": [
+        685,
+        692
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "cl1stingrrlshecl",
+        "thc",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000713",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 51",
+      "lines": [
+        713,
+        720
+      ],
+      "ocr_score": 6,
+      "ocr_samples": [
+        "establtshir4l",
+        "wlll",
+        "thc"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000721",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 62",
+      "lines": [
+        721,
+        734
+      ],
+      "ocr_score": 7,
+      "ocr_samples": [
+        "notir4i",
+        "somethtr4E",
+        "thc",
+        "wlll",
+        "ttre"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000769",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 62 — Venus In Lagna",
+      "lines": [
+        769,
+        778
+      ],
+      "ocr_score": 7,
+      "ocr_samples": [
+        "s1sters",
+        "stren9th",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000895",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 30: Effects of Planets in Bhavas (Bhavadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 86-87",
+      "lines": [
+        895,
+        903
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "stren9th",
+        "itren9th"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000932",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 31: Two Planets in Angles (Kendradhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 14-17",
+      "lines": [
+        932,
+        935
+      ],
+      "ocr_score": 4,
+      "ocr_samples": [
+        "min1ster",
+        "ANGL^OS",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L000948",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 31: Two Planets in Angles (Kendradhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 30.33 — Moon-Mercury Conjunction In Angles",
+      "lines": [
+        948,
+        955
+      ],
+      "ocr_score": 6,
+      "ocr_samples": [
+        "stren9th",
+        "sc5thras",
+        "c10thes",
+        "h1story"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L001012",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 32: Ninth House and Effects Thereof (Navamadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 8",
+      "lines": [
+        1012,
+        1017
+      ],
+      "ocr_score": 6,
+      "ocr_samples": [
+        "stren9th"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L001026",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 32: Ninth House and Effects Thereof (Navamadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 5",
+      "lines": [
+        1026,
+        1043
+      ],
+      "ocr_score": 8,
+      "ocr_samples": [
+        "stren9th",
+        "mtn1ster",
+        "rtren9th",
+        "u6vtdle",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L001086",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 32: Ninth House and Effects Thereof (Navamadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 1647",
+      "lines": [
+        1086,
+        1091
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "e6a",
+        "E6g",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L001298",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 33: Tenth House and Effects Thereof (Karmadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 1",
+      "lines": [
+        1298,
+        1301
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "Karma5thar",
+        "stren9th"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L001302",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 33: Tenth House and Effects Thereof (Karmadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 3-6",
+      "lines": [
+        1302,
+        1313
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "patron9e",
+        "rt1stt",
+        "wit]r"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L001320",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 33: Tenth House and Effects Thereof (Karmadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 28",
+      "lines": [
+        1320,
+        1331
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "l0ttr",
+        "l6th",
+        "h1story"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L001366",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 33: Tenth House and Effects Thereof (Karmadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 81",
+      "lines": [
+        1366,
+        1371
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "l0tlt",
+        "stren9th"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L001421",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 34: Different Houses and Worldly Affairs (Bhava Viseshadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 14",
+      "lines": [
+        1421,
+        1436
+      ],
+      "ocr_score": 4,
+      "ocr_samples": [
+        "Mercu4r",
+        "incrcas6s",
+        "ttre"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L001605",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 34: Different Houses and Worldly Affairs (Bhava Viseshadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 73",
+      "lines": [
+        1605,
+        1610
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "d1stressed",
+        "stren9th"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L001795",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 35: Raja Yogas (Rajayogadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 24",
+      "lines": [
+        1795,
+        1804
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "Mercur5i",
+        "Mercu4l",
+        "ttre"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L001811",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 35: Raja Yogas (Rajayogadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 27",
+      "lines": [
+        1811,
+        1816
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "stren9th",
+        "p]oduce"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L001909",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 35: Raja Yogas (Rajayogadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 49",
+      "lines": [
+        1909,
+        1926
+      ],
+      "ocr_score": 6,
+      "ocr_samples": [
+        "stren9th",
+        "ttre",
+        "rratlve"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L001965",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 35: Raja Yogas (Rajayogadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 63",
+      "lines": [
+        1965,
+        1970
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "stren9th",
+        "len9th"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L002005",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 35: Raja Yogas (Rajayogadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 74",
+      "lines": [
+        2005,
+        2014
+      ],
+      "ocr_score": 4,
+      "ocr_samples": [
+        "stren9th",
+        "ttre",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L002035",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 35: Raja Yogas (Rajayogadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 83",
+      "lines": [
+        2035,
+        2038
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "stren9th",
+        "Mercu4r"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L002101",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 35: Raja Yogas (Rajayogadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 99",
+      "lines": [
+        2101,
+        2110
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "stren9th",
+        "ttre"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L002133",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 35: Raja Yogas (Rajayogadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 121",
+      "lines": [
+        2133,
+        2142
+      ],
+      "ocr_score": 6,
+      "ocr_samples": [
+        "stren9ths",
+        "stren9th"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L002189",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 35: Raja Yogas (Rajayogadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 139",
+      "lines": [
+        2189,
+        2194
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "l4O",
+        "r3ys",
+        "rratlve"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L002417",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 36: Planetary Rays (Rasmi Chintadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 6",
+      "lines": [
+        2417,
+        2422
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "l9O",
+        "ttre"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L002435",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 36: Planetary Rays (Rasmi Chintadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 12-16",
+      "lines": [
+        2435,
+        2442
+      ],
+      "ocr_score": 8,
+      "ocr_samples": [
+        "min1stership",
+        "l0OO",
+        "etren9th",
+        "B7lBg",
+        "ttre",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L002478",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 37: Panchamahapurusha Yogas (Panchamahapurusha Yogadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 5-7",
+      "lines": [
+        2478,
+        2481
+      ],
+      "ocr_score": 5,
+      "ocr_samples": [
+        "stren9th",
+        "len9th",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L002912",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 41: Moola Dasa (Mooladasadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 35-30",
+      "lines": [
+        2912,
+        2917
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "jt4ARS",
+        "ttre"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L002954",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 41: Moola Dasa (Mooladasadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 60-65 — Moon'S Dasa",
+      "lines": [
+        2954,
+        2957
+      ],
+      "ocr_score": 4,
+      "ocr_samples": [
+        "de8th",
+        "stren9th"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L002964",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 41: Moola Dasa (Mooladasadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 69",
+      "lines": [
+        2964,
+        2967
+      ],
+      "ocr_score": 4,
+      "ocr_samples": [
+        "stren9th"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L003061",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 42: Effects of Sub-Periods (Antardasadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 24 — Mars Dasa-Sun Bhukii",
+      "lines": [
+        3061,
+        3064
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "lf4ARS",
+        "il4ARS",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L003203",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 45: Effects of Planetary Dignities (Graha Sthitadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 15-18 — Effects Of Pi,Anet In Fall",
+      "lines": [
+        3203,
+        3208
+      ],
+      "ocr_score": 5,
+      "ocr_samples": [
+        "d1stress",
+        "e4emy",
+        "rratlve",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L003209",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 45: Effects of Planetary Dignities (Graha Sthitadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 22 — Effects In Navamsa",
+      "lines": [
+        3209,
+        3218
+      ],
+      "ocr_score": 7,
+      "ocr_samples": [
+        "qr6q",
+        "stren9th",
+        "c10thes",
+        "MOOI^A",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L003257",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 46: Female Horoscopy (Stri Jatakadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 3-4",
+      "lines": [
+        3257,
+        3264
+      ],
+      "ocr_score": 6,
+      "ocr_samples": [
+        "E6e",
+        "t6cqi",
+        "g6Er",
+        "h1story",
+        "ttre"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L003265",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 46: Female Horoscopy (Stri Jatakadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 14 — Beastly Lust Of Afemale",
+      "lines": [
+        3265,
+        3272
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "stren9th",
+        "ttre"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L003332",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 47: Aphorisms of Death (Niryanadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 1 — R.Easons Of Death",
+      "lines": [
+        3332,
+        3341
+      ],
+      "ocr_score": 6,
+      "ocr_samples": [
+        "se4rents",
+        "a5thma",
+        "spleena4r",
+        "Mercu4r",
+        "de8th"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L003482",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 48: Lost Horoscopy — Effects of the 12 Rising Signs (Nashta Jataka: Lagnadhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 38.41 — Effects Of Birth In Capricorn Ascendai,It",
+      "lines": [
+        3482,
+        3491
+      ],
+      "ocr_score": 4,
+      "ocr_samples": [
+        "stren9th",
+        "ascendir4l",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L003573",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 50: Effects of Decanates in Lost Horoscopy (Drekkana Phaladhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 26-27 — Decai,Iates Insaciiiiarius",
+      "lines": [
+        3573,
+        3580
+      ],
+      "ocr_score": 4,
+      "ocr_samples": [
+        "p8th",
+        "ttre",
+        "l'nature",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L003626",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 51: Effects of the 108 Navamsas (Navamsa Phaladhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 1",
+      "lines": [
+        3626,
+        3637
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "rratlve",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L003640",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 51: Effects of the 108 Navamsas (Navamsa Phaladhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 38-46",
+      "lines": [
+        3640,
+        3647
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "de8th",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L003664",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 51: Effects of the 108 Navamsas (Navamsa Phaladhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 47-55",
+      "lines": [
+        3664,
+        3675
+      ],
+      "ocr_score": 3,
+      "ocr_samples": [
+        "ctren9th",
+        "wa1st",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    },
+    {
+      "ref_id": "SAR2:L003676",
+      "book": "SAR2",
+      "heading": "Saravali of Kalyana Varma — Volume II (Chapters 27–55): Complete Study Notes, Structured Tables, ASCII Diagrams & Unabridged Sloka Commentary > Chapter 51: Effects of the 108 Navamsas (Navamsa Phaladhyaya) > B. Complete Sloka-by-Sloka English Translation & Commentary > Sloka 83-91",
+      "lines": [
+        3676,
+        3693
+      ],
+      "ocr_score": 11,
+      "ocr_samples": [
+        "stren9th",
+        "ego1stic",
+        "min1ster",
+        "wlll"
+      ],
+      "status": "unresolved_ocr_quarantined_pending_edition_reconciliation"
+    }
+  ]
+}

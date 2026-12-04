@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MyAstro verified consultation synthesis",
+  "type": "object",
+  "required": ["coverage", "conclusions"],
+  "properties": {
+    "schema_version": {"enum": [1, 2]},
+    "frame_resolutions": {"type": "array"},
+    "interpretive_reviews": {"type": "array"},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "finding_id", "type", "text"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^CL[0-9]{2,}$"},
+          "finding_id": {"type": "string", "pattern": "^F[1-9][0-9]*$"},
+          "outcome_id": {"type": ["string", "null"], "pattern": "^O[1-9][0-9]*$"},
+          "type": {"enum": ["chart_fact", "interpretation", "time_window", "user_report", "limitation"]},
+          "owner": {"enum": ["native", "partner", "joint"]},
+          "frame": {"type": "string", "minLength": 1},
+          "text": {"type": "string", "minLength": 4},
+          "path": {"type": ["string", "null"]},
+          "value": {},
+          "window": {
+            "anyOf": [
+              {"type": "null"},
+              {
+                "type": "object",
+                "required": ["start", "end"],
+                "properties": {
+                  "start": {"type": "string", "format": "date"},
+                  "end": {"type": "string", "format": "date"}
+                }
+              }
+            ]
+          },
+          "permitted_precision": {"enum": ["none", "year", "quarter", "month", "day", "period"]},
+          "in_public_answer": {"type": "boolean"}
+        }
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "reason", "paths"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^C[0-9]{2,}$"},
+          "status": {"enum": ["checked", "not_applicable", "unavailable"]},
+          "reason": {"type": "string", "minLength": 1},
+          "paths": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "conclusions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "outcome_id", "check_ids", "finding", "verdict", "confidence",
+          "public_excerpt", "counter_status", "timed", "window",
+          "connections", "countercheck", "weighting", "evidence"
+        ],
+        "properties": {
+          "id": {"type": "string", "pattern": "^F[1-9][0-9]*$"},
+          "outcome_id": {"type": "string", "pattern": "^O[1-9][0-9]*$"},
+          "check_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "finding": {"type": "string", "minLength": 1},
+          "verdict": {"enum": ["favorable", "mixed", "adverse", "insufficient"]},
+          "confidence": {"enum": ["strong", "moderate", "qualified", "insufficient"]},
+          "public_excerpt": {"type": "string", "minLength": 12, "maxLength": 600},
+          "counter_status": {"enum": ["present", "absent", "mitigated", "unresolved"]},
+          "counter_evaluation": {"type": ["object", "null"]},
+          "timed": {"type": "boolean"},
+          "permitted_precision": {"enum": ["none", "year", "quarter", "month", "day", "period"]},
+          "window": {
+            "anyOf": [
+              {"type": "null"},
+              {
+                "type": "object",
+                "required": ["start", "end"],
+                "properties": {
+                  "start": {"type": "string", "format": "date"},
+                  "end": {"type": "string", "format": "date"}
+                }
+              }
+            ]
+          },
+          "sensitivity_paths": {"type": "array", "items": {"type": "string"}},
+          "connections": {"type": "string", "minLength": 1},
+          "countercheck": {"type": "string", "minLength": 1},
+          "weighting": {"type": "string", "minLength": 1},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "layer", "rule_id", "path", "value", "role",
+                "factor", "application", "conditions_checked", "exceptions_checked"
+              ],
+              "properties": {
+                "layer": {"enum": ["natal", "division", "condition", "combination", "period", "trigger"]},
+                "rule_id": {"type": "string", "pattern": "^R[1-9][0-9]*$"},
+                "path": {"type": "string", "minLength": 1},
+                "role": {"enum": ["supports", "qualifies", "counters", "unavailable"]},
+                "eval_mode": {"enum": ["computed", "interpretive"]},
+                "owner": {"type": "string"},
+                "factor": {"type": "string", "minLength": 1},
+                "application": {"type": "string", "minLength": 1},
+                "conditions_checked": {"type": "string", "minLength": 1},
+                "exceptions_checked": {"type": "string", "minLength": 1}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

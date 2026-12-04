@@ -1,0 +1,1649 @@
+{
+  "schema_version": 1,
+  "verified_count": 41,
+  "policy": "Every entry is anchored verbatim to an immutable chunk in references/, carries edition/page/verse provenance and a SHA-256 content fingerprint, separates verbatim text from structured summary, and links explicit conditions and exception passages.",
+  "rules": [
+    {
+      "ref_id": "BPHS1:L000694",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–13",
+      "book_pages": "103–105",
+      "pdf_pages": "131–133",
+      "lines": [
+        693,
+        709
+      ],
+      "content_sha256": "d21aa7b925e28ef15f6b503a1c8087408183f9f9f1579699f1d2f8a0d0e5dbd8",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "general",
+        "nature",
+        "marriage",
+        "career",
+        "money",
+        "property",
+        "parents",
+        "siblings",
+        "children",
+        "health",
+        "travel",
+        "education",
+        "spirituality"
+      ],
+      "reference_frame": "D1 whole-sign houses from Ascendant",
+      "period_system": null,
+      "verbatim_anchor": "| House (*Bhava*) | Classical Sanskrit Name | Primary Significations Defined by Maharishi Parasara |",
+      "rule_summary": "Twelve bhava significations defined by Parashara (Tanu through Vyaya).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Assess house, house lord, and natural karaka together in D1.",
+      "exceptions": "Affliction, combustion, or dusthana placement modifies signified fruits.",
+      "exception_refs": [
+        "BPHS1:L000711",
+        "BPHS1:L000554"
+      ],
+      "applicable_outcomes": [
+        "tendency",
+        "background"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L000711",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 14–16",
+      "book_pages": "103–105",
+      "pdf_pages": "131–133",
+      "lines": [
+        710,
+        715
+      ],
+      "content_sha256": "46e060ba6c8dbd75177e5cd67983bda46cee7f6546458a81ff6d3ba6c07bc15d",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "general",
+        "marriage",
+        "career",
+        "money",
+        "property",
+        "parents",
+        "siblings",
+        "children",
+        "health",
+        "travel",
+        "education",
+        "compatibility"
+      ],
+      "reference_frame": "D1 whole-sign houses from Ascendant",
+      "period_system": null,
+      "verbatim_anchor": "- **Bhava Vriddhi (Prosperity of a House):** A house flourishes when it is occupied or aspected by **its own Lord** or by **Natural Benefics** (Jupiter, Venus, waxing Moon,",
+      "rule_summary": "Bhava Vriddhi vs Bhava Nasa: a house prospers with its own lord or benefics and suffers from malefics without benefic relief.",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Check house occupants, aspects from own lord/benefics, and lord's house placement.",
+      "exceptions": "Malefic association, combustion, debilitation, or lord in 6th/8th/12th causes Bhava Nasa unless cancelled.",
+      "exception_refs": [
+        "BPHS1:L000554",
+        "PHALA:L001468"
+      ],
+      "applicable_outcomes": [
+        "tendency",
+        "compatibility"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L000720",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–14",
+      "book_pages": "106–111",
+      "pdf_pages": "134–139",
+      "lines": [
+        719,
+        733
+      ],
+      "content_sha256": "d6e53afde6150d42c274df1cc435680b189406aec9b14b2e239644b214686575",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "nature",
+        "health",
+        "general"
+      ],
+      "reference_frame": "D1 Ascendant and Lagna lord",
+      "period_system": null,
+      "verbatim_anchor": "- **Physical Health & Comfort (Shlokas 1–3):**",
+      "rule_summary": "First-house and Lagna-lord placement rules for vitality, dignity, and bodily comfort.",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Evaluate Lagna lord in kendra/trikona vs dusthana (6th/8th/12th) and benefic/malefic association.",
+      "exceptions": "Benefic aspect or exaltation mitigates dusthana weakness.",
+      "exception_refs": [
+        "BPHS1:L000711",
+        "BPHS1:L001286"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L000804",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–5",
+      "book_pages": "112–114",
+      "pdf_pages": "140–142",
+      "lines": [
+        803,
+        822
+      ],
+      "content_sha256": "f46779e5ab76f030757e0a5c915762e58c833e41d3f502c39021318c23d88499",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "money"
+      ],
+      "reference_frame": "D1 2nd house, 2nd lord, and Jupiter",
+      "period_system": null,
+      "verbatim_anchor": "- **Combinations for Wealth (*Dhana Yogas*, Shlokas 1–5):**",
+      "rule_summary": "Second-house rules for accumulated wealth, speech, and family resources (Dhana Bhava).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Check 2nd lord in 2nd/kendra/trikona, dignity, and benefic aspects vs dusthana/malefic links.",
+      "exceptions": "2nd lord in 6th/8th/12th or malefics in 2nd without benefic aspect cause financial erosion.",
+      "exception_refs": [
+        "BPHS1:L001840",
+        "JP1:L000701"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L000824",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–4",
+      "book_pages": "115–117",
+      "pdf_pages": "143–145",
+      "lines": [
+        823,
+        843
+      ],
+      "content_sha256": "c2713ae469380b4223341a47a226cf584f7ec5d43d8ba85a2a0172f15cb747e1",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "siblings",
+        "travel"
+      ],
+      "reference_frame": "D1 3rd house, 3rd lord, and Mars",
+      "period_system": null,
+      "verbatim_anchor": "- **Gender of Younger Co-born (Shlokas 1–4):**",
+      "rule_summary": "Third-house rules for younger siblings (Sahaja), courage, initiative, and short journeys.",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Assess 3rd house, 3rd lord, and karaka Mars together with benefic vs malefic influence.",
+      "exceptions": "Affliction or dusthana placement of 3rd lord and Mars harms sibling harmony or vitality.",
+      "exception_refs": [
+        "JP2:L000256",
+        "BPHS1:L000711"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L000845",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–3",
+      "book_pages": "118–120",
+      "pdf_pages": "146–148",
+      "lines": [
+        844,
+        864
+      ],
+      "content_sha256": "3914ff2046f32bfb100b600c695920fbfa21dcc9da21b6233dd373e7bec28493",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "property",
+        "education",
+        "parents",
+        "travel"
+      ],
+      "reference_frame": "D1 4th house, 4th lord, Moon, and Mars/Venus",
+      "period_system": null,
+      "verbatim_anchor": "- **Housing & Landed Property (Shlokas 1–3):**",
+      "rule_summary": "Fourth-house rules for landed property, homes, vehicles, domestic happiness, education, and mother.",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Check 4th lord strength in kendra/trikona/11th, benefic connection, and Moon/4th house state.",
+      "exceptions": "Malefic affliction or weak 4th lord in dusthana disrupts property comfort or maternal wellbeing.",
+      "exception_refs": [
+        "JP2:L000271",
+        "BPHS1:L000711"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L000866",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–6",
+      "book_pages": "121–125",
+      "pdf_pages": "149–153",
+      "lines": [
+        865,
+        888
+      ],
+      "content_sha256": "7ea92e4846d06e4a616991255af60c3c0e923227ae7971b89f6fc7089108a2ba",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "children",
+        "education"
+      ],
+      "reference_frame": "D1 5th house, 5th lord, and Jupiter",
+      "period_system": null,
+      "verbatim_anchor": "- **Auspicious Progeny Yogas (Shlokas 1–6):**",
+      "rule_summary": "Fifth-house rules for progeny, intelligence, learning, and purva-punya (Putra Bhava).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Evaluate 1st-5th lord connection, 5th lord dignity, and karaka Jupiter.",
+      "exceptions": "5th lord in dusthana, combustion, or severe malefic affliction delays or obstructs progeny.",
+      "exception_refs": [
+        "PHALA:L001163",
+        "BPHS1:L000554"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L000890",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–4",
+      "book_pages": "126–130",
+      "pdf_pages": "154–158",
+      "lines": [
+        889,
+        919
+      ],
+      "content_sha256": "48703720216755a2aa838e343383c87bfe4f079e41263741fc5deee7c7903334",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "health",
+        "money"
+      ],
+      "reference_frame": "D1 6th house and 6th lord",
+      "period_system": null,
+      "verbatim_anchor": "- **Ulcers, Bruises & Limb Mapping (Shlokas 1–4):**",
+      "rule_summary": "Sixth-house rules for illness, debts, litigation, obstacles, and service.",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Check 6th lord link to Lagna/8th/12th and malefic vs benefic influence.",
+      "exceptions": "Strong Lagna lord and benefic aspect mitigate 6th-house health/debt afflictions.",
+      "exception_refs": [
+        "BPHS1:L000675",
+        "JP2:L000349"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L000921",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–8",
+      "book_pages": "131–137",
+      "pdf_pages": "159–165",
+      "lines": [
+        920,
+        950
+      ],
+      "content_sha256": "5aaca2c9366f533635d2cfc33280d784534fa4c6bb68f9885f2e4f61e1cd6a05",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "marriage",
+        "compatibility"
+      ],
+      "reference_frame": "D1 7th house, 7th lord, and Venus",
+      "period_system": null,
+      "verbatim_anchor": "- **Virtuous vs. Unhappy Marriage (Shlokas 1–8):**",
+      "rule_summary": "Seventh-house rules for marriage stability, partner character, marital harmony, and separation.",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Examine 7th house occupants/aspects, 7th lord dignity and placement, and karaka Venus in D1 and D9.",
+      "exceptions": "7th lord in 6th/8th/12th, malefic hemming/occupation, or weak Venus causes strain, delay, or separation unless relieved by benefics.",
+      "exception_refs": [
+        "PHALA:L001052",
+        "BPHS1:L000511",
+        "BPHS1:L000554"
+      ],
+      "applicable_outcomes": [
+        "tendency",
+        "compatibility"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L000969",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–7",
+      "book_pages": "141–144",
+      "pdf_pages": "169–172",
+      "lines": [
+        968,
+        987
+      ],
+      "content_sha256": "96a9c72d625be17255207c10bf0664c784919452fe59d157bf194faaba4d2fb4",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "parents",
+        "travel",
+        "spirituality",
+        "career"
+      ],
+      "reference_frame": "D1 9th house, 9th lord, Sun, and Jupiter",
+      "period_system": null,
+      "verbatim_anchor": "- **Fortunes & Prosperity (*Bhagya Yogas*, Shlokas 1–7):**",
+      "rule_summary": "Ninth-house rules for fortune (Bhagya), dharma, father, higher learning, and long journeys.",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Check 9th lord strength in 9th/kendra/trikona, benefic association, and Sun for paternal welfare.",
+      "exceptions": "Weak or afflicted 9th lord/Sun reduces paternal comfort and delays fortune.",
+      "exception_refs": [
+        "JP2:L000378",
+        "BPHS1:L000554"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L000989",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–7",
+      "book_pages": "145–147",
+      "pdf_pages": "173–175",
+      "lines": [
+        988,
+        1001
+      ],
+      "content_sha256": "6cf4a2cc2cec0b153d90a986c11c9f0a87003fc00842856459de2c98c53477fe",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "career",
+        "parents"
+      ],
+      "reference_frame": "D1 10th house and 10th lord",
+      "period_system": null,
+      "verbatim_anchor": "- **Paternal Happiness & Royal Patronage (Shlokas 1–7):**",
+      "rule_summary": "Tenth-house rules for career authority, public standing, royal/institutional patronage, and action (Karma).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Examine 10th lord dignity (own/exalted/kendra/trikona), 10th occupants, and Jupiter/9th-lord link.",
+      "exceptions": "10th lord debilitated, combust, or in 6th/8th/12th without cancellation weakens career stability.",
+      "exception_refs": [
+        "PHALA:L000552",
+        "SAR2:L002591",
+        "PHALA:L000915"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L001003",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–10",
+      "book_pages": "148–150",
+      "pdf_pages": "176–178",
+      "lines": [
+        1002,
+        1016
+      ],
+      "content_sha256": "faf9d4d9717e4369a98b98b62749c0576a6375ccee23bbb1991666142baec901",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "money",
+        "career"
+      ],
+      "reference_frame": "D1 11th house and 11th lord",
+      "period_system": null,
+      "verbatim_anchor": "- **Quantitative Gains in Nishkas (Gold Coins) & Ages of Acquisition (Shlokas 1–10):**",
+      "rule_summary": "Eleventh-house rules for income, recurring gains, fulfilment of enterprises, and elder siblings.",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Assess 11th lord in 11th/kendra/trikona and exaltation/benefic connection.",
+      "exceptions": "11th lord combust or in dusthana reduces or interrupts realization of gains.",
+      "exception_refs": [
+        "JP2:L000422",
+        "BPHS1:L000554"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L001018",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–6",
+      "book_pages": "151–152",
+      "pdf_pages": "179–180",
+      "lines": [
+        1017,
+        1029
+      ],
+      "content_sha256": "93b7dbc00f7faccc11158201d9c59a1ccb89d7c336d90d994343cfbeae4be242",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "travel",
+        "money",
+        "spirituality"
+      ],
+      "reference_frame": "D1 12th house and 12th lord",
+      "period_system": null,
+      "verbatim_anchor": "- **Auspicious vs. Sinful Expenditure (Shlokas 1–6):**",
+      "rule_summary": "Twelfth-house rules for expenditure quality, foreign residence/distant lands, and liberation.",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Distinguish benefic association (worthy spending, peaceful settlement) from malefic association (drain, exile).",
+      "exceptions": "Strong Lagna/2nd/11th lords contain excessive 12th-house loss.",
+      "exception_refs": [
+        "PHALA:L000595",
+        "JP2:L000422"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L001034",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shloka 1",
+      "book_pages": "153–194",
+      "pdf_pages": "181–222",
+      "lines": [
+        1033,
+        1050
+      ],
+      "content_sha256": "433b61689473637eebe1791e05391ffd1fec9751ec26b8dddbeb577fef37c908",
+      "verification_status": "verified_edition",
+      "phase": "foundation",
+      "tradition": "parashari",
+      "domains": [
+        "general",
+        "marriage",
+        "career",
+        "money",
+        "property",
+        "travel"
+      ],
+      "reference_frame": "D1 whole-sign house lords 1–12 across houses 1–12",
+      "period_system": null,
+      "verbatim_anchor": "*(Every single Shloka 1 to 144 in Chapter 24 specifies one exact placement of a Bhava Lord in a Bhava)*:",
+      "rule_summary": "Complete 144-combination matrix of the twelve bhava lords placed in houses 1 through 12 (Ch. 24).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Identify the whole-sign ruler of the relevant bhava and its occupied D1 house, plus sign dignity.",
+      "exceptions": "Modify raw placement fruit by planetary dignity, combustion, Shadbala, and benefic/malefic aspects.",
+      "exception_refs": [
+        "BPHS1:L000554",
+        "BPHS1:L001286"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "PHALA:L000552",
+      "book": "PHALA",
+      "work": "Phaladeepika (Ch. 1–28)",
+      "author": "Mantreswara (13th c. CE)",
+      "translator": "Dr. G. S. Kapoor / V. Subrahmanya Sastri",
+      "edition": "Ranjan Publications, New Delhi (English translation & notes)",
+      "chapter": "Chapter 5: Source of Livelihood (Karma Bhava — The 10th House)",
+      "verses": "Verse 1",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        552,
+        562
+      ],
+      "content_sha256": "9f64a5b391d2fd9589ffe53da5911e25cad2c99d9b24b83f8d97a8c68f475498",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "career",
+        "money"
+      ],
+      "reference_frame": "D1 10th house from the stronger of Lagna or Moon; fallback to D9 lord of 10th lord",
+      "period_system": null,
+      "verbatim_anchor": "* **Source of Wealth via Planet in 10th House**: Examine which planet occupies the **10th house from the Lagna or from the Moon** (whichever is stronger). Accrual of wealth comes",
+      "rule_summary": "Determine livelihood and career domain from planets in the 10th from Lagna or Moon (whichever is stronger), and when vacant from the Navamsa sign lord of the 10th lord.",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Compare strength of Lagna vs Moon explicitly; inspect 10th from both when close; check Sun/Moon/Lagna 10th lords' Navamsa lords.",
+      "exceptions": "Adverse disposition, debilitation, or combustion of the signifying planet alters ease and stability of livelihood.",
+      "exception_refs": [
+        "PHALA:L000583",
+        "PHALA:L000595",
+        "PHALA:L000230",
+        "SAR2:L002591"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "PHALA:L000583",
+      "book": "PHALA",
+      "work": "Phaladeepika (Ch. 1–28)",
+      "author": "Mantreswara (13th c. CE)",
+      "translator": "Dr. G. S. Kapoor / V. Subrahmanya Sastri",
+      "edition": "Ranjan Publications, New Delhi (English translation & notes)",
+      "chapter": "Chapter 5: Source of Livelihood (Karma Bhava — The 10th House)",
+      "verses": "Verses 2–8",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        583,
+        594
+      ],
+      "content_sha256": "b768151a5e3bcbe0a102cf51438b5c1d0c8ae04f7c973ac1cfab3a634c5f6f37",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "career"
+      ],
+      "reference_frame": "D9 Navamsa sign lord of the D1 10th lord (from Lagna, Moon, and Sun)",
+      "period_system": null,
+      "verbatim_anchor": "| Navamsa Lord of 10th Lord | Specific Professions & Sources of Livelihood (v. 2–8) |",
+      "rule_summary": "Specific professions and modes of earning signified by each of the seven planets as Navamsa lord of the 10th lord (Ch. 5 vv. 2–8).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Identify the 10th lord in D1, locate its D9 sign in traditional Navamsa, and evaluate the strength of that D9 sign's ruler.",
+      "exceptions": "If the D9 dispositor is weak, combust, or afflicted, earnings come through subordinate or unstable forms of the field.",
+      "exception_refs": [
+        "PHALA:L000552",
+        "PHALA:L000595",
+        "PHALA:L000230"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "PHALA:L000595",
+      "book": "PHALA",
+      "work": "Phaladeepika (Ch. 1–28)",
+      "author": "Mantreswara (13th c. CE)",
+      "translator": "Dr. G. S. Kapoor / V. Subrahmanya Sastri",
+      "edition": "Ranjan Publications, New Delhi (English translation & notes)",
+      "chapter": "Chapter 5: Source of Livelihood (Karma Bhava — The 10th House)",
+      "verses": "Verse 9",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        595,
+        601
+      ],
+      "content_sha256": "628fa27e3a17fdacfbf6147ce99dbe373ae4760efe619f1143f1a5014abf5ad3",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "career",
+        "travel"
+      ],
+      "reference_frame": "D1 10th house, 10th lord, and D9 dispositor sign modality (movable/fixed/dual)",
+      "period_system": null,
+      "verbatim_anchor": "* **Strength of Navamsa Lord**: If the Lord of the Navamsa occupied by the 10th Lord is **strong**, wealth accrues effortlessly without obstacle or exertion. If **weak**, earnings",
+      "rule_summary": "Ease of earning and homeland vs foreign/distant livelihood based on strength and movable vs fixed sign placement of 10th lord and its Navamsa lord (Ch. 5 v. 9).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Check whether 10th lord and its D9 dispositor occupy fixed own/exalted signs (homeland) vs movable/enemy/foreign signs (work abroad or away from birthplace).",
+      "exceptions": "Mixed placements indicate hybrid movement or periodic relocation rather than permanent emigration.",
+      "exception_refs": [
+        "PHALA:L000552",
+        "BPHS1:L001018"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "JP2:L000388",
+      "book": "JP2",
+      "work": "Jataka Parijata, Vol. II (Adhyayas X–XVIII)",
+      "author": "Vaidyanatha Dikshita (c. 1425–1450 CE)",
+      "translator": "V. Subrahmanya Sastri, B.A.",
+      "edition": "V. B. Soobbiah & Sons, Bangalore (Vol. II)",
+      "chapter": "ADHYAYA XV: EFFECTS OF THE 10TH (KARMA), 11TH (LABHA) AND 12TH (VYAYA) BHAVAS (84 SLOKAS)",
+      "verses": "Slokas 1–66",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        388,
+        421
+      ],
+      "content_sha256": "3bf90b360820aaaa748c5aab0578630431b0f24b46a3cfe72625bc83503c0071",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "career",
+        "spirituality"
+      ],
+      "reference_frame": "D1 10th house (Karmabhava), 10th lord, and D10/D9 support",
+      "period_system": null,
+      "verbatim_anchor": "- **Sacred Bath in the Ganges (*Ganga-snana*) & Final Emancipation (Slokas 2–7):**",
+      "rule_summary": "Tenth-house occupation, authority, independent enterprise vs service, and honourable deeds (Karmabhava Phalam).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Evaluate planets in 10th, 10th lord dignity, benefic/malefic associations, and 9th-10th relation.",
+      "exceptions": "Malefics in 10th without benefic aspect or debilitated 10th lord cause career reversals and obstruction.",
+      "exception_refs": [
+        "JP1:L000701",
+        "SAR2:L002591"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L001810",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–8",
+      "book_pages": "318–324",
+      "pdf_pages": "346–352",
+      "lines": [
+        1809,
+        1826
+      ],
+      "content_sha256": "7f06d6f32f4f8ad2a5ec889d099207943ef433b9f1ccf6e623c9e0875467ff4b",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "parashari",
+      "domains": [
+        "career",
+        "general"
+      ],
+      "reference_frame": "D1 kendra (1,4,7,10) and trikona (1,5,9) lords",
+      "period_system": null,
+      "verbatim_anchor": "- **Atmakaraka & Putrakaraka Sovereignty (Shlokas 1–8):**",
+      "rule_summary": "Parashari Raja Yogas formed by conjunction, aspect, or exchange of kendra and trikona lords (Ch. 39).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Confirm exact kendra and trikona lordships for the rising sign and check absence of blemish (blemished 8th/11th co-lordship).",
+      "exceptions": "Raja Yoga weakens or cancels if forming lords are combust, debilitated without cancellation, or afflicted by dusthana lords.",
+      "exception_refs": [
+        "SAR2:L002591",
+        "JP1:L000701",
+        "PHALA:L000915"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "PHALA:L001052",
+      "book": "PHALA",
+      "work": "Phaladeepika (Ch. 1–28)",
+      "author": "Mantreswara (13th c. CE)",
+      "translator": "Dr. G. S. Kapoor / V. Subrahmanya Sastri",
+      "edition": "Ranjan Publications, New Delhi (English translation & notes)",
+      "chapter": "Chapter 10: Matters Relating to the 7th House (Kalatra Bhava — Marriage & Spouse)",
+      "verses": "Verses 1–4, 6–9, 15",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        1052,
+        1075
+      ],
+      "content_sha256": "d4127b2e495806d79eef40f262cc794889ef9a431661d29f124ff18387ea26f9",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "marriage",
+        "compatibility"
+      ],
+      "reference_frame": "D1 7th (and 5th) house from both Lagna and Moon, 7th lord, and Venus",
+      "period_system": null,
+      "verbatim_anchor": "* **Flourishing of 5th & 7th Houses (v. 1)**: The 5th and 7th houses reckoned from the Lagna or the Moon flourish if they are associated with or aspected by benefics or their own",
+      "rule_summary": "Marital felicity, partnership stability, and counter-indications of severe discord or loss of partner (Ch. 10 vv. 1–9, 15).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Assess 7th house and 7th lord from both Lagna and Moon, plus karaka Venus and benefic vs malefic aspect.",
+      "exceptions": "Benefic occupation/aspect or own-sign/exalted 7th lord protects partnership against isolated malefic pressure; weak/combust/dusthana 7th lord with afflicted Venus brings serious discord or delay.",
+      "exception_refs": [
+        "PHALA:L001076",
+        "PHALA:L001086",
+        "BPHS1:L000921"
+      ],
+      "applicable_outcomes": [
+        "tendency",
+        "compatibility"
+      ]
+    },
+    {
+      "ref_id": "PHALA:L001076",
+      "book": "PHALA",
+      "work": "Phaladeepika (Ch. 1–28)",
+      "author": "Mantreswara (13th c. CE)",
+      "translator": "Dr. G. S. Kapoor / V. Subrahmanya Sastri",
+      "edition": "Ranjan Publications, New Delhi (English translation & notes)",
+      "chapter": "Chapter 10: Matters Relating to the 7th House (Kalatra Bhava — Marriage & Spouse)",
+      "verses": "Verses 4–6, 8",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        1076,
+        1085
+      ],
+      "content_sha256": "d3815ad411a1efa85c1e922338c1c2dc6cd2955f024dccfecbf9ac4232efafaa",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "marriage"
+      ],
+      "reference_frame": "D1 7th house, 7th lord, 2nd house, Venus, and D9",
+      "period_system": null,
+      "verbatim_anchor": "* **Illicit Relations (v. 4)**: If **Venus occupies a Varga of Mars or Saturn**, or is aspected by Mars or Saturn -> Illicit relations with others' wives.",
+      "rule_summary": "Combinations distinguishing single enduring commitment from relationship instability, separation, or remarriage (Ch. 10 vv. 4–6, 8).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Check dual-sign, malefic, and dusthana afflictions to 7th house, 7th lord, and Venus alongside benefic stabilizing factors.",
+      "exceptions": "Strong own/exalted 7th lord or Jupiter's aspect restrains instability and supports durable commitment.",
+      "exception_refs": [
+        "PHALA:L001052",
+        "BPHS1:L000921"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "PHALA:L001086",
+      "book": "PHALA",
+      "work": "Phaladeepika (Ch. 1–28)",
+      "author": "Mantreswara (13th c. CE)",
+      "translator": "Dr. G. S. Kapoor / V. Subrahmanya Sastri",
+      "edition": "Ranjan Publications, New Delhi (English translation & notes)",
+      "chapter": "Chapter 10: Matters Relating to the 7th House (Kalatra Bhava — Marriage & Spouse)",
+      "verses": "Verses 11–14",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        1086,
+        1103
+      ],
+      "content_sha256": "daf0aace05150c1f4d5e69f800346fd29557d0c1c4d8f455bbe99f8e74c7546c",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "marriage"
+      ],
+      "reference_frame": "D1/D9 7th lord and Venus for marriage timing conditions",
+      "period_system": "vimshottari",
+      "verbatim_anchor": "* **Wife's Moon Sign (*Janma Rasi*) (v. 11)**: The wife's natal Moon sign will be:",
+      "rule_summary": "Classical marriage-timing indicators combining 7th lord, Venus, Lagna/Moon links, and dasha/transit activation (Ch. 10 vv. 11–14).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Verify natal marriage promise first, then check dasha of 7th lord/Venus/7th-connected graha and Jupiter/Venus transit triggers.",
+      "exceptions": "Delay or affliction to 7th lord/Saturn link postpones fruition; absent trigger limits statement to active relationship period.",
+      "exception_refs": [
+        "PHALA:L001052",
+        "PHALA:L001630",
+        "PHALA:L002375"
+      ],
+      "applicable_outcomes": [
+        "tendency",
+        "active_period",
+        "event"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L001371",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–22",
+      "book_pages": "240–246",
+      "pdf_pages": "268–274",
+      "lines": [
+        1370,
+        1390
+      ],
+      "content_sha256": "d6531061ae6378aaaa1cc5b16ba7d51d912c9f31e64827115cc144aae6c1d190",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "parashari",
+      "domains": [
+        "marriage",
+        "compatibility"
+      ],
+      "reference_frame": "D1 Upapada Lagna (A12) and 2nd house from Upapada",
+      "period_system": null,
+      "verbatim_anchor": "- **Definition:** The Arudha Pada of the **12th House** (the house following the Ascendant from the reverse direction, or the 12th sign from Lagna) is called **Upapada (*Gauna",
+      "rule_summary": "Parashari Upapada (A12) and 2nd-from-Upapada diagnostics for partnership durability, partner traits, and separation risk (Ch. 30).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Verify Ascendant stability (required for A12); inspect planets occupying/aspecting A12 and the 2nd from A12.",
+      "exceptions": "Exalted planet or benefic aspect on 2nd from Upapada sustains marriage even when malefics press.",
+      "exception_refs": [
+        "BPHS1:L000921",
+        "PHALA:L001052"
+      ],
+      "applicable_outcomes": [
+        "tendency",
+        "compatibility"
+      ]
+    },
+    {
+      "ref_id": "JP2:L000358",
+      "book": "JP2",
+      "work": "Jataka Parijata, Vol. II (Adhyayas X–XVIII)",
+      "author": "Vaidyanatha Dikshita (c. 1425–1450 CE)",
+      "translator": "V. Subrahmanya Sastri, B.A.",
+      "edition": "V. B. Soobbiah & Sons, Bangalore (Vol. II)",
+      "chapter": "ADHYAYA XIV: EFFECTS OF THE 7TH (KALATRA), 8TH (AYUS) AND 9TH (BHAGYA) BHAVAS (103 SLOKAS)",
+      "verses": "Slokas 1–47",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        358,
+        371
+      ],
+      "content_sha256": "c3c975ad6456350cff991793c46e03852c13a25ca815c7aeaa3296cea09f2279",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "marriage",
+        "compatibility"
+      ],
+      "reference_frame": "D1 7th house (Kalatrabhava), 7th lord, and Venus",
+      "period_system": null,
+      "verbatim_anchor": "- **Wife's Beauty, Chastity & Survival (Slokas 1–24):**",
+      "rule_summary": "Jataka Parijata seventh-house rules for partner compatibility, devotion, delay, and marital affliction (Ch. XIV vv. 1–47).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Assess Jupiter/Mercury/waxing Moon vs Mars/Saturn/Sun influence on 7th house, 7th lord, and Venus.",
+      "exceptions": "Own-sign or benefic aspect cancels single-factor Kuja/malefic blemish.",
+      "exception_refs": [
+        "PHALA:L001052",
+        "BPHS1:L000921"
+      ],
+      "applicable_outcomes": [
+        "tendency",
+        "compatibility"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L001840",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–16",
+      "book_pages": "328–332",
+      "pdf_pages": "356–360",
+      "lines": [
+        1839,
+        1856
+      ],
+      "content_sha256": "6027f93f4d292f9e5a7369feb1bf6da223bf9d90e9c1ccd3987ca0691d447077",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "parashari",
+      "domains": [
+        "money",
+        "career"
+      ],
+      "reference_frame": "D1 2nd, 5th, 9th, and 11th houses and their lords",
+      "period_system": null,
+      "verbatim_anchor": "- **The Lakshmi Sthanas (5th & 9th Houses) & Vishnu Sthanas (Kendras) (Shlokas 1–16):**",
+      "rule_summary": "Parashari Dhana Yogas linking 2nd/11th wealth lords with 5th/9th Lakshmi trikona lords (Ch. 41).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Verify exact conjunction, mutual aspect, or sign exchange between 2nd/11th and 5th/9th lords.",
+      "exceptions": "Daridra counter-yogas (6th/8th/12th affliction, combustion, weak Shadbala) reduce wealth accumulation or increase volatility.",
+      "exception_refs": [
+        "JP1:L000701",
+        "BPHS1:L000554",
+        "BPHS1:L001286"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "JP2:L000230",
+      "book": "JP2",
+      "work": "Jataka Parijata, Vol. II (Adhyayas X–XVIII)",
+      "author": "Vaidyanatha Dikshita (c. 1425–1450 CE)",
+      "translator": "V. Subrahmanya Sastri, B.A.",
+      "edition": "V. B. Soobbiah & Sons, Bangalore (Vol. II)",
+      "chapter": "ADHYAYA XI: EFFECTS OF THE 1ST (TANU) AND 2ND (DHANA) BHAVAS (97 SLOKAS)",
+      "verses": "Slokas 49–97",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        230,
+        253
+      ],
+      "content_sha256": "d52891f09bbcd08af1201160a01b2e41de99ca4d606b067e8b450d10f22e6932",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "money"
+      ],
+      "reference_frame": "D1 2nd and 11th lords, Jupiter, and Venus",
+      "period_system": null,
+      "verbatim_anchor": "- **Supreme Wealth & Kotiswara (Millionaire) Yogas (Slokas 49–65):**",
+      "rule_summary": "Jataka Parijata Dhana Yogas, steady savings vs volatile income, and wealth loss factors (Dhanabhava Phalam).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Check 2nd-11th exchange/association, kendra/trikona placement, and freedom from 6th/8th/12th drain.",
+      "exceptions": "Penury (Daridra) combinations or afflicted 2nd/12th axis offset gains with heavy expenditure.",
+      "exception_refs": [
+        "JP1:L000701",
+        "BPHS1:L001018"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "JP2:L000256",
+      "book": "JP2",
+      "work": "Jataka Parijata, Vol. II (Adhyayas X–XVIII)",
+      "author": "Vaidyanatha Dikshita (c. 1425–1450 CE)",
+      "translator": "V. Subrahmanya Sastri, B.A.",
+      "edition": "V. B. Soobbiah & Sons, Bangalore (Vol. II)",
+      "chapter": "ADHYAYA XII: EFFECTS OF THE 3RD (BHRATRI) AND 4TH (SUKHA) BHAVAS (149 SLOKAS)",
+      "verses": "Slokas 1–58",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        256,
+        270
+      ],
+      "content_sha256": "711bdbaf83ae9e0482b557f72e220b0a145ad7ab3c5e29d0866c89c1041aedb1",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "siblings",
+        "travel"
+      ],
+      "reference_frame": "D1 3rd house (Bhratribhava), 3rd lord, and Mars",
+      "period_system": null,
+      "verbatim_anchor": "- **Prosperity vs. Destruction of Siblings (Slokas 1–19):**",
+      "rule_summary": "Jataka Parijata third-house rules for younger siblings, courage, enterprise, and short travels.",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Evaluate benefic vs malefic occupation/aspect on 3rd house, 3rd lord, and Mars.",
+      "exceptions": "Afflicted 3rd lord/Mars in dusthana reduces sibling closeness or causes separation.",
+      "exception_refs": [
+        "BPHS1:L000824"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "JP2:L000271",
+      "book": "JP2",
+      "work": "Jataka Parijata, Vol. II (Adhyayas X–XVIII)",
+      "author": "Vaidyanatha Dikshita (c. 1425–1450 CE)",
+      "translator": "V. Subrahmanya Sastri, B.A.",
+      "edition": "V. B. Soobbiah & Sons, Bangalore (Vol. II)",
+      "chapter": "ADHYAYA XII: EFFECTS OF THE 3RD (BHRATRI) AND 4TH (SUKHA) BHAVAS (149 SLOKAS)",
+      "verses": "Slokas 59–149",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        271,
+        292
+      ],
+      "content_sha256": "798028378b8228b0462f52f74b6ed2b84c5dae1d0b9aeb65f29f7851481a34fb",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "property",
+        "education",
+        "parents"
+      ],
+      "reference_frame": "D1 4th house (Sukhabhava), 4th lord, Moon, Mars, and Venus",
+      "period_system": null,
+      "verbatim_anchor": "- **Mother's Longevity, Health & Character (Slokas 61–87):**",
+      "rule_summary": "Jataka Parijata fourth-house rules for mother, landed property, homes, conveyances, and formal learning.",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Assess 4th house, 4th lord dignity, Moon (for mother), Mars (for land), Venus (for vehicles), and Mercury/Jupiter (for learning).",
+      "exceptions": "Malefic occupation of 4th or debilitated/combust 4th lord brings property disputes, relocation, or maternal strain.",
+      "exception_refs": [
+        "BPHS1:L000845",
+        "BPHS1:L000554"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "PHALA:L001163",
+      "book": "PHALA",
+      "work": "Phaladeepika (Ch. 1–28)",
+      "author": "Mantreswara (13th c. CE)",
+      "translator": "Dr. G. S. Kapoor / V. Subrahmanya Sastri",
+      "edition": "Ranjan Publications, New Delhi (English translation & notes)",
+      "chapter": "Chapter 12: Matters Relating to the Birth of Children (Putra Bhava — The 5th House)",
+      "verses": "Verses 1–11",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        1163,
+        1196
+      ],
+      "content_sha256": "c5bbb237ee477af0a93ab374c38b02aa02ba3049a698543390f8bd0bc2ee2ca5",
+      "verification_status": "verified_edition",
+      "phase": "application",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "children"
+      ],
+      "reference_frame": "D1 5th house and 5th lord from Lagna and Moon, plus Jupiter",
+      "period_system": null,
+      "verbatim_anchor": "* **Assured Progeny (v. 1)**: (1) **Jupiter** and the **5th Lords** (from Lagna and Moon) are well-placed, and the 5th house is aspected by a benefic or lord of an auspicious",
+      "rule_summary": "Phaladeepika fifth-house rules for progeny promise, delay, adoption, and affliction (Ch. 12 vv. 1–11).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Check Jupiter, 5th house, and 5th lords from both Lagna and Moon together with benefic aspects.",
+      "exceptions": "Combust/debilitated 5th lord or severe malefic occupation causes delay or difficulty unless cancelled by strong Jupiter.",
+      "exception_refs": [
+        "BPHS1:L000866",
+        "BPHS1:L000554"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L000511",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 1–9",
+      "book_pages": "79–90",
+      "pdf_pages": "107–118",
+      "lines": [
+        511,
+        531
+      ],
+      "content_sha256": "ad140bcfabd57ecfc3255a11aba089e6db7f2c0a2d9fa5bd139796fb61518a29",
+      "verification_status": "verified_edition",
+      "phase": "qualification",
+      "tradition": "parashari",
+      "domains": [
+        "general",
+        "marriage",
+        "career",
+        "money"
+      ],
+      "reference_frame": "Divisional vargas (D1, D9, D10, Shadvarga/Dasavarga)",
+      "period_system": null,
+      "verbatim_anchor": "When a planet attains benefic Vargas (Exaltation, Moolatrikona, Own Varga, or Adhimitra Varga) across a Varga group, it earns special status titles:",
+      "rule_summary": "Parashari divisional-chart (Varga) dignity groupings confirming or qualifying Rasi promise (Ch. 7 vv. 1–9).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Check whether key D1 significators maintain own/exalted/friendly dignity in D9 (and D10 for career); verify varga Lagna birth-time stability.",
+      "exceptions": "Varga placement never overrides D1 in isolation, and D10/D9 Lagna houses must be treated as qualifiers if birth-time-sensitive.",
+      "exception_refs": [
+        "BPHS1:L000532",
+        "PHALA:L000230"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L000554",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 28–30",
+      "book_pages": "79–90",
+      "pdf_pages": "107–118",
+      "lines": [
+        553,
+        561
+      ],
+      "content_sha256": "635599a6a8a4ae6d4a2b2d5097b31623b92c04b03e2e3a8705cd2243bbdee194",
+      "verification_status": "verified_edition",
+      "phase": "qualification",
+      "tradition": "parashari",
+      "domains": [
+        "general",
+        "marriage",
+        "career",
+        "money",
+        "children",
+        "health"
+      ],
+      "reference_frame": "D1 sidereal ecliptic separation from Sun",
+      "period_system": null,
+      "verbatim_anchor": "A planet within the following degrees of the Sun becomes **Combust (bereft of rays)** and loses its auspicious power:",
+      "rule_summary": "Parashari combustion (Astangata) orbs: Moon 12°, Mars 17°, Mercury 14° direct / 12° retrograde, Jupiter 11°, Venus 10° direct / 8° retrograde, Saturn 15° (Ch. 7 vv. 28–30).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Measure exact angular separation from the Sun and check retrograde state for Mercury and Venus.",
+      "exceptions": "A retrograde Mercury at >12° (even if <14°) or retrograde Venus at >8° is NOT combust under BPHS.",
+      "exception_refs": [
+        "PHALA:L000230"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "PHALA:L000230",
+      "book": "PHALA",
+      "work": "Phaladeepika (Ch. 1–28)",
+      "author": "Mantreswara (13th c. CE)",
+      "translator": "Dr. G. S. Kapoor / V. Subrahmanya Sastri",
+      "edition": "Ranjan Publications, New Delhi (English translation & notes)",
+      "chapter": "Chapter 2: Information and Characteristic Features of Planets",
+      "verses": "Verse 36",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        230,
+        241
+      ],
+      "content_sha256": "7ea3c85874f5154e26871748c24a93657c2faab88707f3720b5f446d182e274d",
+      "verification_status": "verified_edition",
+      "phase": "qualification",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "general",
+        "marriage",
+        "career",
+        "money"
+      ],
+      "reference_frame": "D1 and D9 planetary condition and combustion orbs",
+      "period_system": null,
+      "verbatim_anchor": "* **Adversely Disposed Planets**: A planet is adversely disposed if it is: (1) Eclipsed/Combust (*Astangata*) by the Sun's rays, (2) Debilitated in Rasi or Navamsa, (3) In an",
+      "rule_summary": "Phaladeepika criteria for adversely disposed planets and matching classical combustion orbs (Ch. 2 v. 36).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Test combustion (12°/17°/14°-12°R/11°/10°-8°R/15°), Rasi/Navamsa debilitation, enemy sign, and malefic association.",
+      "exceptions": "Exaltation, own-sign, Vargottama, or Neecha Bhanga counters debilitation weakness.",
+      "exception_refs": [
+        "BPHS1:L000554",
+        "PHALA:L000915"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS1:L001286",
+      "book": "BPHS1",
+      "work": "Brihat Parashara Hora Shastra, Vol. 1 (Ch. 1–45)",
+      "author": "Maharishi Parashara",
+      "translator": "R. Santhanam",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 1–483 / PDF pp. 1–495)",
+      "chapter": "Chapters 1–45",
+      "verses": "Shlokas 32–36",
+      "book_pages": "212–228",
+      "pdf_pages": "240–256",
+      "lines": [
+        1285,
+        1296
+      ],
+      "content_sha256": "56c7ef720274e63f957ce6f6d398af6472ee9472016d30b501e448f8bf704cb8",
+      "verification_status": "verified_edition",
+      "phase": "qualification",
+      "tradition": "parashari",
+      "domains": [
+        "general",
+        "marriage",
+        "career",
+        "money"
+      ],
+      "reference_frame": "D1 Parashari Shadbala (in Rupas and Virupas)",
+      "period_system": null,
+      "verbatim_anchor": "| Planet | Minimum Total Shadbala (in Rupas) | Minimum Total (in Virupas) | Min. Sthana Bala (Virupas) | Min. Dig Bala (Virupas) | Min. Kala Bala (Virupas) | Min. Cheshta Bala",
+      "rule_summary": "Minimum required Shadbala thresholds for the seven planets (Sun 5.0/6.5, Moon 6.0, Mars 5.0, Mercury 7.0, Jupiter 6.5, Venus 5.5, Saturn 5.0 Rupas; Ch. 27 vv. 32–36).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Compare computed Shadbala ratio against 1.0 and check stability across birth-time uncertainty.",
+      "exceptions": "High Shadbala alone does not reverse dusthana/combust affliction; interpret together with dignity and house role.",
+      "exception_refs": [
+        "BPHS1:L000554",
+        "PHALA:L000915"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "PHALA:L000915",
+      "book": "PHALA",
+      "work": "Phaladeepika (Ch. 1–28)",
+      "author": "Mantreswara (13th c. CE)",
+      "translator": "Dr. G. S. Kapoor / V. Subrahmanya Sastri",
+      "edition": "Ranjan Publications, New Delhi (English translation & notes)",
+      "chapter": "Chapter 7: Royal Combinations (Raja Yogas & Neechabhanga Raja Yogas)",
+      "verses": "Verses 26–30",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        915,
+        922
+      ],
+      "content_sha256": "02a6360f5ee71fd814fdddf69c6e071236bd79fd20432be01afb3da6d7a2f52d",
+      "verification_status": "verified_edition",
+      "phase": "qualification",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "general",
+        "marriage",
+        "career",
+        "money"
+      ],
+      "reference_frame": "D1 and D9 debilitation cancellation (Neechabhanga)",
+      "period_system": null,
+      "verbatim_anchor": "When a planet is posited in its sign of debilitation (*Neecha*), its debilitation is cancelled and converted into a powerful **Neechabhanga Raja Yoga** conferring emperorship,",
+      "rule_summary": "Neechabhanga Raja Yoga rules cancelling planetary debilitation when the debilitation lord or exaltation lord occupies a kendra from Lagna or Moon, or aspects/exaltates in Navamsa (Ch. 7 vv. 26–30).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Verify exact debilitation first, then test each cancellation condition from Lagna and Moon and in D9.",
+      "exceptions": "Partial cancellation softens early hardship rather than erasing all friction; requires corroborating house/period support.",
+      "exception_refs": [
+        "SAR2:L002591",
+        "JP1:L000701"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "JP1:L000701",
+      "book": "JP1",
+      "work": "Jataka Parijata, Vol. I (Adhyayas I–IX)",
+      "author": "Vaidyanatha Dikshita (c. 1425–1450 CE)",
+      "translator": "V. Subrahmanya Sastri, B.A.",
+      "edition": "V. B. Soobbiah & Sons, Bangalore (Vol. I)",
+      "chapter": "ADHYAYA VI: JATAKABHANGADHYAYA — MARRING OF A HOROSCOPE, PENURY & DISEASES (102 SLOKAS)",
+      "verses": "Slokas 2–45",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        701,
+        709
+      ],
+      "content_sha256": "5eccd31675732eb3fca27c1b4ae3b5228af4fb9a8d2cc8f7c08b21aaa4368d0a",
+      "verification_status": "verified_edition",
+      "phase": "qualification",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "career",
+        "money",
+        "health",
+        "general"
+      ],
+      "reference_frame": "D1 Rajayogabhanga and Daridra (penury) counter-yogas",
+      "period_system": null,
+      "verbatim_anchor": "| Yoga Class | Specific Planetary Combinations (Slokas) | Result & Manifestation |",
+      "rule_summary": "Jataka Parijata rules for Rajayogabhanga and Daridra Yogas that cancel status or erode wealth (Ch. VIII vv. 2–45).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Test malefics in kendras/trikonas, debilitated/combust Lagna or yoga lords, and dusthana exchanges.",
+      "exceptions": "Benefic kendra strength or Neechabhanga moderates Daridra/Bhanga severity.",
+      "exception_refs": [
+        "SAR2:L002591",
+        "PHALA:L000915"
+      ],
+      "applicable_outcomes": [
+        "tendency"
+      ]
+    },
+    {
+      "ref_id": "BPHS2:L000073",
+      "book": "BPHS2",
+      "work": "Brihat Parashara Hora Shastra, Vol. 2 (Ch. 46–97)",
+      "author": "Maharishi Parashara",
+      "translator": "Girish Chand Sharma / G. S. Kapoor",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 491–1000+)",
+      "chapter": "Chapters 46–97",
+      "verses": "Shlokas 1–88",
+      "book_pages": "491–545",
+      "pdf_pages": "496–550",
+      "lines": [
+        73,
+        88
+      ],
+      "content_sha256": "c5c28a888f1bb17fc74daef5a6b3f8af30425e01c41a92afc1c6b9127f584e73",
+      "verification_status": "verified_edition",
+      "phase": "timing",
+      "tradition": "parashari",
+      "domains": [
+        "timing",
+        "career",
+        "marriage",
+        "money",
+        "travel",
+        "general"
+      ],
+      "reference_frame": "Vimshottari 120-year nakshatra dasha (TRUE_SIDEREAL_YEAR)",
+      "period_system": "vimshottari",
+      "verbatim_anchor": "Maharishi Parasara states that **Vimsottari Dasa (120 years)** is the **universal primary Dasa (`Mukhya Dasa`)** applicable to all horoscopes in Kali Yuga, while the other 9",
+      "rule_summary": "Parashara establishes Vimshottari Dasa (120 years) as the universal primary dasha (Mukhya Dasa), separating conditional nakshatra dashas (Ch. 46 vv. 1–88).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Use Moon's sidereal nakshatra longitude and explicit sidereal year convention; verify dasha boundary stability across birth-time uncertainty.",
+      "exceptions": "Active dasha shows domain activation (active_period); a narrower concrete event requires matching sub-period and classical transit trigger.",
+      "exception_refs": [
+        "BPHS2:L000203",
+        "PHALA:L001794",
+        "PHALA:L002375"
+      ],
+      "applicable_outcomes": [
+        "active_period",
+        "event"
+      ]
+    },
+    {
+      "ref_id": "BPHS2:L000183",
+      "book": "BPHS2",
+      "work": "Brihat Parashara Hora Shastra, Vol. 2 (Ch. 46–97)",
+      "author": "Maharishi Parashara",
+      "translator": "Girish Chand Sharma / G. S. Kapoor",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 491–1000+)",
+      "chapter": "Chapters 46–97",
+      "verses": null,
+      "book_pages": "546–562",
+      "pdf_pages": "551–567",
+      "lines": [
+        195,
+        211
+      ],
+      "content_sha256": "e30f23dd02fbbc1dd026bbab22ab12cdd5cd814cbbb9d14f0eeeb926f7669b59",
+      "verification_status": "verified_edition",
+      "phase": "timing",
+      "tradition": "parashari",
+      "domains": [
+        "timing",
+        "career",
+        "marriage",
+        "money",
+        "health",
+        "general"
+      ],
+      "reference_frame": "Vimshottari planetary Mahadasha results by dignity and house lordship",
+      "period_system": "vimshottari",
+      "verbatim_anchor": "| Mahadasa Lord | **When Strong (Exalted, Moolatrikona, Own Sign, Kendra/Trikona, Shubha Shashtiamsa)** | **When Weak (Debilitated, Combust, Enemy Sign, 6th/8th/12th, Papa",
+      "rule_summary": "Parashari rules for planetary Mahadasha fruits according to exaltation, own sign, kendra/trikona placement, vs debilitation, combustion, and dusthana (Ch. 47).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Assess the running Mahadasha and Antardasha lords' natal dignity, house ownership, house placement, and mutual relationship.",
+      "exceptions": "A well-placed Mahadasha lord gives mixed results during an afflicted or 6th/8th/12th-placed Antardasha lord, and vice versa.",
+      "exception_refs": [
+        "BPHS2:L000289",
+        "PHALA:L001794"
+      ],
+      "applicable_outcomes": [
+        "active_period",
+        "event"
+      ]
+    },
+    {
+      "ref_id": "PHALA:L001794",
+      "book": "PHALA",
+      "work": "Phaladeepika (Ch. 1–28)",
+      "author": "Mantreswara (13th c. CE)",
+      "translator": "Dr. G. S. Kapoor / V. Subrahmanya Sastri",
+      "edition": "Ranjan Publications, New Delhi (English translation & notes)",
+      "chapter": "Chapter 20: Effects of the Dasas of the Lords of Houses and Their Antardasas",
+      "verses": "Verses 1–21",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        1794,
+        1810
+      ],
+      "content_sha256": "a413be25434d279231e972322f555d77a42c19e72887e6168b148cbe7d17ee60",
+      "verification_status": "verified_edition",
+      "phase": "timing",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "timing",
+        "career",
+        "marriage",
+        "money",
+        "property",
+        "children",
+        "travel"
+      ],
+      "reference_frame": "Vimshottari dasha and antardasha of the 12 whole-sign house lords",
+      "period_system": "vimshottari",
+      "verbatim_anchor": "| House Lord | Effects During Dasa When House & Lord Are Strong / Well-Disposed (v. 2–14) | Effects During Dasa When House Lord Is Weak / Badly Disposed (v. 14–20) |",
+      "rule_summary": "Phaladeepika matrix of dasha/bhukti effects for the twelve house lords when strong vs weak/afflicted (Ch. 20 vv. 1–21).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Check which houses the active Mahadasha and Antardasha lords rule and occupy in D1, their strength, and whether the interval holds across birth-time sensitivity.",
+      "exceptions": "Dasha activation without an independent event-specific transit trigger establishes an active_period, not a narrow event date.",
+      "exception_refs": [
+        "PHALA:L001630",
+        "PHALA:L002375"
+      ],
+      "applicable_outcomes": [
+        "active_period",
+        "event"
+      ]
+    },
+    {
+      "ref_id": "BPHS2:L000235",
+      "book": "BPHS2",
+      "work": "Brihat Parashara Hora Shastra, Vol. 2 (Ch. 46–97)",
+      "author": "Maharishi Parashara",
+      "translator": "Girish Chand Sharma / G. S. Kapoor",
+      "edition": "Ranjan Publications, New Delhi, 1984 (Book pp. 491–1000+)",
+      "chapter": "Chapters 46–97",
+      "verses": "Shlokas 1–19",
+      "book_pages": "586–592",
+      "pdf_pages": "591–597",
+      "lines": [
+        247,
+        255
+      ],
+      "content_sha256": "d0b4057bb3e0b532192ad4e366579a46c977feae467b55adc8056bbf06163270",
+      "verification_status": "verified_edition",
+      "phase": "timing",
+      "tradition": "parashari",
+      "domains": [
+        "timing",
+        "career",
+        "marriage",
+        "money",
+        "travel"
+      ],
+      "reference_frame": "D1 Rasi/Narayana sign dasha (Paka Rasi, Bhoga Rasi, sign house from Lagna)",
+      "period_system": "narayana",
+      "verbatim_anchor": "- **Paka Rasi vs. Bhoga Rasi:**",
+      "rule_summary": "Parashari Rasi/Chara-Narayana sign dasha judgment via the active dasha sign, its lord (Paka Rasi), Bhoga Rasi, and occupants/aspects (Ch. 50 vv. 1–19).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Require established D1 Ascendant; keep sign-dasha clock separate from Vimshottari; inspect the active sign's house from Lagna, occupants, and sign lord's placement.",
+      "exceptions": "Badhaka, dusthana lord, or malefic affliction in the dasha sign or Paka Rasi brings obstacles during the sign period.",
+      "exception_refs": [
+        "BPHS2:L000263"
+      ],
+      "applicable_outcomes": [
+        "active_period",
+        "event"
+      ]
+    },
+    {
+      "ref_id": "PHALA:L001630",
+      "book": "PHALA",
+      "work": "Phaladeepika (Ch. 1–28)",
+      "author": "Mantreswara (13th c. CE)",
+      "translator": "Dr. G. S. Kapoor / V. Subrahmanya Sastri",
+      "edition": "Ranjan Publications, New Delhi (English translation & notes)",
+      "chapter": "Chapter 16: General Effects of the Twelve Houses and Their Fructification",
+      "verses": "Verses 31–35",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        1630,
+        1640
+      ],
+      "content_sha256": "ffdf76f8db2be04303be2e78e4ba41baf0d945e46fb273779cb5e2f002778912",
+      "verification_status": "verified_edition",
+      "phase": "timing",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "timing",
+        "marriage",
+        "career",
+        "money",
+        "property",
+        "children",
+        "travel"
+      ],
+      "reference_frame": "Sidereal Gochara transits referenced to natal Lagna and Moon (and D9 sign of house lord)",
+      "period_system": "vimshottari",
+      "verbatim_anchor": "* **Five Transit Triggers for House Success (v. 31–32, 35)** (assessed from both **Janma Lagna** and **Chandra Lagna**):",
+      "rule_summary": "Phaladeepika transit triggers for house fructification (Jupiter, Lagna lord, and house-lord transits linking the relevant house/sign/trine; Ch. 16 vv. 31–35).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Apply only when natal promise and active dasha already support the outcome; verify full-window coverage and birth-time invariance.",
+      "exceptions": "Absent or Vedha-obstructed transit withholds a narrow event date while leaving any validated active_period intact.",
+      "exception_refs": [
+        "PHALA:L002375"
+      ],
+      "applicable_outcomes": [
+        "event"
+      ]
+    },
+    {
+      "ref_id": "PHALA:L002375",
+      "book": "PHALA",
+      "work": "Phaladeepika (Ch. 1–28)",
+      "author": "Mantreswara (13th c. CE)",
+      "translator": "Dr. G. S. Kapoor / V. Subrahmanya Sastri",
+      "edition": "Ranjan Publications, New Delhi (English translation & notes)",
+      "chapter": "Chapter 26: Effects of Transits (Gochara) of Planets and Constellations (Nakshatras)",
+      "verses": "Verses 1–8",
+      "book_pages": null,
+      "pdf_pages": null,
+      "lines": [
+        2375,
+        2389
+      ],
+      "content_sha256": "303cae42ce74f6de8a6033126d9780e0cb644cbc95f72cbd76909a2dd3d04dc5",
+      "verification_status": "verified_edition",
+      "phase": "timing",
+      "tradition": "classical-crosscheck",
+      "domains": [
+        "timing",
+        "marriage",
+        "career",
+        "money",
+        "health",
+        "travel",
+        "general"
+      ],
+      "reference_frame": "Sidereal Gochara transits counted from natal Moon sign (Janma Rasi) with Vedha",
+      "period_system": "vimshottari",
+      "verbatim_anchor": "* **Primacy of Chandra Lagna (v. 1)**: Among all Lagnas, the **Natal Moon Sign (*Janma Rasi*)** is the primary reference point for judging transit (*Gochara*) effects.",
+      "rule_summary": "Phaladeepika Gochara transit rules from the natal Moon sign (Chandra Lagna) and Vedha obstruction pairs (Ch. 26 vv. 1–8).",
+      "anchor_vs_summary_note": "verbatim_anchor is exact source text; rule_summary is structured paraphrase for planning.",
+      "required_conditions": "Keep Moon-referenced house counts strictly separate from Lagna houses; check classical favorable houses and Vedha obstruction; use sub-day scanning for Moon transits.",
+      "exceptions": "Favorable transit obstructed by Vedha or contradicted by adverse dasha does not deliver full event results.",
+      "exception_refs": [
+        "PHALA:L001630",
+        "PHALA:L001794"
+      ],
+      "applicable_outcomes": [
+        "event"
+      ]
+    }
+  ]
+}

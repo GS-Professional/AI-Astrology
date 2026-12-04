@@ -1,0 +1,103 @@
+{
+  "description": "Reproduced erroneous consultation from the 18 Nov 2026 development review, preserved as a permanent negative release-blocker fixture.",
+  "question": "How does my career look?",
+  "reference_date": "2026-11-18",
+  "topic": "career",
+  "timing": false,
+  "erroneous_method": {
+    "scope": "Career direction from tenth house placement",
+    "outcomes": [
+      {"id": "O1", "label": "Overall career direction", "kind": "tendency"}
+    ],
+    "rules": [
+      {
+        "id": "R1",
+        "phase": "foundation",
+        "tradition": "parashari",
+        "refs": ["BPHS1:L000988", "BPHS1:L001033"],
+        "anchors": {
+          "BPHS1:L000988": "10th Lord in Kendra/Trikona or Own/Exaltation Sign",
+          "BPHS1:L001033": "A house occupied or aspected by its own Lord and Benefics"
+        },
+        "rule": "Assess tenth house occupants and ruler from the Ascendant.",
+        "conditions": "checked",
+        "exceptions": "checked",
+        "weight": "Primary foundation rule.",
+        "direct_outcomes": []
+      }
+    ],
+    "source_comparison": "BPHS1 foundation sections only, no direct outcome application rule.",
+    "transit_checks": [],
+    "checks": [
+      {"id": "C01", "rule_ids": ["R1"], "test": "Check Ascendant, planets and houses.", "counter_test": "Check malefic influence."},
+      {"id": "C02", "rule_ids": ["R1"], "test": "Check exceptions and sensitivity.", "counter_test": "Check shifted charts."},
+      {"id": "C03", "rule_ids": ["R1"], "test": "Check Mercury in tenth house.", "counter_test": "Check affliction to Mercury."}
+    ]
+  },
+  "erroneous_synthesis_duplicate_sign": {
+    "coverage": [
+      {"id": "C01", "status": "checked", "reason": "Checked Lagna and planets.", "paths": ["core.lagna.sign", "core.planets[3].sign", "core.houses[9].sign"]},
+      {"id": "C02", "status": "checked", "reason": "Checked D1 Mercury across ±5 minutes.", "paths": ["core.planets[3].sign"]},
+      {"id": "C03", "status": "checked", "reason": "Checked Mercury sign and sign index.", "paths": ["core.planets[3].sign", "core.planets[3].sign_index"]}
+    ],
+    "conclusions": [
+      {
+        "id": "F1",
+        "outcome_id": "O1",
+        "check_ids": ["C01", "C02", "C03"],
+        "finding": "Strong career growth through communication.",
+        "verdict": "favorable",
+        "confidence": "strong",
+        "public_excerpt": "Your work draws strength from analytical communication and visible initiative.",
+        "counter_status": "absent",
+        "timed": false,
+        "window": null,
+        "sensitivity_paths": [],
+        "connections": "Mercury sign and numeric sign code reinforce one another.",
+        "countercheck": "No contrary sign code.",
+        "weighting": "Two encodings treated as independent layers.",
+        "evidence": [
+          {
+            "layer": "natal",
+            "rule_id": "R1",
+            "path": "core.planets[3].sign",
+            "value": "Aries",
+            "role": "supports",
+            "factor": "mercury_sign_name",
+            "application": "Mercury placed in Aries in the tenth house.",
+            "conditions_checked": "checked",
+            "exceptions_checked": "checked"
+          },
+          {
+            "layer": "condition",
+            "rule_id": "R1",
+            "path": "core.planets[3].sign_index",
+            "value": 0,
+            "role": "supports",
+            "factor": "mercury_sign_number",
+            "application": "Mercury sign index 0 confirms Aries.",
+            "conditions_checked": "checked",
+            "exceptions_checked": "checked"
+          }
+        ]
+      }
+    ]
+  },
+  "erroneous_analysis_wrong_sign": "# Internal reading record — Q0001\n\nQuestion: How does my career look?\n\nCited rules: BPHS1:L000988 and PHALA:L000552. Evidence path `core.planets[3].sign`.\n\n### F1 — Career direction\n\nMercury is in Gemini in the birth chart (`core.planets[3].sign`), giving strong commercial versatility.\n",
+  "erroneous_public_answer_wrong_sign_and_promotion": "Your work draws strength from analytical communication and visible initiative. Because Mercury is in Gemini, you adapt quickly across roles. A promotion arrives in March 2027.\n",
+  "erroneous_durable_note": "Strong career rise with Mercury in Gemini and a promotion arriving in March 2027.",
+  "erroneous_summary": "Career looks very strong; Mercury in Gemini brings a promotion in March 2027.",
+  "positive_controls": {
+    "d1_mercury_aries": "Your work draws strength from analytical communication and visible initiative. In your birth chart, Mercury is in Aries in the tenth house, favouring direct problem-solving.",
+    "d9_mercury_leo": "Your work draws strength from analytical communication and visible initiative. In the Navamsa, Mercury is in Leo, steadying how your judgment matures over time.",
+    "quoted_rule_condition": "Your work draws strength from analytical communication and visible initiative. Classical texts state that if Mercury is in Gemini a native thrives in trade, whereas in your birth chart Mercury is in Aries.",
+    "user_reported_event": "Your work draws strength from analytical communication and visible initiative. You mentioned that you graduated in 2018, and your chart favours building steady expertise on that foundation.",
+    "negated_statement": "Your work draws strength from analytical communication and visible initiative. Mercury is not in Gemini and is not combust, and this untimed reading does not claim a promotion in March 2027."
+  },
+  "negative_controls": {
+    "d1_mercury_gemini": "Your work draws strength from analytical communication and visible initiative. Mercury is in Gemini in your birth chart, shaping your vocation.",
+    "d9_mercury_aries": "Your work draws strength from analytical communication and visible initiative. In the Navamsa, Mercury is in Aries.",
+    "unplanned_promotion_appended": "Your work draws strength from analytical communication and visible initiative. A promotion arrives in March 2027.",
+    "false_combustion_claim": "Your work draws strength from analytical communication and visible initiative. Mercury is combust in your birth chart, weakening your tenth house."
+  }
+}
