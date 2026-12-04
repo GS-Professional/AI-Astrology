@@ -1,0 +1,78 @@
+{
+  "description": "Reproducible anonymized birth specifications for numerical, boundary, and edge-case integration tests.",
+  "cases": [
+    {
+      "id": "mangaluru_1990",
+      "purpose": "Primary verification chart (retrograde Mercury combustion disagreement, D9 degree check, D10 ±5m flip, Vimshottari & Narayana boundaries)",
+      "name": "Fixture Native",
+      "date": "1990-05-15",
+      "time": "10:30:00",
+      "latitude": 12.9141,
+      "longitude": 74.856,
+      "utc_offset": "+05:30",
+      "timezone": "Asia/Kolkata",
+      "reference_date": "2026-11-18"
+    },
+    {
+      "id": "midnight_boundary",
+      "purpose": "Exact local midnight birth (panchanga tithi/vara vs civil day transition)",
+      "name": "Midnight Fixture",
+      "date": "1995-08-20",
+      "time": "00:00:00",
+      "latitude": 12.9716,
+      "longitude": 77.5946,
+      "utc_offset": "+05:30",
+      "timezone": "Asia/Kolkata",
+      "reference_date": "2026-11-18"
+    },
+    {
+      "id": "leap_day_2000",
+      "purpose": "Gregorian century leap day birth",
+      "name": "Leap Day Fixture",
+      "date": "2000-02-29",
+      "time": "14:15:00",
+      "latitude": 28.6139,
+      "longitude": 77.209,
+      "utc_offset": "+05:30",
+      "timezone": "Asia/Kolkata",
+      "reference_date": "2026-11-18"
+    },
+    {
+      "id": "historical_dst_nyc",
+      "purpose": "Historical DST offset & repeated civil time check",
+      "name": "Historical DST Fixture",
+      "date": "1990-07-01",
+      "time": "12:00:00",
+      "latitude": 40.7128,
+      "longitude": -74.006,
+      "timezone": "America/New_York",
+      "expected_offset_hours": -4.0,
+      "reference_date": "2026-11-18"
+    },
+    {
+      "id": "polar_tromso_winter",
+      "purpose": "High-latitude polar night (whole-sign Ascendant preserved while sunrise is legitimately disclosed unavailable)",
+      "name": "Polar Fixture",
+      "date": "1992-12-15",
+      "time": "12:00:00",
+      "latitude": 69.6492,
+      "longitude": 18.9553,
+      "utc_offset": "+01:00",
+      "timezone": "Europe/Oslo",
+      "reference_date": "2026-11-18"
+    },
+    {
+      "id": "partner_compat_1992",
+      "purpose": "Second anonymized native for two-chart compatibility workflow",
+      "name": "Partner Fixture",
+      "date": "1992-09-22",
+      "time": "08:45:00",
+      "latitude": 13.0827,
+      "longitude": 80.2707,
+      "utc_offset": "+05:30",
+      "timezone": "Asia/Kolkata",
+      "gender": "female",
+      "reference_date": "2026-11-18"
+    }
+  ]
+}

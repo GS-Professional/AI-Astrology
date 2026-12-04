@@ -1,0 +1,557 @@
+{
+  "nature": {
+    "label": "Nature, temperament, and life patterns",
+    "keywords": [
+      "nature",
+      "personality",
+      "character",
+      "who am i",
+      "temperament",
+      "behaviour",
+      "behavior",
+      "strengths and weaknesses",
+      "overall life",
+      "comprehensive",
+      "full reading"
+    ],
+    "houses": [
+      1
+    ],
+    "reference_queries": [
+      "ascendant lagna lord personality temperament Moon nakshatra",
+      "Atmakaraka navamsa inner nature soul character",
+      "planets in ascendant Moon sign mental dispositions",
+      "Baaladi avastha planetary states dignity strength results"
+    ],
+    "paths": [
+      "avakahada",
+      "vratha.pancha_paksha",
+      "arudhas.bhava_arudhas_signs",
+      "strength_full.shad_bala_summary",
+      "vargas.D9"
+    ]
+  },
+  "marriage": {
+    "label": "Marriage, spouse, and partnership",
+    "keywords": [
+      "marriage",
+      "marry",
+      "married",
+      "spouse",
+      "wife",
+      "husband",
+      "wedding",
+      "divorce",
+      "separation",
+      "relationship",
+      "partner",
+      "love life",
+      "marital"
+    ],
+    "houses": [
+      7
+    ],
+    "reference_queries": [
+      "seventh house yuvati bhava spouse marriage seventh lord",
+      "Venus kalatra karaka marriage spouse navamsa",
+      "Upapada Gauna Pada second from Upapada marriage",
+      "Kuja dosha Manglik cancellation marriage exceptions",
+      "Vimshottari marriage timing seventh lord Venus dasha"
+    ],
+    "paths": [
+      "vargas.D9",
+      "arudhas",
+      "doshas.manglik_multi_reference",
+      "doshas.kalathra",
+      "strengths.shad_bala_summary",
+      "ashtakavarga",
+      "narayana.divisional_narayana_D9",
+      "varga_transits"
+    ]
+  },
+  "career": {
+    "label": "Career, vocation, status, and business",
+    "keywords": [
+      "career",
+      "job",
+      "work",
+      "profession",
+      "promotion",
+      "business",
+      "salary",
+      "employment",
+      "boss",
+      "status",
+      "fame",
+      "vocation",
+      "layoff"
+    ],
+    "houses": [
+      10,
+      6,
+      11
+    ],
+    "reference_queries": [
+      "tenth house karma bhava profession livelihood tenth lord",
+      "Amatyakaraka Atmakaraka career profession Jaimini",
+      "Dasamsa D10 career status profession",
+      "raja yoga dharma karmadhipati ninth tenth lords",
+      "Saturn Jupiter transit tenth house profession timing"
+    ],
+    "paths": [
+      "vargas.D10",
+      "arudhas.arudhas_by_varga.D10",
+      "raja_yogas",
+      "strength_full.shad_bala_summary",
+      "ashtakavarga",
+      "house_systems.planet_functional_extras"
+    ]
+  },
+  "money": {
+    "label": "Money, assets, income, and expenditure",
+    "keywords": [
+      "money",
+      "wealth",
+      "finance",
+      "financial",
+      "income",
+      "rich",
+      "profit",
+      "loss",
+      "debt",
+      "savings",
+      "investment",
+      "assets",
+      "gains"
+    ],
+    "houses": [
+      2,
+      11,
+      12
+    ],
+    "reference_queries": [
+      "second house dhana bhava wealth accumulated assets second lord",
+      "eleventh house labha gains income eleventh lord",
+      "dhana yoga wealth combinations Jupiter Venus",
+      "hora D2 wealth chart Parashara"
+    ],
+    "paths": [
+      "vargas.D2",
+      "arudhas",
+      "strengths.shad_bala_summary",
+      "ashtakavarga",
+      "yogas_all"
+    ]
+  },
+  "children": {
+    "label": "Children, creativity, and legacy",
+    "keywords": [
+      "child",
+      "children",
+      "pregnancy",
+      "pregnant",
+      "conceive",
+      "conception",
+      "progeny",
+      "son",
+      "daughter",
+      "fertility",
+      "adoption"
+    ],
+    "houses": [
+      5
+    ],
+    "reference_queries": [
+      "fifth house putra bhava children fifth lord Jupiter",
+      "Saptamsa D7 children progeny",
+      "Putrakaraka children Jaimini",
+      "santana yoga progeny delay cancellation"
+    ],
+    "paths": [
+      "vargas.D7",
+      "strengths.harsha_bala",
+      "strengths.shad_bala_summary",
+      "ashtakavarga"
+    ]
+  },
+  "health": {
+    "label": "Vitality and well-being tendencies",
+    "keywords": [
+      "health",
+      "illness",
+      "disease",
+      "sick",
+      "vitality",
+      "longevity",
+      "mental health",
+      "anxiety",
+      "body",
+      "accident",
+      "surgery"
+    ],
+    "houses": [
+      1,
+      6,
+      8,
+      12
+    ],
+    "reference_queries": [
+      "ascendant lagna lord vitality health body constitution",
+      "sixth eighth twelfth house disease roga bhava",
+      "Trimsamsa D30 misfortune health classical",
+      "planetary strength combustion health affliction"
+    ],
+    "paths": [
+      "vargas_all.D30",
+      "planet_flags",
+      "house_vars.marakas",
+      "strength_full.shad_bala_summary"
+    ]
+  },
+  "education": {
+    "label": "Learning, education, and skill development",
+    "keywords": [
+      "education",
+      "study",
+      "studies",
+      "school",
+      "college",
+      "university",
+      "exam",
+      "learning",
+      "degree",
+      "student",
+      "knowledge",
+      "skill"
+    ],
+    "houses": [
+      4,
+      5,
+      9
+    ],
+    "reference_queries": [
+      "fourth fifth ninth house education learning knowledge",
+      "Mercury Jupiter education intelligence fifth lord",
+      "Siddhamsa D24 education learning",
+      "vidya yoga education combinations"
+    ],
+    "paths": [
+      "charts_extras",
+      "strengths.shad_bala_summary",
+      "ashtakavarga"
+    ]
+  },
+  "property": {
+    "label": "Home, property, vehicles, and relocation base",
+    "keywords": [
+      "property",
+      "house purchase",
+      "home",
+      "land",
+      "real estate",
+      "vehicle",
+      "car",
+      "residence",
+      "apartment",
+      "flat"
+    ],
+    "houses": [
+      4
+    ],
+    "reference_queries": [
+      "fourth house bandhu bhava home land property vehicles",
+      "Mars Moon fourth lord landed property house",
+      "Chaturthamsa D4 property assets fortune",
+      "relocation third twelfth house residence change"
+    ],
+    "paths": [
+      "vargas_all.D4",
+      "arudhas",
+      "strengths.shad_bala_summary",
+      "ashtakavarga"
+    ]
+  },
+  "travel": {
+    "label": "Travel, foreign residence, and relocation",
+    "keywords": [
+      "travel",
+      "foreign",
+      "abroad",
+      "relocation",
+      "relocate",
+      "immigration",
+      "visa",
+      "overseas",
+      "move country",
+      "settle abroad"
+    ],
+    "houses": [
+      3,
+      9,
+      12
+    ],
+    "reference_queries": [
+      "third ninth twelfth house foreign travel residence abroad",
+      "fourth house twelfth lord relocation foreign settlement",
+      "Chaturthamsa D4 residence change property fortune",
+      "dasha foreign travel ninth twelfth lords"
+    ],
+    "paths": [
+      "vargas_all.D4",
+      "arudhas",
+      "strengths.shad_bala_summary"
+    ]
+  },
+  "business": {
+    "label": "Self-employment, entrepreneurship, partnerships, and commerce",
+    "keywords": [
+      "business",
+      "startup",
+      "entrepreneur",
+      "entrepreneurship",
+      "self-employed",
+      "self-employment",
+      "founder",
+      "freelance",
+      "consulting",
+      "venture",
+      "commerce",
+      "trade",
+      "merchant",
+      "business partner"
+    ],
+    "houses": [
+      10,
+      7,
+      11,
+      2
+    ],
+    "reference_queries": [
+      "tenth house karma bhava profession livelihood trade commerce",
+      "seventh house partnership trade tenth eleventh lord gains",
+      "dhana yoga raja yoga business wealth independent enterprise",
+      "Dasamsa D10 career status Mercury trade"
+    ],
+    "paths": [
+      "vargas.D10",
+      "vargas.D9",
+      "vargas.D2",
+      "raja_yogas",
+      "yogas_all",
+      "arudhas",
+      "strength_full.shad_bala_summary",
+      "ashtakavarga"
+    ]
+  },
+  "parents": {
+    "label": "Parents (mother and father) and family of origin",
+    "keywords": [
+      "parent",
+      "parents",
+      "mother",
+      "mom",
+      "father",
+      "dad",
+      "maternal",
+      "paternal",
+      "ancestral",
+      "matru",
+      "pitru"
+    ],
+    "houses": [
+      4,
+      9,
+      2
+    ],
+    "reference_queries": [
+      "fourth house matru mother Moon happiness fourth lord",
+      "ninth house pitru father Sun dharma ninth lord",
+      "Dwadasamsa D12 parents maternal paternal lineage",
+      "fourth ninth lord affliction benefic aspect protection"
+    ],
+    "paths": [
+      "vargas.D12",
+      "vargas.D9",
+      "arudhas",
+      "strengths.shad_bala_summary",
+      "ashtakavarga"
+    ]
+  },
+  "siblings": {
+    "label": "Siblings (co-born), courage, and fraternal bonds",
+    "keywords": [
+      "sibling",
+      "siblings",
+      "brother",
+      "brothers",
+      "sister",
+      "sisters",
+      "co-born",
+      "coborn",
+      "sahaja",
+      "bhratru"
+    ],
+    "houses": [
+      3,
+      11
+    ],
+    "reference_queries": [
+      "third house sahaja bhratru siblings brothers Mars third lord",
+      "eleventh house elder sibling gains eleventh lord",
+      "Drekkana D3 co-born courage brothers sisters",
+      "third house affliction Mars benefic aspect co-born"
+    ],
+    "paths": [
+      "vargas.D3",
+      "karakas",
+      "strengths.shad_bala_summary",
+      "ashtakavarga"
+    ]
+  },
+  "compatibility": {
+    "label": "Two-chart relationship compatibility and partnership dynamics",
+    "keywords": [
+      "compatibility",
+      "compatible",
+      "synastry",
+      "matchmaking",
+      "horoscope matching",
+      "kundali milan",
+      "guna milan",
+      "ashtakoota"
+    ],
+    "houses": [
+      7,
+      1,
+      2,
+      4,
+      5,
+      8,
+      12
+    ],
+    "reference_queries": [
+      "seventh house yuvati bhava spouse marriage seventh lord Venus",
+      "Upapada second from Upapada marriage longevity compatibility",
+      "Moon nakshatra harmony Venus Mars Kuja dosha cancellation",
+      "Navamsa D9 seventh lord marital harmony"
+    ],
+    "paths": [
+      "vargas.D9",
+      "arudhas",
+      "karakas",
+      "doshas.manglik_multi_reference",
+      "strengths.shad_bala_summary",
+      "ashtakavarga"
+    ]
+  },
+  "spirituality": {
+    "label": "Spiritual practice, purpose, and inner life",
+    "keywords": [
+      "spiritual",
+      "spirituality",
+      "meditation",
+      "moksha",
+      "purpose",
+      "dharma",
+      "past life",
+      "karma",
+      "devotion",
+      "mantra",
+      "sadhana"
+    ],
+    "houses": [
+      5,
+      9,
+      12
+    ],
+    "reference_queries": [
+      "Atmakaraka Ketu moksha spiritual liberation twelfth house",
+      "ninth fifth house dharma devotion spiritual practice",
+      "Vimsamsa D20 spiritual religious practice",
+      "Karakamsa Atmakaraka navamsa spiritual path"
+    ],
+    "paths": [
+      "vargas_all.D20",
+      "arudhas.karakamsa",
+      "vargas.D9",
+      "special"
+    ]
+  },
+  "remedies": {
+    "label": "Traditional remedial measures",
+    "keywords": [
+      "remedy",
+      "remedies",
+      "upaya",
+      "gemstone",
+      "mantra",
+      "donation",
+      "charity",
+      "fasting",
+      "vrata",
+      "propitiation"
+    ],
+    "houses": [],
+    "reference_queries": [
+      "graha shanti planetary propitiation mantra charity donation",
+      "gemstone ratna suitable planet functional lord contraindication",
+      "vrata ekadashi fasting planetary remedy",
+      "navagraha mantra japa dana remedial measures"
+    ],
+    "paths": [
+      "remedies",
+      "planet_flags",
+      "house_vars",
+      "dasha.running_vimsottari"
+    ]
+  },
+  "timing": {
+    "label": "Timing and current-period analysis",
+    "keywords": [
+      "when",
+      "timing",
+      "this year",
+      "next year",
+      "2026",
+      "2027",
+      "2028",
+      "2029",
+      "2030",
+      "current period",
+      "dasha",
+      "transit",
+      "upcoming",
+      "future"
+    ],
+    "houses": [],
+    "reference_queries": [
+      "Vimshottari dasha results mahadasha antardasha house lord",
+      "dasha lord ownership occupancy exaltation debilitation results",
+      "Jupiter Saturn gochara transit houses Moon ascendant",
+      "Narayana dasha rasi dasha timing event house",
+      "Ashtakavarga bindu kakshya transit conditions natal house"
+    ],
+    "paths": [
+      "fine_dasha",
+      "rasi_dasha",
+      "transit_search",
+      "running_dashas"
+    ]
+  },
+  "general": {
+    "label": "Whole-chart question",
+    "keywords": [],
+    "houses": [],
+    "reference_queries": [
+      "house bhava significations twelve houses lords",
+      "horoscope analysis ascendant Moon planetary strengths",
+      "planetary periods dasha results house rulers",
+      "divisional charts varga specific life areas"
+    ],
+    "paths": [
+      "arudhas",
+      "strengths.shad_bala_summary",
+      "ashtakavarga"
+    ]
+  }
+}

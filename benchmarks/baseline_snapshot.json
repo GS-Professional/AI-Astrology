@@ -1,0 +1,155 @@
+{
+  "captured_at": "2026-11-18",
+  "version": "pre-fix-baseline (calculation_version=3, source_policy=4, schema_version=1)",
+  "pyjhora_commit": "48e57d29b47a3143519910a24866758116467485",
+  "known_baseline_defects_reproduced": {
+    "inline_d9_mercury_degree": 14.3245,
+    "varga_d9_mercury_degree": 8.92,
+    "core_mercury_is_combust": true,
+    "standard_orb_mercury_is_combust": false,
+    "compatibility_patches_in_meta": false,
+    "curated_leads_total": 73,
+    "curated_leads_heading_only": 21,
+    "curated_leads_metadata_only": 13,
+    "d10_sensitivity_minus_5m": "Pisces",
+    "d10_sensitivity_plus_5m": "Aries",
+    "feb_2027_fine_calendar_rows": 9,
+    "career_evidence_bytes": 408379
+  },
+  "baseline_timings_seconds": {
+    "full_create": 66.3,
+    "cache_hit": 0.299,
+    "timed_prepare_with_sensitivity": 2.603,
+    "full_chart_bytes": 6956922
+  },
+  "fixed_question_set_before_fixes": [
+    {
+      "id": "BQ01",
+      "question": "How does my career look?",
+      "date": "2026-11-18",
+      "topic": "career",
+      "timing": false,
+      "window": null,
+      "top5_refs": [
+        "SAR1:L001321",
+        "SAR1:L004862",
+        "SAR1:L004685",
+        "SAR1:L005069",
+        "JP1:L000001"
+      ]
+    },
+    {
+      "id": "BQ02",
+      "question": "Will I move abroad for work after marriage in 2027?",
+      "date": "2026-11-18",
+      "topic": "marriage",
+      "timing": true,
+      "window": [
+        "2027-01-01",
+        "2027-12-31"
+      ],
+      "top5_refs": [
+        "PHALA:L000828",
+        "SAR1:L005051",
+        "SAR2:L000095",
+        "SAR1:L004145",
+        "PHALA:L001583"
+      ]
+    },
+    {
+      "id": "BQ03",
+      "question": "Will I get married in the next six months?",
+      "date": "2026-11-18",
+      "topic": "marriage",
+      "timing": false,
+      "window": null,
+      "top5_refs": [
+        "SAR1:L001677",
+        "SAR2:L001909",
+        "SAR1:L001531",
+        "SAR1:L000986",
+        "SAR2:L000839"
+      ]
+    },
+    {
+      "id": "BQ04",
+      "question": "I graduated in 2018. Will I get promoted in 2027?",
+      "date": "2026-11-18",
+      "topic": "timing",
+      "timing": true,
+      "window": [
+        "2018-01-01",
+        "2027-12-31"
+      ],
+      "top5_refs": [
+        "SAR2:L002397",
+        "SAR1:L001059",
+        "SAR2:L003716",
+        "SAR2:L003529",
+        "SAR2:L003019"
+      ]
+    },
+    {
+      "id": "BQ05",
+      "question": "What happens in my career in February 2027?",
+      "date": "2026-11-18",
+      "topic": "career",
+      "timing": true,
+      "window": [
+        "2027-01-01",
+        "2027-12-31"
+      ],
+      "top5_refs": [
+        "BPHS1:L000377",
+        "JP1:L000001",
+        "SAR1:L003163",
+        "JP2:L000001",
+        "SAR1:L001391"
+      ]
+    },
+    {
+      "id": "BQ06",
+      "question": "मेरा विवाह कब होगा?",
+      "date": "2026-11-18",
+      "topic": "general",
+      "timing": false,
+      "window": null,
+      "top5_refs": [
+        "ERROR: Search needs at least one meaningful word."
+      ]
+    },
+    {
+      "id": "BQ07",
+      "question": "Can I build and keep lasting wealth, or will expenses drain it?",
+      "date": "2026-11-18",
+      "topic": "money",
+      "timing": false,
+      "window": null,
+      "top5_refs": [
+        "SAR1:L004419",
+        "SAR1:L004613",
+        "SAR1:L004575",
+        "SAR1:L004515",
+        "SAR2:L000081"
+      ]
+    },
+    {
+      "id": "BQ08",
+      "question": "Tell me about marriage likelihood, partner nature, married life, and timing.",
+      "date": "2026-11-18",
+      "topic": "marriage",
+      "timing": true,
+      "window": [
+        "2026-11-18",
+        "2028-11-17"
+      ],
+      "top5_refs": [
+        "SAR1:L005083",
+        "SAR1:L004665",
+        "SAR2:L000212",
+        "SAR1:L005069",
+        "SAR1:L004886"
+      ]
+    }
+  ]
+}

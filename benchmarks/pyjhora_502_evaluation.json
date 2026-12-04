@@ -1,0 +1,55 @@
+{
+  "evaluated_at": "2026-11-18",
+  "pinned_release_commit": "48e57d29b47a3143519910a24866758116467485",
+  "pinned_runtime_version": "5.0",
+  "candidate_commit": "a7929fd8a0649c2363de59d2c7b9cc549451d6fb",
+  "candidate_distribution_version": "5.0.1",
+  "candidate_runtime_version": "5.0.2",
+  "decision": "Keep 48e57d29b47a3143519910a24866758116467485 pinned for release stability; verified live against a7929fd8a0649c2363de59d2c7b9cc549451d6fb across all 45 sections with explicit TRUE_SIDEREAL_YEAR and compat_adapters.py eliminating the tropical-year 2.5-month drift and all signature changes (Vimshottari, Yogini, Panchanga full_moon/new_moon/next_tithi, D60 shashtiamsa_from_long, Tajaka annual dashas, aayu.longevity, and alt_engines.surya_sidhantha).",
+  "sample_chart": "Fixture Native 1990-05-15 10:30:00 Mangaluru (+05:30)",
+  "d1_longitude_exact_match": true,
+  "d9_mercury_degree_both": 8.92,
+  "mercury_authoritative_is_combust_both": false,
+  "vimshottari_ad_5_0": {
+    "lords": [
+      "Rahu",
+      "Sun"
+    ],
+    "start": "2026-06-30 02:29",
+    "end": "2027-05-23 17:19"
+  },
+  "vimshottari_ad_5_0_2_explicit_true_sidereal": {
+    "lords": [
+      "Rahu",
+      "Sun"
+    ],
+    "start": "2026-06-30 02:04",
+    "end": "2027-05-23 16:53"
+  },
+  "narayana_md_5_0": {
+    "signs": [
+      "Taurus(Venus)"
+    ],
+    "start": "2022-05-15 14:17",
+    "end": "2033-05-15 09:35"
+  },
+  "narayana_md_5_0_2": {
+    "signs": [
+      "Taurus(Venus)"
+    ],
+    "start": "2022-05-15 15:10",
+    "end": "2033-05-15 10:57"
+  },
+  "patch_summary_5_0": {
+    "installed_count": 30,
+    "failed_count": 0,
+    "inapplicable_count": 0,
+    "degraded_sections": []
+  },
+  "patch_summary_5_0_2": {
+    "installed_count": 27,
+    "failed_count": 0,
+    "inapplicable_count": 2,
+    "degraded_sections": []
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MyAstro source-first consultation method",
+  "type": "object",
+  "required": ["scope", "outcomes", "rules", "source_comparison", "checks"],
+  "properties": {
+    "schema_version": {"enum": [1, 2]},
+    "scope": {"type": "string", "minLength": 1},
+    "tradition": {"enum": ["parashari", "jaimini", "mixed-classical"]},
+    "period_systems": {
+      "type": "array",
+      "items": {"enum": ["vimshottari", "narayana"]},
+      "uniqueItems": true
+    },
+    "frame_comparisons": {"type": "array"},
+    "requested_paths": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    },
+    "outcomes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "kind"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^O[1-9][0-9]*$"},
+          "label": {"type": "string", "minLength": 1, "maxLength": 100},
+          "kind": {
+            "enum": [
+              "tendency", "active_period", "event", "background",
+              "named_match", "reported_fact", "retrospective", "compatibility"
+            ]
+          },
+          "domain": {"type": "string"},
+          "owner": {"type": "string"},
+          "specificity": {"enum": ["broad", "domain", "specific", "active_period", "event_window", "named_identity"]},
+          "linked_to": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "phase", "tradition", "refs", "anchors", "rule", "conditions", "exceptions", "weight"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^R[1-9][0-9]*$"},
+          "phase": {"enum": ["foundation", "application", "qualification", "timing", "comparison"]},
+          "tradition": {"enum": ["parashari", "classical-crosscheck", "jaimini", "bhrigu"]},
+          "frame": {"type": "string"},
+          "period_system": {"type": ["string", "null"]},
+          "refs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "anchors": {"type": "object"},
+          "rule": {"type": "string", "minLength": 1},
+          "conditions": {"type": "string", "minLength": 1},
+          "exceptions": {"type": "string", "minLength": 1},
+          "weight": {"type": "string", "minLength": 1},
+          "direct_outcomes": {"type": "array", "items": {"type": "string"}},
+          "max_specificity": {"enum": ["broad", "domain", "specific", "active_period", "event_window"]},
+          "doctrine_family": {"type": "string"},
+          "predicates": {"type": "array"},
+          "exception_predicates": {"type": "array"}
+        }
+      }
+    },
+    "source_comparison": {"type": "string", "minLength": 1},
+    "transit_checks": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["spec", "rule_id"],
+        "properties": {
+          "spec": {"type": "string", "minLength": 1, "maxLength": 160},
+          "rule_id": {"type": "string", "pattern": "^R[1-9][0-9]*$"}
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "rule_ids", "test", "counter_test"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^C[0-9]{2,}$"},
+          "rule_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "test": {"type": "string", "minLength": 1},
+          "counter_test": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

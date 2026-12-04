@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MyAstro canonical chart",
+  "type": "object",
+  "required": ["__meta__", "core", "__errors__", "__status__"],
+  "properties": {
+    "__meta__": {
+      "type": "object",
+      "required": [
+        "schema_version", "engine", "calculation_version", "ayanamsa",
+        "nodes", "houses", "birth", "now_reference_date", "compatibility_patches"
+      ],
+      "properties": {
+        "schema_version": {"enum": [1, 2]},
+        "engine": {"const": "PyJHora"},
+        "engine_version": {"type": "string"},
+        "runtime_version": {"type": ["string", "null"]},
+        "distribution_version": {"type": ["string", "null"]},
+        "swiss_ephemeris_version": {"type": ["string", "null"]},
+        "calculation_version": {"type": "integer", "minimum": 1},
+        "pyjhora_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "pyjhora_commit_installed": {"type": ["string", "null"]},
+        "ayanamsa": {"type": "string", "minLength": 1},
+        "nodes": {"enum": ["True", "Mean"]},
+        "houses": {"type": "string", "minLength": 1},
+        "now_reference_date": {"type": "string", "format": "date"},
+        "combustion_rule": {"type": "string"},
+        "tithi_end_method": {"type": "string"},
+        "compatibility_patches": {
+          "type": "object",
+          "required": ["installed_count", "failed_count", "inapplicable_count", "installed", "failed", "inapplicable"],
+          "properties": {
+            "engine_mode": {"type": "string"},
+            "upstream_revision": {"type": "string"},
+            "installed_count": {"type": "integer", "minimum": 0},
+            "failed_count": {"type": "integer", "minimum": 0},
+            "inapplicable_count": {"type": "integer", "minimum": 0},
+            "degraded_sections": {"type": "array", "items": {"type": "string"}},
+            "installed": {"type": "array"},
+            "failed": {"type": "array"},
+            "inapplicable": {"type": "array"}
+          }
+        },
+        "birth": {
+          "type": "object",
+          "required": ["name", "date", "time", "lat", "lon", "tz", "utc_datetime"],
+          "properties": {
+            "name": {"type": "string"},
+            "date": {"type": "string", "format": "date"},
+            "time": {"type": "string"},
+            "lat": {"type": "number", "minimum": -90, "maximum": 90},
+            "lon": {"type": "number", "minimum": -180, "maximum": 180},
+            "tz": {"type": "number", "minimum": -14, "maximum": 14},
+            "utc_datetime": {"type": "string", "format": "date-time"}
+          }
+        }
+      }
+    },
+    "core": {
+      "type": "object",
+      "required": ["lagna", "planets", "houses"],
+      "properties": {
+        "lagna": {"$ref": "#/$defs/point"},
+        "planets": {
+          "type": "array", "minItems": 9, "maxItems": 9,
+          "items": {"$ref": "#/$defs/planet"}
+        },
+        "houses": {
+          "type": "array", "minItems": 12, "maxItems": 12,
+          "items": {"$ref": "#/$defs/house"}
+        }
+      }
+    },
+    "verdicts": {
+      "type": "object",
+      "properties": {
+        "by_name": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["present"],
+            "properties": {"present": {"type": ["boolean", "null"]}}
+          }
+        },
+        "present": {"type": "array", "items": {"type": "string"}},
+        "absent": {"type": "array", "items": {"type": "string"}},
+        "unknown": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "__errors__": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section", "path", "error", "code"],
+        "properties": {
+          "section": {"type": "string"},
+          "path": {"type": "string"},
+          "error": {"type": "string"},
+          "code": {"type": "string"}
+        }
+      }
+    },
+    "__status__": {"type": "object"}
+  },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "required": ["sign", "sign_index", "longitude"],
+      "properties": {
+        "sign": {"type": "string"},
+        "sign_index": {"type": "integer", "minimum": 0, "maximum": 11},
+        "longitude": {"type": "number", "minimum": 0, "maximum": 360},
+        "nakshatra": {"type": ["string", "null"]},
+        "nakshatra_pada": {"type": ["integer", "null"], "minimum": 1, "maximum": 4},
+        "navamsa_sign": {"type": "string"},
+        "navamsa_degree": {"type": "number", "minimum": 0, "exclusiveMaximum": 30}
+      }
+    },
+    "planet": {
+      "allOf": [
+        {"$ref": "#/$defs/point"},
+        {
+          "type": "object",
+          "required": ["name", "degree", "house"],
+          "properties": {
+            "name": {"enum": ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"]},
+            "degree": {"type": "number", "minimum": 0, "exclusiveMaximum": 30},
+            "house": {"type": "integer", "minimum": 1, "maximum": 12},
+            "is_retrograde": {"type": ["boolean", "null"]},
+            "is_combust": {"type": ["boolean", "null"]},
+            "library_is_combust": {"type": ["boolean", "null"]},
+            "combustion_library_mismatch": {"type": "boolean"}
+          }
+        }
+      ]
+    },
+    "house": {
+      "type": "object",
+      "required": ["house", "sign", "sign_index", "sign_lord", "planets_in_house"],
+      "properties": {
+        "house": {"type": "integer", "minimum": 1, "maximum": 12},
+        "sign": {"type": "string"},
+        "sign_index": {"type": "integer", "minimum": 0, "maximum": 11},
+        "sign_lord": {"type": "string"},
+        "planets_in_house": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

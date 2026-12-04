@@ -1,0 +1,109 @@
+{
+  "note": "Computed subset for a synthetic chart. See chart.shape.json for the structure of the full chart.",
+  "lagna": {
+    "sign_index": 3,
+    "sign": "Cancer",
+    "sankrit": "Karka",
+    "longitude": 91.8797,
+    "nakshatra": "Punarvasu",
+    "nakshatra_pada": 4,
+    "nakshatra_lord": "Jupiter",
+    "navamsa_sign_index": 3,
+    "navamsa_sign": "Cancer",
+    "pushkara_bhaga": {
+      "degree_standard_table": 7.0,
+      "distance_from_standard_deg": -5.1203,
+      "in_pushkara_bhaga_orb_1deg": false,
+      "degree_jathaka_paarijaatha_table": 8.0,
+      "distance_from_jathaka_paarijaatha_deg": -6.1203,
+      "in_pushkara_bhaga_jathaka_paarijaatha_orb_1deg": false,
+      "in_library_membership_band": false
+    },
+    "kp": {
+      "kp_sub_number": 65,
+      "sign": "Cancer",
+      "nakshatra": "Punarvasu",
+      "sub_start_degree_in_sign": 1.3333,
+      "sub_end_degree_in_sign": 3.3333,
+      "sign_lord": "Moon",
+      "star_lord": "Jupiter",
+      "sub_lord": "Rahu",
+      "source": "utils.get_KP_details_from_planet_longitude (KP-249 table)"
+    },
+    "library_navamsa": {
+      "sign_index": 3,
+      "sign": "Cancer",
+      "degree_in_navamsa": 1.8797,
+      "source": "drik.navamsa_from_long"
+    }
+  },
+  "planets": {
+    "Mercury": {
+      "name": "Mercury",
+      "sign_index": 0,
+      "sign": "Aries",
+      "sankrit": "Mesha",
+      "degree": 14.3245,
+      "longitude": 14.3245,
+      "house": 10,
+      "dignity": "In_other_sign",
+      "nakshatra": "Bharani",
+      "nakshatra_pada": 1,
+      "nakshatra_lord": "Venus",
+      "navamsa_sign_index": 4,
+      "navamsa_sign": "Leo",
+      "absolute_longitude": 14.3245,
+      "is_retrograde": true,
+      "is_combust": true,
+      "angular_distance_from_sun": 16.0702,
+      "pushkara_bhaga": {
+        "degree_standard_table": 21.0,
+        "distance_from_standard_deg": -6.6755,
+        "in_pushkara_bhaga_orb_1deg": false,
+        "degree_jathaka_paarijaatha_table": 21.0,
+        "distance_from_jathaka_paarijaatha_deg": -6.6755,
+        "in_pushkara_bhaga_jathaka_paarijaatha_orb_1deg": false,
+        "in_library_membership_band": false
+      },
+      "kp": {
+        "kp_sub_number": 10,
+        "sign": "Aries",
+        "nakshatra": "Bharani",
+        "sub_start_degree_in_sign": 13.3333,
+        "sub_end_degree_in_sign": 15.5556,
+        "sign_lord": "Mars",
+        "star_lord": "Venus",
+        "sub_lord": "Venus",
+        "source": "utils.get_KP_details_from_planet_longitude (KP-249 table)"
+      },
+      "library_navamsa": {
+        "sign_index": 4,
+        "sign": "Leo",
+        "degree_in_navamsa": 14.3245,
+        "source": "drik.navamsa_from_long"
+      }
+    }
+  },
+  "houses": {
+    "H10": {
+      "house": 10,
+      "sign_index": 0,
+      "sign": "Aries",
+      "sign_lord": "Mars",
+      "planets_in_house": [
+        "Mercury"
+      ]
+    }
+  },
+  "source_paths": {
+    "lagna": "core.lagna",
+    "planets": "core.planets[0..8]",
+    "houses": "core.houses[0..11]",
+    "birth_star": "panchanga.moon_nakshatra",
+    "periods": "dasha.vimsottari_timeline",
+    "current_period": "dasha.running_vimsottari",
+    "transits": "transits.transits",
+    "combinations": "verdicts.by_name",
+    "errors": "__errors__"
+  }
+}

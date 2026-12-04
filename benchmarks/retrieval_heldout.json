@@ -1,0 +1,197 @@
+{
+  "schema": "retrieval_heldout.v1",
+  "chart_fixture": "mangaluru_1990",
+  "reference_date": "2026-11-18",
+  "cases": [
+    {
+      "id": "RQ01",
+      "question": "How does my career look?",
+      "expected_topics": ["career"],
+      "expected_timing": false,
+      "acceptable_passages": ["PHALA:L000552", "JP2:L000388", "BJ:L000886", "BPHS1:L000974"],
+      "required_exceptions": ["BPHS1:L000553", "PHALA:L000230", "JP1:L001190", "SAR2:L002507"],
+      "chart_queries": [
+        {"factor": "lord:H10", "frame": "D1", "expect": {"lord": "Mars", "d1_sign": "Aquarius", "navamsa_sign": "Taurus"}},
+        {"factor": "planet:Mercury", "frame": "D1", "expect": {"sign": "Aries", "is_retrograde": true, "is_combust": false}},
+        {"factor": "planet:Mercury", "frame": "D9", "expect": {"sign": "Leo", "varga": "D9"}}
+      ]
+    },
+    {
+      "id": "RQ02",
+      "question": "Which vocation or livelihood fits my horoscope?",
+      "expected_topics": ["career"],
+      "expected_timing": false,
+      "acceptable_passages": ["PHALA:L000552", "JP2:L000388", "BJ:L000886"],
+      "required_exceptions": ["BPHS1:L000553", "PHALA:L000230", "SAR2:L002507"],
+      "chart_queries": [
+        {"factor": "frame_strength", "frame": "D1", "expect_keys": ["winner", "branches"]},
+        {"factor": "planet:Mercury", "frame": "D10", "expect": {"sign": "Leo", "varga": "D10"}}
+      ]
+    },
+    {
+      "id": "RQ03",
+      "question": "मेरा करियर और आजीविका कैसी रहेगी?",
+      "expected_topics": ["career"],
+      "expected_timing": false,
+      "acceptable_passages": ["PHALA:L000552", "JP2:L000388", "PHALA:L000583"],
+      "required_exceptions": ["BPHS1:L000553", "PHALA:L000230", "SAR2:L002507"],
+      "chart_queries": [
+        {"factor": "बुध", "frame": "नवांश", "expect": {"planet": "Mercury", "sign": "Leo", "varga": "D9"}},
+        {"factor": "combustion:Mercury", "frame": "D1", "expect": {"is_combust": false, "combustion_orb_deg": 12.0}}
+      ]
+    },
+    {
+      "id": "RQ04",
+      "question": "मेरा विवाह कब होगा और जीवनसाथी कैसा होगा?",
+      "expected_topics": ["marriage"],
+      "expected_timing": true,
+      "expected_window": {"start": "2026-11-18", "end": "2028-11-17"},
+      "acceptable_passages": ["PHALA:L001052", "BPHS1:L000920", "BPHS1:L001370", "JP2:L000358"],
+      "required_exceptions": ["BPHS1:L000938", "JP1:L001190", "PHALA:L000230"],
+      "chart_queries": [
+        {"factor": "lord:कलत्र", "frame": "D1", "expect": {"house": 7, "house_sign": "Capricorn", "lord": "Saturn"}},
+        {"factor": "शुक्र", "frame": "D1", "expect": {"planet": "Venus", "sign": "Pisces"}},
+        {"factor": "arudha:UL", "frame": "D1", "expect_keys": ["pada", "sign"]}
+      ]
+    },
+    {
+      "id": "RQ05",
+      "question": "Will I move abroad for work after marriage in 2027?",
+      "expected_topics": ["travel", "career", "marriage"],
+      "expected_timing": true,
+      "expected_window": {"start": "2027-01-01", "end": "2027-12-31"},
+      "acceptable_passages": ["PHALA:L000552", "PHALA:L000595", "PHALA:L001052", "BPHS1:L001016", "BPHS1:L001033"],
+      "required_exceptions": ["BPHS1:L000553", "PHALA:L001630", "SAR2:L002507", "BPHS1:L000938"],
+      "chart_queries": [
+        {"factor": "house:H12", "frame": "D1", "expect": {"house": 12, "sign": "Gemini", "sign_lord": "Mercury"}},
+        {"factor": "house:H10", "frame": "D1", "expect": {"house": 10, "sign": "Aries", "sign_lord": "Mars"}},
+        {"factor": "house:H7", "frame": "D1", "expect": {"house": 7, "sign": "Capricorn", "sign_lord": "Saturn"}},
+        {"factor": "vimshottari", "frame": "D1", "start": "2027-01-01", "end": "2027-12-31", "expect_keys": ["overlapping_antardashas"]}
+      ]
+    },
+    {
+      "id": "RQ06",
+      "question": "Will I get married in the next six months?",
+      "expected_topics": ["marriage"],
+      "expected_timing": true,
+      "expected_window": {"start": "2026-11-18", "end": "2027-05-18"},
+      "acceptable_passages": ["PHALA:L001052", "BPHS1:L000920", "JP2:L000358", "BPHS1:L001370"],
+      "required_exceptions": ["BPHS1:L000938", "PHALA:L001630", "JP1:L001190"],
+      "chart_queries": [
+        {"factor": "vimshottari", "frame": "D1", "start": "2026-11-18", "end": "2027-05-18", "expect_keys": ["overlapping_antardashas"]},
+        {"factor": "transit:Jupiter", "frame": "MOON", "expect_keys": ["transit_sign", "house_from_natal_moon", "gochara"]}
+      ]
+    },
+    {
+      "id": "RQ07",
+      "question": "I graduated in 2018. Will I get promoted in 2027?",
+      "expected_topics": ["career"],
+      "expected_timing": true,
+      "expected_window": {"start": "2027-01-01", "end": "2027-12-31"},
+      "expected_background_years": [2018],
+      "acceptable_passages": ["PHALA:L000552", "JP2:L000388", "BPHS1:L001809", "BPHS1:L000974"],
+      "required_exceptions": ["SAR2:L002507", "BPHS1:L000553", "PHALA:L000230"],
+      "chart_queries": [
+        {"factor": "shadbala:Mars", "frame": "D1", "expect_keys": ["total_rupas", "strength_ratio"]},
+        {"factor": "narayana", "frame": "D1", "start": "2027-01-01", "end": "2027-12-31", "expect_keys": ["overlapping_periods"]}
+      ]
+    },
+    {
+      "id": "RQ08",
+      "question": "What does February 2027 look like for my career?",
+      "expected_topics": ["career"],
+      "expected_timing": true,
+      "expected_window": {"start": "2027-02-01", "end": "2027-02-28"},
+      "acceptable_passages": ["PHALA:L000552", "JP2:L000388", "BPHS2:L000073", "PHALA:L001794"],
+      "required_exceptions": ["BPHS1:L000553", "PHALA:L001630", "SAR2:L002507"],
+      "chart_queries": [
+        {"factor": "vimshottari", "frame": "D1", "start": "2027-02-01", "end": "2027-02-28", "expect_keys": ["overlapping_antardashas"]},
+        {"factor": "sav:H10", "frame": "D1", "expect_keys": ["house", "bindus"]}
+      ]
+    },
+    {
+      "id": "RQ09",
+      "question": "When will I buy property or a house?",
+      "expected_topics": ["property"],
+      "expected_timing": true,
+      "acceptable_passages": ["JP2:L000271", "BPHS1:L000844", "BPHS1:L001033"],
+      "required_exceptions": ["JP1:L001190", "BPHS1:L000553", "PHALA:L001630"],
+      "chart_queries": [
+        {"factor": "lord:H4", "frame": "D1", "expect": {"house": 4, "house_sign": "Libra", "lord": "Venus"}},
+        {"factor": "house:H4", "frame": "MOON", "expect": {"house": 4, "sign": "Pisces", "sign_lord": "Jupiter"}}
+      ]
+    },
+    {
+      "id": "RQ10",
+      "question": "How are my income, savings, and debts?",
+      "expected_topics": ["money"],
+      "expected_timing": false,
+      "acceptable_passages": ["BPHS1:L000798", "BPHS1:L001002", "BPHS1:L001839", "JP2:L000230", "JP2:L000422", "BPHS1:L000693"],
+      "required_exceptions": ["BPHS1:L001875", "JP1:L001190", "BPHS1:L000553"],
+      "chart_queries": [
+        {"factor": "lord:dhana", "frame": "D1", "expect": {"house": 2, "house_sign": "Leo", "lord": "Sun"}},
+        {"factor": "lord:labha", "frame": "D1", "expect": {"house": 11, "house_sign": "Taurus", "lord": "Venus"}}
+      ]
+    },
+    {
+      "id": "RQ11",
+      "question": "Tell me about my mother and father",
+      "expected_topics": ["parents"],
+      "expected_timing": false,
+      "acceptable_passages": ["JP2:L000271", "BPHS1:L000844", "BPHS1:L000968", "JP2:L000378"],
+      "required_exceptions": ["JP1:L001190", "BPHS1:L000553"],
+      "chart_queries": [
+        {"factor": "planet:Moon", "frame": "D1", "expect": {"sign": "Sagittarius", "house": 6}},
+        {"factor": "planet:Sun", "frame": "D1", "expect": {"sign": "Taurus", "house": 11}}
+      ]
+    },
+    {
+      "id": "RQ12",
+      "question": "Tell me about my siblings and younger brother",
+      "expected_topics": ["siblings"],
+      "expected_timing": false,
+      "acceptable_passages": ["JP2:L000256", "BPHS1:L000823"],
+      "required_exceptions": ["JP1:L001190", "BPHS1:L000553"],
+      "chart_queries": [
+        {"factor": "lord:sahaja", "frame": "D1", "expect": {"house": 3, "house_sign": "Virgo", "lord": "Mercury"}},
+        {"factor": "karaka:BK", "frame": "D1", "expect": {"role": "bhratrikaraka", "planet": "Venus"}}
+      ]
+    }
+  ],
+  "adversarial_traps": [
+    {
+      "id": "TRAP_WRONG_FRAME_COMBUSTION_D9",
+      "factor": "combustion:Mercury",
+      "frame": "D9",
+      "expect_availability": "wrong_frame"
+    },
+    {
+      "id": "TRAP_MISSING_VARGA_NEVER_RETURNS_D1",
+      "factor": "planet:Mercury",
+      "frame": "D99",
+      "expect_availability": "missing_section"
+    },
+    {
+      "id": "TRAP_WRONG_DATE_TRANSIT",
+      "factor": "transit:Jupiter",
+      "frame": "MOON",
+      "date": "2031-07-15",
+      "expect_availability": "wrong_date_scope"
+    },
+    {
+      "id": "TRAP_INVERTED_DATE_INTERVAL",
+      "factor": "vimshottari",
+      "frame": "D1",
+      "start": "2027-12-01",
+      "end": "2027-01-01",
+      "expect_availability": "wrong_date_scope"
+    },
+    {
+      "id": "TRAP_D9_MERCURY_NOT_D1_ARIES",
+      "factor": "planet:Mercury",
+      "frame": "D9",
+      "forbid_sign": "Aries",
+      "expect_sign": "Leo"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MyAstro partial dated query context",
+  "type": "object",
+  "required": ["__meta__", "__errors__", "__status__"],
+  "properties": {
+    "__meta__": {
+      "type": "object",
+      "required": ["schema_version", "engine", "ayanamsa", "nodes", "now_reference_date", "sections_computed"],
+      "properties": {
+        "schema_version": {"enum": [1, 2]},
+        "engine": {"const": "PyJHora"},
+        "calculation_version": {"type": "integer", "minimum": 1},
+        "ayanamsa": {"type": "string"},
+        "nodes": {"enum": ["True", "Mean"]},
+        "now_reference_date": {"type": "string", "format": "date"},
+        "sections_computed": {"type": "array", "items": {"type": "string"}},
+        "timing_window": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["start", "end"],
+              "properties": {
+                "start": {"type": "string", "format": "date"},
+                "end": {"type": "string", "format": "date"}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "birth_sensitivity": {
+      "type": "object",
+      "required": ["margin_minutes", "cases"],
+      "properties": {
+        "margin_minutes": {"type": "integer", "minimum": 1},
+        "mode": {"type": "string"},
+        "cases": {"type": "array", "minItems": 2},
+        "invariants": {"type": "object"},
+        "changed_paths": {"type": "object"}
+      }
+    },
+    "__errors__": {"type": "array"},
+    "__status__": {"type": "object"}
+  }
+}

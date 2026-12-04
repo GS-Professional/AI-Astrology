@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MyAstro query evidence pack",
+  "type": "object",
+  "required": ["__query__", "__views__", "__errors__", "__included_paths__", "__unavailable_paths__"],
+  "properties": {
+    "__query__": {
+      "type": "object",
+      "required": ["id", "question", "topic", "reference_date", "chart_id", "birth", "settings"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^Q[0-9]{4,}$"},
+        "question": {"type": "string", "minLength": 1},
+        "topic": {"type": "string", "minLength": 1},
+        "topics": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "facets": {"type": "array", "items": {"type": "string"}},
+        "tradition": {"type": ["string", "object"]},
+        "background_events": {"type": "array"},
+        "people": {"type": "array", "items": {"type": "string"}},
+        "reference_date": {"type": "string", "format": "date"},
+        "timing_window": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["start", "end"],
+              "properties": {
+                "start": {"type": "string", "format": "date"},
+                "end": {"type": "string", "format": "date"}
+              }
+            }
+          ]
+        },
+        "reported_events": {"type": "array"},
+        "chart_id": {"type": "string", "minLength": 1},
+        "partner_chart_id": {"type": ["string", "null"]},
+        "birth": {"type": "object"},
+        "settings": {"type": "object"}
+      }
+    },
+    "__views__": {
+      "type": "object",
+      "required": ["planets", "houses"],
+      "properties": {
+        "planets": {"type": "object"},
+        "houses": {"type": "object"}
+      }
+    },
+    "__errors__": {"type": "array"},
+    "__included_paths__": {"type": "array", "items": {"type": "string"}},
+    "__unavailable_paths__": {"type": "array", "items": {"type": "string"}}
+  }
+}

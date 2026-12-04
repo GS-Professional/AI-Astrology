@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MyAstro consultation memory event",
+  "type": "object",
+  "required": [
+    "event_id", "timestamp", "kind", "chart_id", "query_id",
+    "question", "analysis", "answer", "paths"
+  ],
+  "properties": {
+    "schema_version": {"enum": [1, 2]},
+    "event_id": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "kind": {"enum": ["consultation", "note", "correction"]},
+    "chart_id": {"type": "string", "minLength": 1},
+    "supersedes_chart_id": {"type": ["string", "null"]},
+    "query_id": {"type": "string", "minLength": 1},
+    "question": {"type": "string", "minLength": 1},
+    "summary": {"type": "string"},
+    "durable_note": {"type": "string"},
+    "memory_origin": {"enum": ["auto_from_findings", "verified_user_supplied", "note_or_correction"]},
+    "analysis": {"type": "string"},
+    "answer": {"type": "string"},
+    "text": {"type": "string"},
+    "reference_ids": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[A-Z0-9]+:L[0-9]{6}$"},
+      "uniqueItems": true
+    },
+    "paths": {"type": "object"},
+    "verification": {"type": ["object", "null"]},
+    "provenance": {"type": ["object", "null"]},
+    "reading_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "category": {"enum": ["fact", "preference", "follow-up", null]},
+    "birth": {"type": "object"},
+    "settings": {"type": "object"},
+    "supersedes": {
+      "type": "array",
+      "items": {"type": "string", "pattern": "^Q[0-9]{4,}$"},
+      "uniqueItems": true
+    },
+    "update_reading": {"type": "boolean"},
+    "evidence_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+  }
+}

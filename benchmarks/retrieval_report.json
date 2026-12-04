@@ -1,0 +1,353 @@
+{
+  "full_retrieval": {
+    "schema": "retrieval_report.v1",
+    "include_exceptions": true,
+    "quality_gate_passed": true,
+    "metrics": {
+      "cases": 12,
+      "planner_accuracy": 1.0,
+      "relevant_passage_recall_top5": 1.0,
+      "exception_recall": 1.0,
+      "chart_field_accuracy": 1.0,
+      "wrong_frame_or_date_responses": 0,
+      "adversarial_traps_passed": "5/5",
+      "warm_book_latency_p50_ms": 26.908,
+      "warm_book_latency_p95_ms": 47.714,
+      "warm_chart_latency_p50_ms": 0.045,
+      "warm_chart_latency_p95_ms": 0.123,
+      "bytes_returned_mean": 5524.7,
+      "bytes_returned_p95": 7055.0,
+      "legacy_career_evidence_bytes": 381051,
+      "byte_reduction_ratio": 69.0,
+      "tokens_estimated_mean": 1381.2,
+      "calls_per_question_mean": 5.33
+    },
+    "cold_cache": {
+      "index_build_ms": 1613.9,
+      "first_search_p50_ms": 9.76,
+      "first_search_p95_ms": 14.175
+    },
+    "cases": [
+      {
+        "id": "RQ01",
+        "topics": [
+          "career"
+        ],
+        "window": null,
+        "plan_ok": true,
+        "top5_ids": [
+          "JP2:L000388",
+          "PHALA:L000583",
+          "PHALA:L000552",
+          "PHALA:L000595",
+          "SAR2:L001358"
+        ],
+        "passage_recall_top5": true,
+        "exception_recall": true,
+        "chart_fields_ok": "3/3",
+        "bytes_returned": 5954,
+        "est_tokens": 1488,
+        "calls": 6
+      },
+      {
+        "id": "RQ02",
+        "topics": [
+          "career"
+        ],
+        "window": null,
+        "plan_ok": true,
+        "top5_ids": [
+          "JP2:L000388",
+          "PHALA:L000583",
+          "PHALA:L000552",
+          "PHALA:L000595",
+          "SAR1:L000952"
+        ],
+        "passage_recall_top5": true,
+        "exception_recall": true,
+        "chart_fields_ok": "2/2",
+        "bytes_returned": 6625,
+        "est_tokens": 1656,
+        "calls": 5
+      },
+      {
+        "id": "RQ03",
+        "topics": [
+          "career"
+        ],
+        "window": null,
+        "plan_ok": true,
+        "top5_ids": [
+          "JP2:L000388",
+          "PHALA:L000583",
+          "PHALA:L000552",
+          "PHALA:L000595",
+          "SAR2:L001358"
+        ],
+        "passage_recall_top5": true,
+        "exception_recall": true,
+        "chart_fields_ok": "2/2",
+        "bytes_returned": 5089,
+        "est_tokens": 1272,
+        "calls": 5
+      },
+      {
+        "id": "RQ04",
+        "topics": [
+          "marriage"
+        ],
+        "window": {
+          "start": "2026-11-18",
+          "end": "2028-11-17",
+          "kind": "open_timing_horizon",
+          "expression": "open timing request",
+          "reference_date": "2026-11-18"
+        },
+        "plan_ok": true,
+        "top5_ids": [
+          "PHALA:L001052",
+          "PHALA:L001086",
+          "PHALA:L001076",
+          "BPHS1:L000920",
+          "BPHS1:L001370"
+        ],
+        "passage_recall_top5": true,
+        "exception_recall": true,
+        "chart_fields_ok": "3/3",
+        "bytes_returned": 5629,
+        "est_tokens": 1407,
+        "calls": 6
+      },
+      {
+        "id": "RQ05",
+        "topics": [
+          "travel",
+          "marriage",
+          "career"
+        ],
+        "window": {
+          "start": "2027-01-01",
+          "end": "2027-12-31",
+          "kind": "calendar_year",
+          "expression": "2027",
+          "reference_date": "2026-11-18"
+        },
+        "plan_ok": true,
+        "top5_ids": [
+          "PHALA:L000595",
+          "PHALA:L001052",
+          "BPHS1:L001033",
+          "PHALA:L001086",
+          "PHALA:L000828"
+        ],
+        "passage_recall_top5": true,
+        "exception_recall": true,
+        "chart_fields_ok": "4/4",
+        "bytes_returned": 7055,
+        "est_tokens": 1764,
+        "calls": 7
+      },
+      {
+        "id": "RQ06",
+        "topics": [
+          "marriage"
+        ],
+        "window": {
+          "start": "2026-11-18",
+          "end": "2027-05-18",
+          "kind": "relative_months",
+          "expression": "in the next six months",
+          "reference_date": "2026-11-18"
+        },
+        "plan_ok": true,
+        "top5_ids": [
+          "PHALA:L001052",
+          "SAR1:L001531",
+          "PHALA:L001086",
+          "PHALA:L001076",
+          "JP2:L000358"
+        ],
+        "passage_recall_top5": true,
+        "exception_recall": true,
+        "chart_fields_ok": "2/2",
+        "bytes_returned": 6215,
+        "est_tokens": 1554,
+        "calls": 5
+      },
+      {
+        "id": "RQ07",
+        "topics": [
+          "career"
+        ],
+        "window": {
+          "start": "2027-01-01",
+          "end": "2027-12-31",
+          "kind": "calendar_year",
+          "expression": "2027",
+          "reference_date": "2026-11-18"
+        },
+        "plan_ok": true,
+        "top5_ids": [
+          "PHALA:L000552",
+          "PHALA:L000583",
+          "JP1:L000701",
+          "JP2:L000388",
+          "BPHS1:L000988"
+        ],
+        "passage_recall_top5": true,
+        "exception_recall": true,
+        "chart_fields_ok": "2/2",
+        "bytes_returned": 4927,
+        "est_tokens": 1232,
+        "calls": 5
+      },
+      {
+        "id": "RQ08",
+        "topics": [
+          "career"
+        ],
+        "window": {
+          "start": "2027-02-01",
+          "end": "2027-02-28",
+          "kind": "calendar_month",
+          "expression": "february 2027",
+          "reference_date": "2026-11-18"
+        },
+        "plan_ok": true,
+        "top5_ids": [
+          "JP2:L000388",
+          "PHALA:L000583",
+          "PHALA:L000552",
+          "SAR2:L001358",
+          "SAR2:L001342"
+        ],
+        "passage_recall_top5": true,
+        "exception_recall": true,
+        "chart_fields_ok": "2/2",
+        "bytes_returned": 6122,
+        "est_tokens": 1530,
+        "calls": 5
+      },
+      {
+        "id": "RQ09",
+        "topics": [
+          "property"
+        ],
+        "window": {
+          "start": "2026-11-18",
+          "end": "2028-11-17",
+          "kind": "open_timing_horizon",
+          "expression": "open timing request",
+          "reference_date": "2026-11-18"
+        },
+        "plan_ok": true,
+        "top5_ids": [
+          "JP2:L000271",
+          "BPHS1:L000844",
+          "BPHS1:L001033",
+          "BPHS1:L000693",
+          "PHALA:L002390"
+        ],
+        "passage_recall_top5": true,
+        "exception_recall": true,
+        "chart_fields_ok": "2/2",
+        "bytes_returned": 4751,
+        "est_tokens": 1188,
+        "calls": 5
+      },
+      {
+        "id": "RQ10",
+        "topics": [
+          "money"
+        ],
+        "window": null,
+        "plan_ok": true,
+        "top5_ids": [
+          "BPHS1:L000693",
+          "PHALA:L000115",
+          "BPHS1:L001002",
+          "JP2:L000422",
+          "JP1:L000231"
+        ],
+        "passage_recall_top5": true,
+        "exception_recall": true,
+        "chart_fields_ok": "2/2",
+        "bytes_returned": 4884,
+        "est_tokens": 1221,
+        "calls": 5
+      },
+      {
+        "id": "RQ11",
+        "topics": [
+          "parents"
+        ],
+        "window": null,
+        "plan_ok": true,
+        "top5_ids": [
+          "JP2:L000271",
+          "BPHS1:L000968",
+          "BPHS1:L001033",
+          "JP1:L000413",
+          "PHALA:L001551"
+        ],
+        "passage_recall_top5": true,
+        "exception_recall": true,
+        "chart_fields_ok": "2/2",
+        "bytes_returned": 4562,
+        "est_tokens": 1140,
+        "calls": 5
+      },
+      {
+        "id": "RQ12",
+        "topics": [
+          "siblings"
+        ],
+        "window": null,
+        "plan_ok": true,
+        "top5_ids": [
+          "JP2:L000256",
+          "BPHS1:L000823",
+          "BPHS1:L000693",
+          "BPHS1:L001391",
+          "PHALA:L000115"
+        ],
+        "passage_recall_top5": true,
+        "exception_recall": true,
+        "chart_fields_ok": "2/2",
+        "bytes_returned": 4483,
+        "est_tokens": 1121,
+        "calls": 5
+      }
+    ]
+  },
+  "ablation_without_exceptions": {
+    "quality_gate_passed": false,
+    "metrics": {
+      "cases": 12,
+      "planner_accuracy": 1.0,
+      "relevant_passage_recall_top5": 1.0,
+      "exception_recall": 0.0,
+      "chart_field_accuracy": 1.0,
+      "wrong_frame_or_date_responses": 0,
+      "adversarial_traps_passed": "5/5",
+      "warm_book_latency_p50_ms": 13.253,
+      "warm_book_latency_p95_ms": 29.033,
+      "warm_chart_latency_p50_ms": 0.044,
+      "warm_chart_latency_p95_ms": 0.135,
+      "bytes_returned_mean": 3497.2,
+      "bytes_returned_p95": 5137.0,
+      "legacy_career_evidence_bytes": 381051,
+      "byte_reduction_ratio": 109.0,
+      "tokens_estimated_mean": 874.3,
+      "calls_per_question_mean": 4.33
+    },
+    "comparison_vs_full": {
+      "accepted": false,
+      "faster_book_p50": true,
+      "rejection_reasons": [
+        "candidate failed quality_gate_passed",
+        "exception_recall regressed (0.0 < 1.0)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Install the pinned chart engine in a local virtual environment."""
+
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import sysconfig
+import shlex
+import tempfile
+import venv
+
+from engine.config import EPHEMERIS_FILES, PYJHORA_COMMIT, PYJHORA_REPOSITORY, SWISSEPH_PACKAGE
+
+ROOT = Path(__file__).resolve().parent
+VENV = ROOT / ".venv"
+PYTHON = VENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+
+
+def run(*args, cwd=ROOT, capture=False, env=None):
+    return subprocess.run(args, cwd=cwd, check=True, text=True, capture_output=capture, env=env).stdout
+
+
+def install_swiss_binding():
+    environment = os.environ.copy()
+    if os.name != "nt":
+        for variable, fallback in (("CC", "gcc"), ("CXX", "g++")):
+            configured = shlex.split(sysconfig.get_config_var(variable) or "")
+            if variable not in environment and configured and not shutil.which(configured[0]) and shutil.which(fallback):
+                environment[variable] = fallback
+    try:
+        run(PYTHON, "-m", "pip", "install", "--prefer-binary", f"pyswisseph=={SWISSEPH_PACKAGE}", env=environment)
+    except subprocess.CalledProcessError as exc:
+        raise RuntimeError("Swiss Ephemeris installation failed. Use Python 3.11 with a published wheel or install the platform C/C++ toolchain.") from exc
+
+
+def install_engine():
+    if not shutil.which("git"):
+        raise RuntimeError("Git is required to fetch the pinned PyJHora source.")
+    with tempfile.TemporaryDirectory(prefix="jyotish-engine-") as temp:
+        source = Path(temp)
+        run("git", "init", "-q", cwd=source)
+        run("git", "fetch", "-q", "--depth", "1", PYJHORA_REPOSITORY, PYJHORA_COMMIT, cwd=source)
+        run("git", "-c", "advice.detachedHead=false", "checkout", "-q", "FETCH_HEAD", cwd=source)
+        if run("git", "rev-parse", "HEAD", cwd=source, capture=True).strip() != PYJHORA_COMMIT:
+            raise RuntimeError("The fetched PyJHora revision differs from the pinned revision.")
+        # Use the actual filename and PEP 639 metadata accepted by modern setuptools.
+        project = source / "pyproject.toml"
+        config = project.read_text(encoding="utf-8")
+        project.write_text(config.replace('readme = "README.MD"', 'readme = "README.md"')
+                           .replace("license-expression =", "license ="), encoding="utf-8")
+        run(PYTHON, "-m", "pip", "install", "--no-deps", "--no-build-isolation", "--force-reinstall", source)
+        folder = Path(run(PYTHON, "-c", "import jhora; print(jhora.__path__[0])", capture=True).splitlines()[-1])
+        ephemeris = folder / "data" / "ephe"
+        ephemeris.mkdir(parents=True, exist_ok=True)
+        # Also enforce SHA-256 digest verification on bundled ephemeris files.
+        from engine.config import EPHEMERIS_SHA256
+        import hashlib
+        for filename, size in EPHEMERIS_FILES.items():
+            asset = source / "src" / "jhora" / "data" / "ephe" / filename
+            if asset.stat().st_size != size:
+                raise RuntimeError(f"Unexpected ephemeris asset size: {filename}")
+            expected_sha = EPHEMERIS_SHA256.get(filename)
+            if expected_sha and hashlib.sha256(asset.read_bytes()).hexdigest() != expected_sha:
+                raise RuntimeError(f"Unexpected ephemeris asset SHA-256 digest: {filename}")
+            shutil.copyfile(asset, ephemeris / filename)
+        (VENV / "pyjhora_commit").write_text(PYJHORA_COMMIT + "\n", encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repair", action="store_true", help="Reinstall the engine and rerun checks")
+    args = parser.parse_args()
+    if not (3, 11) <= sys.version_info[:2] <= (3, 13):
+        raise RuntimeError("Use Python 3.11–3.13 with venv and pip available.")
+    if not PYTHON.is_file():
+        venv.EnvBuilder(with_pip=True).create(VENV)
+    if not args.repair:
+        status = subprocess.run([PYTHON, ROOT / "astro.py", "status"], capture_output=True, text=True)
+        if status.returncode == 1:
+            import json
+            info = json.loads(status.stdout)
+            if (info.get("pyjhora_revision_verified") and info.get("swiss_ephemeris_binding") == SWISSEPH_PACKAGE
+                    and info.get("ephemeris") and all(info["ephemeris"].values())):
+                run(PYTHON, ROOT / "astro.py", "refs", "index")
+                status = subprocess.run([PYTHON, ROOT / "astro.py", "status"], capture_output=True, text=True)
+        if status.returncode == 0:
+            run(PYTHON, ROOT / "engine" / "selftest.py")
+            return
+    run(PYTHON, "-m", "pip", "install", "--only-binary=:all:", "setuptools==80.9.0", "wheel==0.45.1")
+    run(PYTHON, "-m", "pip", "install", "--only-binary=:all:", "-r", ROOT / "requirements.txt")
+    install_swiss_binding()
+    install_engine()
+    run(PYTHON, "-m", "pip", "check")
+    run(PYTHON, ROOT / "astro.py", "refs", "index")
+    run(PYTHON, ROOT / "engine" / "selftest.py")
+    run(PYTHON, ROOT / "astro.py", "status")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, RuntimeError, subprocess.CalledProcessError) as exc:
+        print(f"Setup failed: {exc}", file=sys.stderr)
+        raise SystemExit(1)
