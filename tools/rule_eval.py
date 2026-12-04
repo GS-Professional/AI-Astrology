@@ -565,39 +565,71 @@ def evaluate_predicate(pred: dict[str, Any], evidence: dict[str, Any], resolve) 
                     "detail": f"{system} period unavailable ({res['availability']}).", "paths": []}
         val = res["value"]
         active_lords: set[str] = set()
-        # Walk ALL pages of the interval result: a lord may be active on a later
-        # page, so a single-page read would miss it. Accumulate rows until complete.
-        interval_key = ("overlapping_antardashas" if system == "vimshottari"
-                        else "overlapping_periods")
-        page = 1
-        while True:
-            if page == 1:
-                cur = val
-            else:
-                cur = chart_query.query_chart(doc, factor=system, frame="D1",
-                                              start=pred.get("start"), end=pred.get("end"),
-                                              date=pred.get("date"), page=page)
-                if cur["availability"] != "available":
-                    break
-                cur = cur["value"]
-            for row in (chart_query.paged_rows(cur.get(interval_key))):
-                for k in ("mahadasha", "antardasha"):
-                    if row.get(k):
-                        active_lords.add(str(row[k]))
-            for row in chart_query.paged_rows(cur.get("pratyantardashas")):
+
+        def _absorb(rows) -> None:
+            """Collect every lord a served row names.
+
+            Coarse interval rows carry flat ``mahadasha``/``antardasha`` keys;
+            finer pratyantardasha rows carry the full lord chain (e.g.
+            ``["Mars", "Venus", "Saturn"]``) under ``chain``/``lords``; running
+            hierarchy levels carry ``lords``. All of them are active.
+            """
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
                 for k in ("mahadasha", "antardasha", "pratyantardasha"):
                     if row.get(k):
                         active_lords.add(str(row[k]))
-            pg = cur.get(interval_key) or {}
-            if not isinstance(pg, dict) or pg.get("complete") or not pg.get("next_cursor"):
-                break
-            page = pg["next_cursor"]
-        for k in ("mahadasha", "antardasha", "pratyantardasha"):
-            sub = val.get(k)
-            if isinstance(sub, str):
-                active_lords.add(sub)
-            elif isinstance(sub, dict) and sub.get("lord"):
-                active_lords.add(str(sub["lord"]))
+                chain = row.get("chain")
+                if chain is None:
+                    chain = row.get("lords")
+                if isinstance(chain, (list, tuple)):
+                    active_lords.update(str(x) for x in chain if x)
+                elif isinstance(chain, str) and chain.strip():
+                    active_lords.add(chain.strip())
+
+        # Walk ALL pages of EVERY section: a lord may be active on a later page
+        # of the coarse antardasha window OR of the finer pratyantardasha window
+        # (page sizes differ, 8 vs 12), so paging stops only when no section
+        # reports a continuation cursor — never just because the coarser one
+        # completed while finer rows remain.
+        interval_key = ("overlapping_antardashas" if system == "vimshottari"
+                        else "overlapping_periods")
+        if isinstance(val, list):
+            # Running-hierarchy value: a flat list of active levels, not paged.
+            _absorb(val)
+        else:
+            page = 1
+            while True:
+                if page == 1:
+                    cur = val
+                else:
+                    cur = chart_query.query_chart(doc, factor=system, frame="D1",
+                                                  start=pred.get("start"), end=pred.get("end"),
+                                                  date=pred.get("date"), page=page)
+                    if cur["availability"] != "available":
+                        break
+                    cur = cur["value"]
+                _absorb(chart_query.paged_rows(cur.get(interval_key)))
+                _absorb(chart_query.paged_rows(cur.get("pratyantardashas")))
+                cursors = [
+                    int(section["next_cursor"])
+                    for section in (cur.get(interval_key), cur.get("pratyantardashas"))
+                    if (isinstance(section, dict) and not section.get("complete")
+                        and section.get("next_cursor"))
+                ]
+                if not cursors:
+                    break
+                next_page = max(cursors)
+                if next_page <= page:
+                    break  # cursor must strictly advance; never loop in place
+                page = next_page
+            for k in ("mahadasha", "antardasha", "pratyantardasha"):
+                sub = val.get(k)
+                if isinstance(sub, str):
+                    active_lords.add(sub)
+                elif isinstance(sub, dict) and sub.get("lord"):
+                    active_lords.add(str(sub["lord"]))
         hit = bool(wanted & active_lords)
         return {"status": "met" if hit else "failed", "kind": "computed", "op": op,
                 "detail": f"Active {system} lords {sorted(active_lords)} vs required {sorted(wanted)}.",

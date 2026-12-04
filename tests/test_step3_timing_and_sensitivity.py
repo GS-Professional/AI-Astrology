@@ -493,6 +493,92 @@ class TestStep3TimingAndSensitivity(unittest.TestCase):
         res = evaluate_predicate(pred, doc, resolve_path)
         self.assertEqual(res["status"], "met")
 
+    def test_reviewer_fine_page_lord_beyond_antardasha_completion_still_read(self) -> None:
+        """A lord only in the 13th finer period must be found even when the
+        antardasha section completes on page one.
+
+        One matching antardasha (1 row, complete within page 1) with 13
+        pratyantardasha rows (page size 12): the coarse section reports
+        complete while the fine section continues — the evaluator must keep
+        paging until NO section has a next cursor, and must read the lord
+        chain the fine rows actually carry.
+        """
+        from tools.chart_query import query_chart
+        from tools.rule_eval import evaluate_predicate
+        from astro import resolve_path
+        rows = [
+            {"mahadasha": "Mars", "antardasha": "Venus",
+             "start": "2026-01-01", "end": "2026-01-31"},
+        ]
+        fine = [
+            {"chain": ["Mars", "Venus", "Saturn" if i == 12 else f"L{i}"],
+             "start": f"2026-01-{1 + i:02d}",
+             "end": f"2026-01-{2 + i:02d}"}
+            for i in range(13)
+        ]
+        doc = {
+            "__meta__": {"chart_id": "syn-fine-page", "reference_date": "2026-01-01"},
+            "__query__": {"reference_date": "2026-01-01",
+                          "timing_window": {"start": "2026-01-01", "end": "2026-01-31"}},
+            "dasha": {"vimsottari_timeline": rows,
+                      "dasha_year_duration_effective": "TRUE_SIDEREAL_YEAR"},
+            "fine_dasha": {"pratyantardasha": fine},
+        }
+        # Page one: the coarse antardasha section is already complete, but the
+        # fine section continues and does NOT contain the target lord yet.
+        p1 = query_chart(doc, factor="vimshottari", date="2026-01-15",
+                         start="2026-01-01", end="2026-01-31", page=1)
+        a1 = p1["value"]["overlapping_antardashas"]
+        f1 = p1["value"]["pratyantardashas"]
+        self.assertTrue(a1["complete"])
+        self.assertFalse(f1["complete"])
+        self.assertEqual(f1["next_cursor"], 2)
+        self.assertFalse(any("Saturn" in (r.get("chain") or []) for r in f1["rows"]))
+        # Page two carries the thirteenth fine row with Saturn.
+        p2 = query_chart(doc, factor="vimshottari", date="2026-01-15",
+                         start="2026-01-01", end="2026-01-31", page=2)
+        f2 = p2["value"]["pratyantardashas"]
+        self.assertTrue(f2["complete"])
+        self.assertTrue(any("Saturn" in (r.get("chain") or []) for r in f2["rows"]))
+        # The evaluator must keep paging past the completed antardasha section.
+        pred = {"op": "dasha_lord_active", "system": "vimshottari",
+                "lords": ["Saturn"], "start": "2026-01-01", "end": "2026-01-31"}
+        res = evaluate_predicate(pred, doc, resolve_path)
+        self.assertEqual(res["status"], "met")
+        # A lord absent from every page of both sections still fails.
+        absent = {"op": "dasha_lord_active", "system": "vimshottari",
+                  "lords": ["Ketu"], "start": "2026-01-01", "end": "2026-01-31"}
+        self.assertEqual(evaluate_predicate(absent, doc, resolve_path)["status"], "failed")
+
+    def test_reviewer_dasha_lord_active_running_hierarchy_list_read(self) -> None:
+        """dasha_lord_active must read a running-hierarchy list value directly.
+
+        Documents without overlapping timeline rows serve `running_vimsottari`
+        as a flat list of active levels; the evaluator must collect lords from
+        those levels instead of treating the list as a paged dict.
+        """
+        from tools.rule_eval import evaluate_predicate
+        from astro import resolve_path
+        doc = {
+            "__meta__": {"chart_id": "syn-run", "reference_date": "2026-01-01"},
+            "__query__": {"reference_date": "2026-01-01",
+                          "timing_window": {"start": "2026-01-01", "end": "2026-12-31"}},
+            "dasha": {
+                "running_vimsottari": [
+                    {"level": 1, "lords": ["Saturn"], "start": "2020-01-01", "end": "2040-12-31"},
+                    {"level": 2, "lords": ["Saturn", "Mars"], "start": "2020-01-01", "end": "2026-12-31"},
+                ],
+                "dasha_year_duration_effective": "TRUE_SIDEREAL_YEAR",
+            },
+        }
+        pred = {"op": "dasha_lord_active", "system": "vimshottari",
+                "lords": ["Mars"], "start": "2026-01-01", "end": "2026-12-31"}
+        res = evaluate_predicate(pred, doc, resolve_path)
+        self.assertEqual(res["status"], "met")
+        absent = {"op": "dasha_lord_active", "system": "vimshottari",
+                  "lords": ["Venus"], "start": "2026-01-01", "end": "2026-12-31"}
+        self.assertEqual(evaluate_predicate(absent, doc, resolve_path)["status"], "failed")
+
     def test_reviewer_dasha_lord_active_single_row_does_not_crash(self) -> None:
         """dasha_lord_active must consume the paged interval object, not crash on it."""
         from tools.rule_eval import evaluate_predicate
