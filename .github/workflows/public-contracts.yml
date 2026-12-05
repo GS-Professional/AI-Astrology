@@ -24,3 +24,6 @@ jobs:
 
       - name: Generic snapshot browser tests
         run: python tests/run_tests.py --pattern 'test_snapshot_browser.py' -v
+
+      - name: Compute-only inventory and snapshot integration
+        run: python tests/run_tests.py --pattern 'test_compute_inventory.py' -v

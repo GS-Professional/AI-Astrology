@@ -12276,6 +12276,12 @@ def run_extract_mode(chart_path, extract=None, index=False, max_rows=0):
         return 0 if ok_all else 1
 
 
+def computation_catalog():
+    """Dependency-free catalog generated from the actual engine dispatcher."""
+    from engine.compute_inventory import catalog
+    return catalog(SECTIONS, SECTION_DESCRIPTIONS)
+
+
 def print_section_catalog():
     """the enriched --list-sections catalog."""
     profile_of = {}
@@ -12945,6 +12951,24 @@ def main():
         except Exception as e:
             doc["verdicts"] = {"__error__": str(e)}
 
+        # Persist the selection separately from actual output, including
+        # flag-gated results. Missing is not a calculated negative.
+        requested_outputs = set(requested) | {"verdicts"}
+        for flag, section in ((args.transit, "transits"), (args.fine_dasha, "fine_dasha"),
+                              (args.transit_search, "transit_search"), (args.match_date, "match")):
+            if flag:
+                requested_outputs.add(section)
+        doc["__computation__"] = {
+            "requested_outputs": sorted(requested_outputs),
+            "selection_scope": "engine_invocation",
+            "reference_date": args.now,
+            "transit_date": args.transit,
+            "fine_dasha_request": args.fine_dasha,
+            "transit_search_specs": args.transit_search,
+            "transit_search_from": args.transit_search_from,
+            "transit_search_to": args.transit_search_to,
+        }
+
         # Capture full patch provenance BEFORE _restore_compat_patches runs on context exit,
         # including any mid-run patches installed by aayu, alt_engines, or experiments.
         _patch_snapshot = _compat_patch_report()
@@ -12963,7 +12987,7 @@ def main():
 
 
     if getattr(args, "from_chart", None) and getattr(args, "merge", False):
-        doc = _merge_from_chart_doc(doc, args)
+        raise ValueError("In-place engine merge cannot preserve per-section provenance. Compute a separate snapshot instead.")
 
 
     masked_count = 0

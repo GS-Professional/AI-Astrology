@@ -152,7 +152,7 @@ def load_canonical(profile: dict) -> dict:
     return chart
 
 
-def load_access_snapshot(chart_id: str, query_id: str | None, dated: bool):
+def load_access_snapshot(chart_id: str, query_id: str | None, dated: bool, computation_id: str | None = None):
     """One authoritative read boundary for chart-query and extract.
 
     Missing queries never resolve to the natal chart. A dated context must be
@@ -161,6 +161,10 @@ def load_access_snapshot(chart_id: str, query_id: str | None, dated: bool):
     """
     profile = load_profile(chart_id)
     directory = chart_dir(chart_id)
+    if computation_id is not None:
+        if query_id or dated:
+            raise ValueError("Select either a compute snapshot or a prepared consultation, not both.")
+        return load_compute_snapshot(profile, computation_id)
     if dated and not query_id:
         raise ValueError("missing_query: --dated requires --query.")
     if not query_id:
@@ -219,6 +223,35 @@ def load_access_snapshot(chart_id: str, query_id: str | None, dated: bool):
                 "authoritative": integrity == "digest_verified" and runtime_verified,
                 "source": str(source.relative_to(directory))}
     return doc, identity
+
+
+def load_compute_snapshot(profile, computation_id):
+    if not re.fullmatch(r"C[0-9a-f]{32}", computation_id):
+        raise ValueError("Invalid computation ID.")
+    directory = chart_dir(profile["chart_id"])
+    source = directory / "computations" / (computation_id + ".json")
+    if not source.is_file():
+        raise ValueError("missing_computation: requested snapshot does not exist.")
+    canonical = load_canonical(profile)
+    doc = load_evidence(source)
+    binding = doc.get("__compute_snapshot__") or {}
+    if binding.get("id") != computation_id or binding.get("chart_id") != profile["chart_id"]:
+        raise ValueError("owner_mismatch: compute snapshot owner differs.")
+    if (binding.get("chart_generation") != profile.get("generation")
+            or binding.get("canonical_sha256") != sha(canonical, 64)):
+        raise ValueError("stale_computation: chart generation or canonical digest changed.")
+    meta = doc.get("__meta__") or {}
+    if meta.get("chart_id") != profile["chart_id"] or meta.get("chart_generation") != profile.get("generation"):
+        raise ValueError("owner_mismatch: compute metadata differs.")
+    verified = (meta.get("runtime_verified") is True and meta.get("core_ephemeris_verified") is True
+                and meta.get("diagnostic_only") is not True)
+    if not verified:
+        raise ValueError("unverified_computation: source did not pass runtime and core provenance checks.")
+    return doc, {"artifact_kind": "computation", "chart_id": profile["chart_id"],
+                 "computation_id": computation_id, "query_id": None,
+                 "chart_generation": profile.get("generation"), "sha256": sha(doc, 64),
+                 "integrity_status": "digest_verified", "runtime_verified": True,
+                 "authoritative": True, "source": str(source.relative_to(directory))}
 
 
 def active_chart_id() -> str | None:
@@ -1729,7 +1762,7 @@ def chart_query_cmd(args: argparse.Namespace) -> int:
     if not args.factors:
         raise ValueError("Pass one or more factors (e.g. `Mercury --frame D9`, `lord:H10 --expand-competing`) or `--discover`.")
     chart_id = require_chart(args.chart)
-    document, identity = load_access_snapshot(chart_id, args.query, args.dated)
+    document, identity = load_access_snapshot(chart_id, args.query, args.dated, getattr(args, "computation", None))
     request = {"factors": args.factors, "frame": args.frame, "date": args.date, "start": args.start,
                "end": args.end, "expand_competing": args.expand_competing, "expand_counter": args.expand_counter}
     request_digest = sha({"source": identity, "request": request}, 64)
@@ -1926,11 +1959,97 @@ def extend_evidence(args: argparse.Namespace) -> int:
     return 0
 
 
+def compute_data(args: argparse.Namespace) -> int:
+    """Compute a separate, immutable data-only snapshot without corpus access."""
+    from engine.compute_chart import computation_catalog
+    from engine.compute_inventory import inventory
+    profile = load_profile(require_chart(args.chart))
+    canonical = load_canonical(profile)
+    if not profile.get("chart_sha256") or not profile.get("generation"):
+        raise ValueError("Compute snapshots require a digest-bound chart generation.")
+    catalog = computation_catalog()
+    sections = sorted(set(part.strip() for part in args.sections.split(",") if part.strip()))
+    if not sections or any(s not in catalog or catalog[s]["route"] != "section" for s in sections):
+        raise ValueError("--sections requires registered engine section names (see inventory --catalog).")
+    # Flags are explicit, never inferred from a user's question.
+    if set(sections) & {"prashna", "experiments", "asta_udaya"}:
+        raise ValueError("This data-only route does not yet expose those specialist flags; use the engine's explicit inputs.")
+    if "varga_transits" in sections and not args.transit:
+        raise ValueError("varga_transits requires --transit DATE.")
+    reference = supported_date(args.now)
+    flags = ["--sections", ",".join(sections), "--now", reference, "--running-depth", str(args.running_depth)]
+    expected = set(sections) | {"verdicts"}
+    if args.transit:
+        flags += ["--transit", supported_date(args.transit)]
+        expected.add("transits")
+    if args.fine_dasha:
+        start, end = map(supported_date, args.fine_dasha)
+        if end < start:
+            raise ValueError("Fine-dasha end precedes start.")
+        flags += ["--fine-dasha", f"{start},{end}", "--max-depth", str(args.max_depth)]
+        expected.add("fine_dasha")
+    if args.transit_search:
+        if not args.search_window:
+            raise ValueError("--transit-search requires --search-window START END.")
+        start, end = map(supported_date, args.search_window)
+        if end < start:
+            raise ValueError("Transit-search end precedes start.")
+        flags += ["--transit-search-from", start, "--transit-search-to", end]
+        for spec in args.transit_search:
+            flags += ["--transit-search", spec]
+        expected.add("transit_search")
+    elif args.search_window:
+        raise ValueError("--search-window requires --transit-search.")
+    with tempfile.TemporaryDirectory(prefix="jyotish-compute-") as folder:
+        target = Path(folder) / "computed.json"
+        run_engine(engine_birth_args(profile) + flags + ["--out", str(target)])
+        doc = load_json(target)
+    clean_chart_metadata(doc, profile, reference)
+    cid = "C" + os.urandom(16).hex()
+    doc["__compute_snapshot__"] = {
+        "id": cid, "chart_id": profile["chart_id"], "chart_generation": profile["generation"],
+        "canonical_sha256": sha(canonical, 64), "requested_outputs": sorted(expected),
+        "engine_args": flags, "created_at": utc_now(),
+    }
+    doc["__computation__"] = {**(doc.get("__computation__") or {}), "requested_outputs": sorted(expected)}
+    directory = chart_dir(profile["chart_id"]) / "computations"
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / (cid + ".json")
+    if path.exists():
+        raise RuntimeError("Compute snapshot ID collision.")
+    write_evidence(path, doc)
+    _, identity = load_compute_snapshot(profile, cid)
+    report = inventory(doc, catalog, authoritative=True)
+    print_bounded_json({"source_snapshot": identity, "requested_outputs": sorted(expected),
+                        "counts": report["counts"],
+                        "requested_states": {row["section"]: row["state"] for row in report["sections"] if row["requested"]},
+                        "usage": "Use inventory, data, extract or chart-query with --computation " + cid}, 16384)
+    return 0
+
+
+def inventory_cmd(args):
+    from engine.compute_chart import computation_catalog
+    from engine.compute_inventory import inventory
+    catalog = computation_catalog()
+    if args.catalog:
+        if args.chart or args.query or args.dated or args.computation:
+            raise ValueError("--catalog is global; omit snapshot selectors.")
+        print_bounded_json({"schema": "compute_catalog.v1", "sections": list(catalog.values())}, args.max_bytes)
+        return 0
+    chart_id = require_chart(args.chart)
+    doc, identity = load_access_snapshot(chart_id, args.query, args.dated, args.computation)
+    if args.snapshot and args.snapshot != identity["sha256"]:
+        raise ValueError("stale_snapshot: the source changed; start a new query.")
+    report = inventory(doc, catalog, authoritative=identity["authoritative"])
+    print_bounded_json({**report, "source_snapshot": identity}, args.max_bytes)
+    return 0
+
+
 def browse_snapshot(args: argparse.Namespace) -> int:
     """Discover every stored JSON field without a technique-specific projection."""
     from tools.snapshot_browser import browse
     chart_id = require_chart(args.chart)
-    document, identity = load_access_snapshot(chart_id, args.query, args.dated)
+    document, identity = load_access_snapshot(chart_id, args.query, args.dated, getattr(args, "computation", None))
     if args.snapshot and args.snapshot != identity["sha256"]:
         raise ValueError("stale_snapshot: the source changed; start a new query.")
     out = browse(document, identity, pointer=args.pointer, mode=args.mode,
@@ -1946,7 +2065,7 @@ def extract_value(args: argparse.Namespace) -> int:
     if not args.paths:
         raise ValueError("Pass one or more paths to extract, or use --discover to list supported factors/frames.")
     chart_id = require_chart(args.chart)
-    document, identity = load_access_snapshot(chart_id, args.query, args.dated)
+    document, identity = load_access_snapshot(chart_id, args.query, args.dated, getattr(args, "computation", None))
     if args.snapshot and args.snapshot != identity["sha256"]:
         raise ValueError("stale_snapshot: the source changed; start a new query.")
     output = {}
@@ -2684,6 +2803,7 @@ def build_parser() -> argparse.ArgumentParser:
     book_q.set_defaults(func=book_query_cmd)
     chart_q = sub.add_parser("chart-query", help="Compact frame-aware chart retrieval and capability discovery")
     chart_q.add_argument("--chart")
+    chart_q.add_argument("--computation", help="Read a separate data-only computation snapshot")
     chart_q.add_argument("--query", help="Optional Q0001 evidence pack")
     chart_q.add_argument("--dated", action="store_true", help="Read query's dated context")
     chart_q.add_argument("--frame", default="D1", help="D1/lagna, moon/chandra, sun/surya, D9/navamsa, D10/dasamsa, ...")
@@ -2701,6 +2821,7 @@ def build_parser() -> argparse.ArgumentParser:
     chart_q.set_defaults(func=chart_query_cmd)
     extract = sub.add_parser("extract", help="Extract exact paths from the canonical chart or a query evidence pack")
     extract.add_argument("--chart")
+    extract.add_argument("--computation", help="Read a separate data-only computation snapshot")
     extract.add_argument("--query", help="Optional Q0001 evidence pack")
     extract.add_argument("--dated", action="store_true", help="Read the query's dated context")
     extract.add_argument("--snapshot", help="Require this exact source SHA-256")
@@ -2710,6 +2831,7 @@ def build_parser() -> argparse.ArgumentParser:
     extract.set_defaults(func=extract_value)
     browser = sub.add_parser("data", help="Browse every computed JSON field with exact pointers and byte-bounded pages")
     browser.add_argument("--chart")
+    browser.add_argument("--computation", help="Read a separate data-only computation snapshot")
     browser.add_argument("--query", help="Optional prepared query snapshot")
     browser.add_argument("--dated", action="store_true", help="Read the query's dated context")
     browser.add_argument("--pointer", default="", help="RFC 6901 JSON pointer; empty string is root")
@@ -2719,6 +2841,26 @@ def build_parser() -> argparse.ArgumentParser:
     browser.add_argument("--limit", type=int, default=50)
     browser.add_argument("--max-bytes", type=int, default=16384)
     browser.set_defaults(func=browse_snapshot)
+    inv = sub.add_parser("inventory", help="List all registered outputs and distinguish stored, missing and failed computations")
+    inv.add_argument("--catalog", action="store_true")
+    inv.add_argument("--chart")
+    inv.add_argument("--query")
+    inv.add_argument("--dated", action="store_true")
+    inv.add_argument("--computation")
+    inv.add_argument("--snapshot")
+    inv.add_argument("--max-bytes", type=int, default=65536)
+    inv.set_defaults(func=inventory_cmd)
+    compute = sub.add_parser("compute-data", help="Create a separate data-only snapshot without a reading or reference index")
+    compute.add_argument("--chart")
+    compute.add_argument("--sections", required=True, help="Comma-separated registered section names")
+    compute.add_argument("--now", required=True, help="Explicit reference date")
+    compute.add_argument("--running-depth", type=int, choices=range(1, 7), default=3)
+    compute.add_argument("--max-depth", type=int, choices=range(3, 7), default=4)
+    compute.add_argument("--transit")
+    compute.add_argument("--fine-dasha", nargs=2, metavar=("START", "END"))
+    compute.add_argument("--transit-search", action="append")
+    compute.add_argument("--search-window", nargs=2, metavar=("START", "END"))
+    compute.set_defaults(func=compute_data)
     include = sub.add_parser("include", help="Add an exact path to a pending query's evidence")
     include.add_argument("--chart")
     include.add_argument("--query", required=True)

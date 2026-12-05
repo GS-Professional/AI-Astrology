@@ -32,3 +32,15 @@ A Git bundle containing the exact commit can also be supplied. Setup fetches the
 ## Limits
 
 This is an access contract, not a certification of all stored calculations. A full numerical and technique-level audit remains gated on the verified engine and independent reference results. The snapshot browser does not compute omitted sections, search books, or interpret chart data.
+
+## Compute-only specialist snapshots
+
+`python astro.py inventory --catalog` lists the actual engine dispatcher plus flag-gated outputs, even without PyJHora or reference texts installed. `python astro.py inventory --chart CHART` compares the catalog with a saved chart; the states describe presence and explicit failures, not numerical certification.
+
+```sh
+python astro.py compute-data --chart CHART --sections dasha,narayana,strength_full --now 2027-02-14 --fine-dasha 2027-02-01 2027-02-28
+python astro.py inventory --chart CHART --computation COMPUTATION_ID
+python astro.py data --chart CHART --computation COMPUTATION_ID --pointer /strength_full
+```
+
+The new command does not create a reading consultation, invoke the reference index, or merge into the canonical natal chart. The snapshot binds its owner, generation, canonical hash, calculation request and content digest. Data, extract and chart-query can use this same snapshot. The existing engine in-place merge is disabled because it previously applied fresh provenance to retained old sections. The new route intentionally does not expose all specialist flags yet (notably prashna, experiments, and asta_udaya); their low-level routes remain catalogued. A stored output is not proof of mathematical completeness.
