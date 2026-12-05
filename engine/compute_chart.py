@@ -6377,9 +6377,16 @@ def _decode_dhasa_lord(name, lord_type, kind_width=None):
  out-of-range value untouched, so an invalid id is never silently masked to a planet.
  `kind_width` optionally narrows/extends the allowed range per system.
  """
+    # Do not coerce booleans or fractional IDs into valid planetary IDs.
+    if isinstance(name, bool):
+        return name
     try:
         idx = int(name)
-    except Exception:
+        if isinstance(name, float) and name != idx:
+            return name
+        if not isinstance(name, (int, float, str)) and name != idx:
+            return name
+    except (ValueError, TypeError, OverflowError):
         return name
     if kind_width is not None and not (0 <= idx < kind_width):
         return name
@@ -6439,124 +6446,119 @@ def _dhasa_start(row):
 
 
 def build_dasha_decoded(env, h, jd, place, planet_positions=None, raw=None):
-    """Decode every dasha system's raw lords into NAMES, tagging each lord_type.
+    """Decode a raw catalog without losing unavailable systems or source rows.
 
- This is the AI-safe companion to `all_dashas`: it never leaves a planetary/sign id
- un-labelled, and for systems whose ids are NOT planets/signs (karana, nakshatra,
- element, special) it keeps the raw id and marks `decoded: raw` rather than guessing.
- """
+    IDs outside the known domain are retained, not coerced to another lord.
+    A malformed row cannot change the interpretation of subsequent valid rows.
+    """
     out = {}
     if raw is None:
         raw = _cached_all_dashas(env, h, jd, place, planet_positions)
     lt_map = {name: lt for name, _m, _f, lt in DASHA_CATALOG}
     for name, rows in sorted(raw.items()):
-        lt = lt_map.get(name, "unknown")
-
-        kind, width = _dasha_lord_kind(name, lt)
+        if name.startswith("__"):
+            continue
+        kind, width = _dasha_lord_kind(name, lt_map.get(name, "unknown"))
+        adapter = (raw.get("__status__") or {}).get(name, "unknown")
+        base = {"lord_type": kind, "adapter_status": adapter}
         if isinstance(rows, dict) and "__error__" in rows:
-            out[name] = {"status": "error", "lord_type": lt}
+            out[name] = {**base, "status": "error", "__error__": rows["__error__"]}
             continue
         if not isinstance(rows, (list, tuple)):
+            out[name] = {**base, "status": rows.get("status", "unsupported_raw_shape") if isinstance(rows, dict) else "unsupported_raw_shape",
+                         "raw_shape": type(rows).__name__}
             continue
-        decoded_rows = []
-        for row in rows:
+        decoded_rows, rejected = [], []
+        for raw_index, row in enumerate(rows):
             if not isinstance(row, (list, tuple)) or len(row) < 2:
+                rejected.append({"raw_index": raw_index, "reason": "unsupported row shape", "raw": row})
                 continue
             ids = _flatten_chain(row[0])
             decoded = [_decode_dhasa_lord(i, kind, width) for i in ids]
-            if kind in ("planet", "sign", "navamsa", "nakshatra"):
-
-                if not all(isinstance(d, str) and not str(d).isdigit() for d in decoded):
-                    kind = "unknown"
-                    decoded = ["?"] * len(ids)
-
-            try:
-                nested = _decode_chain_nested(row[0], kind)
-            except Exception:
-                nested = decoded
+            known = {"planet": PLANET_NAMES, "sign": RAASI_NAMES, "navamsa": RAASI_NAMES, "nakshatra": NAKSHATRA_NAMES}.get(kind)
+            safe = bool(ids) and known is not None and all(isinstance(v, str) and v in known for v in decoded)
+            row_kind = kind if safe or known is None else "unknown"
             dur = None
             if len(row) > 2:
                 try:
-                    dur = round(float(row[2]), 3)
-                except Exception:
-                    dur = None
-            decoded_rows.append({"lords": decoded, "chain": nested,
-                                 "depth": max(1, len(decoded)),
-                                 "start": _dhasa_start(row), "duration_years": dur,
-                                 "kind": kind})
-        out[name] = {"lord_type": kind,
-                     "decoded": "yes" if kind in ("planet", "sign", "navamsa", "nakshatra") else "raw",
-                     "rows": decoded_rows}
+                    dur = float(row[2])
+                    if not math.isfinite(dur):
+                        dur = None
+                except (ValueError, TypeError, OverflowError):
+                    pass
+            decoded_rows.append({"lords": decoded if safe else ids,
+                                 "chain": _decode_chain_nested(row[0], kind) if safe else row[0],
+                                 "raw_chain": row[0], "raw_index": raw_index,
+                                 "depth": len(ids), "start": _dhasa_start(row),
+                                 "duration_years": dur, "kind": row_kind,
+                                 "decoded": "yes" if safe else "raw"})
+        all_decoded = bool(decoded_rows) and all(r["decoded"] == "yes" for r in decoded_rows)
+        out[name] = {**base, "decoded": "yes" if all_decoded else "raw_or_mixed",
+                     "status": "partial" if rejected else "empty" if not decoded_rows else "stored",
+                     "raw_row_count": len(rows), "rejected_rows": rejected, "rows": decoded_rows}
     return out
 
 
-def build_running_dashas(env, h, jd, place, jd_now=None, level_index=2):
-    """Running (operative) dasha for EVERY system that exposes `get_running_dhasa_for_given_date`.
+def build_running_dashas(env, h, jd, place, jd_now=None, level_index=2, systems=None):
+    """Return only containing half-open periods, with explicit rejection records.
 
- Each system has a uniform `get_running_dhasa_for_given_date(jd_now, jd, place, dhasa_level_index)`.
- We call it and decode the operative lord chain per system's `lord_type` (planet/sign/navamsa/
- karana/element/special), preserving the nested mahadasha→antardasha→… hierarchy. The deepest
- level is the currently operating sub-period; each row gives its `start`/`end`.
-
- This makes the answer-space "running dasha + effective children for all systems" concrete:
- whatever system an astrologer wants to time with (Vimsottari, Yogini, Chara, Narayana,
- Shoola, Sudasa, Kalachakra, Ashtottari, Dwadasottari, Kaala, Tara, Karaka, Rashmi,
- Ashtaka-Varga, Panchasvara, Sudarshana-chakra, …) is now computed and decoded.
- """
-    out = {}
+    A successful upstream call is not proof of correct hierarchy or numerical
+    parity. Do not retry a TypeError from inside a function with guessed inputs.
+    """
     if jd_now is None:
         return {"note": "pass --now (YYYY-MM-DD) to compute running dashas"}
-    done = 0
-    attempted = 0
-    skipped = []
+    out, skipped = {}, []
+    attempted = done = 0
     for name, module, _f, lt in DASHA_CATALOG:
+        if systems is not None and name not in systems:
+            continue
         attempted += 1
+        kind, width = _dasha_lord_kind(name, lt)
+        base = {"lord_type": kind, "requested_depth": level_index,
+                "numerical_validation": "not_certified"}
         try:
-            mod = _import_dhasa(module)
-            fn = getattr(mod, "get_running_dhasa_for_given_date", None)
+            fn = getattr(_import_dhasa(module), "get_running_dhasa_for_given_date", None)
             if fn is None:
-                skipped.append([name, "no get_running_dhasa_for_given_date"])
-                continue
-
+                raise ValueError("no running-period API")
+            signature = inspect.signature(fn)
+            kwargs = {"dhasa_level_index": level_index}
+            signature.bind(jd_now, jd, place, **kwargs)
             with _quiet():
-                try:
-                    rows = fn(jd_now, jd, place, dhasa_level_index=level_index)
-                except TypeError:
-                    try:
-                        rows = fn(jd_now, jd, place)
-                    except TypeError:
-                        rows = fn(jd_now, jd)
-            if not rows:
-                skipped.append([name, "no rows"])
-                continue
-            decoded_rows = []
-            if isinstance(rows, (list, tuple)):
-                for row in rows:
-                    if not isinstance(row, (list, tuple)) or not row:
-                        continue
-                    chain = row[0]
-                    try:
-                        lst = _decode_chain_nested(chain, lt)
-                    except Exception:
-                        lst = list(chain)
-                    start = _tuple_iso(row[1]) if len(row) > 1 and isinstance(row[1], (list, tuple)) else None
-                    end = _tuple_iso(row[2]) if len(row) > 2 and isinstance(row[2], (list, tuple)) else None
-                    decoded_rows.append({
-                        "chain": lst,
-                        "deepest": lst[-1] if isinstance(lst, (list, tuple)) and lst else lst,
-                        "start": start, "end": end,
-                    })
-            if decoded_rows:
-                out[name] = {"lord_type": lt, "rows": decoded_rows}
+                rows = fn(jd_now, jd, place, **kwargs)
+            if not isinstance(rows, (list, tuple)):
+                raise ValueError("unsupported running-period shape")
+            accepted, rejected = [], []
+            for index, row in enumerate(rows):
+                if not isinstance(row, (list, tuple)) or len(row) < 3:
+                    rejected.append({"raw_index": index, "reason": "missing bounds", "raw": row})
+                    continue
+                start_jd = _period_tuple_to_jd(row[1], env["utils"])
+                end_jd = _period_tuple_to_jd(row[2], env["utils"])
+                if start_jd is None or end_jd is None or not start_jd <= jd_now < end_jd:
+                    rejected.append({"raw_index": index, "reason": "interval does not contain reference", "raw": row})
+                    continue
+                ids = _flatten_chain(row[0])
+                names = [_decode_dhasa_lord(x, kind, width) for x in ids]
+                known = {"planet": PLANET_NAMES, "sign": RAASI_NAMES, "navamsa": RAASI_NAMES, "nakshatra": NAKSHATRA_NAMES}.get(kind)
+                safe = bool(ids) and known is not None and all(isinstance(v, str) and v in known for v in names)
+                accepted.append({"chain": _decode_chain_nested(row[0], kind) if safe else row[0],
+                                 "raw_chain": row[0], "raw_index": index,
+                                 "deepest": names[-1] if safe else None,
+                                 "decoded": "yes" if safe else "raw",
+                                 "start": _tuple_iso(row[1]), "end": _tuple_iso(row[2]),
+                                 "start_jd": start_jd, "end_jd": end_jd})
+            out[name] = {**base, "rows": accepted, "rejected_rows": rejected,
+                         "status": "partial" if accepted and rejected else "stored" if accepted else "unavailable"}
+            if accepted:
                 done += 1
             else:
-                skipped.append([name, "rows decoded empty"])
-        except Exception as e:
-            skipped.append([name, str(e)[:120]])
-    out["systems_computed"] = done
-    out["systems_attempted"] = attempted
-    out["systems_skipped"] = len(skipped)
-    out["skip_reasons"] = skipped
+                skipped.append([name, "no containing interval"])
+        except Exception as exc:
+            skipped.append([name, str(exc)[:120]])
+            out[name] = {**base, "status": "unavailable", "__error__": str(exc)}
+    out.update(systems_computed=done, systems_attempted=attempted,
+               systems_skipped=len(skipped), skip_reasons=skipped,
+               reference_jd=jd_now, requested_depth=level_index)
     return out
 
 
@@ -8388,6 +8390,7 @@ def build_strength_full(env, h, jd, place, planet_positions):
     for lab, fn_name in _SHADBALA_COMPONENTS:
         fn = getattr(strength, fn_name, None)
         if not fn:
+            out[lab] = {"__error__": f"Upstream strength function {fn_name} unavailable."}
             continue
         args = _shadbala_args(fn_name)
         if args is None:

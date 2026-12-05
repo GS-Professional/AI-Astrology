@@ -27,3 +27,6 @@ jobs:
 
       - name: Compute-only inventory and snapshot integration
         run: python tests/run_tests.py --pattern 'test_compute_inventory.py' -v
+
+      - name: Specialist data integrity
+        run: python tests/run_tests.py --pattern 'test_specialist_data.py' -v
