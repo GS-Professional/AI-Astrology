@@ -12279,6 +12279,11 @@ def run_extract_mode(chart_path, extract=None, index=False, max_rows=0):
         return 0 if ok_all else 1
 
 
+def technique_catalog():
+    from engine.specialist_registry import registry
+    return registry(DASHA_CATALOG, _VARGAS_ALL, _STANDARD_VARGAS, _SHADBALA_COMPONENTS, _VRATHA_FINDERS)
+
+
 def computation_catalog():
     """Dependency-free catalog generated from the actual engine dispatcher."""
     from engine.compute_inventory import catalog
@@ -12410,7 +12415,9 @@ def main():
     ap.add_argument("--fine-dasha", default=None,
                     help="emit a fine sub-period calendar (L3 pratyantar/L4 sukshma) for an ISO window "
                          "'YYYY-MM-DD,YYYY-MM-DD'; uses --now as the anchor. --max-depth controls depth.")
-    ap.add_argument("--max-depth", type=int, default=4, help="fine-dasha recursion depth (2..6)")
+    ap.add_argument("--max-depth", type=int, default=4, choices=range(2,7), help="fine-dasha recursion depth (2..6)")
+    ap.add_argument("--varga-factors", help="comma-separated subset of registered vargas_all factors")
+    ap.add_argument("--dasha-systems", help="comma-separated subset of registered Dasha systems")
     ap.add_argument("--narayana-depth", type=int, default=3,
                     help="Narayana running-chain depth (1..6); uses --now as the anchor")
     ap.add_argument("--running-depth", type=int, default=3,
@@ -12530,6 +12537,17 @@ def main():
                     help="dasha-pravesha (entry) charts to compute: next N dasha "
                          "boundaries from --now (default 4; 0 disables)")
     args = ap.parse_args()
+    from engine.specialist_registry import validate_selection
+    selected_vargas = selected_dashas = None
+    if args.varga_factors is not None or args.dasha_systems is not None:
+        try:
+            selected_vargas, selected_dashas = validate_selection(
+                [int(x) for x in args.varga_factors.split(",")] if args.varga_factors is not None else None,
+                [x.strip() for x in args.dasha_systems.split(",")] if args.dasha_systems is not None else None,
+                registered_factors=_VARGAS_ALL, registered_systems={r[0] for r in DASHA_CATALOG},
+                sections=[s.strip() for s in (args.sections or "").split(",")])
+        except ValueError as exc:
+            ap.error(str(exc))
     if getattr(args, "prashna_number", None) is not None or getattr(args, "query_house", None) is not None:
         args.prashna = True
     if args.experiments_deep:
@@ -12855,9 +12873,16 @@ def main():
                     doc["tajaka_deep"] = build_tajaka_deep(env, h, jd, place, planet_positions, jd_now,
                                                            annual_year=args.annual_year,
                                                            tajaka_month=args.tajaka_month)
+                elif key == "vargas_all" and selected_vargas is not None:
+                    doc[key] = build_vargas(env, h, jd, place, planet_positions, selected_vargas, label_varga_factors=True)
+                elif key == "all_dashas" and selected_dashas is not None:
+                    doc[key] = _cached_all_dashas(env, h, jd, place, planet_positions, selected_dashas)
+                elif key == "dasha_decoded" and selected_dashas is not None:
+                    raw = _cached_all_dashas(env, h, jd, place, planet_positions, selected_dashas)
+                    doc[key] = build_dasha_decoded(env, h, jd, place, planet_positions, raw=raw)
                 elif key == "running_dashas":
                     doc["running_dashas"] = build_running_dashas(env, h, jd, place, jd_now,
-                                                                 level_index=args.running_depth)
+                                                                 level_index=args.running_depth, systems=selected_dashas)
                 elif key == "arudhas":
                     doc[key] = build_arudhas_and_specials(env, h, jd, place, planet_positions,
                                                          arudha_base=args.arudha_base)
@@ -12964,6 +12989,8 @@ def main():
         doc["__computation__"] = {
             "requested_outputs": sorted(requested_outputs),
             "selection_scope": "engine_invocation",
+            "varga_factors": selected_vargas,
+            "dasha_systems": selected_dashas,
             "reference_date": args.now,
             "transit_date": args.transit,
             "fine_dasha_request": args.fine_dasha,

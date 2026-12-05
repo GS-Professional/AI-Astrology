@@ -1961,8 +1961,9 @@ def extend_evidence(args: argparse.Namespace) -> int:
 
 def compute_data(args: argparse.Namespace) -> int:
     """Compute a separate, immutable data-only snapshot without corpus access."""
-    from engine.compute_chart import computation_catalog
+    from engine.compute_chart import computation_catalog, technique_catalog
     from engine.compute_inventory import inventory
+    from engine.specialist_registry import flags as specialist_flags
     profile = load_profile(require_chart(args.chart))
     canonical = load_canonical(profile)
     if not profile.get("chart_sha256") or not profile.get("generation"):
@@ -1972,8 +1973,10 @@ def compute_data(args: argparse.Namespace) -> int:
     if not sections or any(s not in catalog or catalog[s]["route"] != "section" for s in sections):
         raise ValueError("--sections requires registered engine section names (see inventory --catalog).")
     # Flags are explicit, never inferred from a user's question.
-    if set(sections) & {"prashna", "experiments", "asta_udaya"}:
-        raise ValueError("This data-only route does not yet expose those specialist flags; use the engine's explicit inputs.")
+    if set(sections) & {"prashna", "experiments"}:
+        raise ValueError("Prashna requires a question-moment chart; experiments require a separate workflow.")
+    if "asta_udaya" in sections and not args.asta_udaya:
+        raise ValueError("asta_udaya requires --asta-udaya START END.")
     if "varga_transits" in sections and not args.transit:
         raise ValueError("varga_transits requires --transit DATE.")
     reference = supported_date(args.now)
@@ -2000,6 +2003,13 @@ def compute_data(args: argparse.Namespace) -> int:
         expected.add("transit_search")
     elif args.search_window:
         raise ValueError("--search-window requires --transit-search.")
+    if args.asta_udaya:
+        start, end = map(supported_date, args.asta_udaya)
+        if end < start:
+            raise ValueError("Asta-Udaya end precedes start.")
+        flags += ["--asta-udaya", f"{start},{end}"]
+        expected.add("asta_udaya")
+    flags += specialist_flags(args, expected, technique_catalog())
     with tempfile.TemporaryDirectory(prefix="jyotish-compute-") as folder:
         target = Path(folder) / "computed.json"
         run_engine(engine_birth_args(profile) + flags + ["--out", str(target)])
@@ -2028,9 +2038,27 @@ def compute_data(args: argparse.Namespace) -> int:
 
 
 def inventory_cmd(args):
-    from engine.compute_chart import computation_catalog
+    from engine.compute_chart import computation_catalog, technique_catalog
     from engine.compute_inventory import inventory
+    from engine.specialist_registry import snapshot_routes
     catalog = computation_catalog()
+    if args.techniques:
+        if args.catalog:
+            raise ValueError("Select --catalog or --techniques, not both.")
+        rows = [r for r in technique_catalog() if not args.family or r["family"] == args.family]
+        if args.chart or args.computation or args.query or args.dated:
+            doc, identity = load_access_snapshot(require_chart(args.chart), args.query, args.dated, args.computation)
+            if args.snapshot and args.snapshot != identity["sha256"]:
+                raise ValueError("stale_snapshot: the source changed.")
+            print_bounded_json({"schema":"technique_inventory.v1","source_snapshot":identity,
+                                "techniques":snapshot_routes(doc,rows)}, args.max_bytes)
+        else:
+            if args.snapshot:
+                raise ValueError("--snapshot requires a chart selector.")
+            print_bounded_json({"schema":"technique_registry.v1","count":len(rows),"techniques":rows}, args.max_bytes)
+        return 0
+    if args.family:
+        raise ValueError("--family requires --techniques.")
     if args.catalog:
         if args.chart or args.query or args.dated or args.computation:
             raise ValueError("--catalog is global; omit snapshot selectors.")
@@ -2843,6 +2871,8 @@ def build_parser() -> argparse.ArgumentParser:
     browser.set_defaults(func=browse_snapshot)
     inv = sub.add_parser("inventory", help="List all registered outputs and distinguish stored, missing and failed computations")
     inv.add_argument("--catalog", action="store_true")
+    inv.add_argument("--techniques", action="store_true")
+    inv.add_argument("--family", choices=("dasha","varga","strength","festival"))
     inv.add_argument("--chart")
     inv.add_argument("--query")
     inv.add_argument("--dated", action="store_true")
@@ -2855,11 +2885,13 @@ def build_parser() -> argparse.ArgumentParser:
     compute.add_argument("--sections", required=True, help="Comma-separated registered section names")
     compute.add_argument("--now", required=True, help="Explicit reference date")
     compute.add_argument("--running-depth", type=int, choices=range(1, 7), default=3)
-    compute.add_argument("--max-depth", type=int, choices=range(3, 7), default=4)
+    compute.add_argument("--max-depth", type=int, choices=range(2, 7), default=4)
     compute.add_argument("--transit")
     compute.add_argument("--fine-dasha", nargs=2, metavar=("START", "END"))
     compute.add_argument("--transit-search", action="append")
     compute.add_argument("--search-window", nargs=2, metavar=("START", "END"))
+    from engine.specialist_registry import add_options
+    add_options(compute)
     compute.set_defaults(func=compute_data)
     include = sub.add_parser("include", help="Add an exact path to a pending query's evidence")
     include.add_argument("--chart")

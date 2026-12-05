@@ -44,3 +44,14 @@ python astro.py data --chart CHART --computation COMPUTATION_ID --pointer /stren
 ```
 
 The new command does not create a reading consultation, invoke the reference index, or merge into the canonical natal chart. The snapshot binds its owner, generation, canonical hash, calculation request and content digest. Data, extract and chart-query can use this same snapshot. The existing engine in-place merge is disabled because it previously applied fresh provenance to retained old sections. The new route intentionally does not expose all specialist flags yet (notably prashna, experiments, and asta_udaya); their low-level routes remain catalogued. A stored output is not proof of mathematical completeness.
+
+## Specialist registry and selective requests
+
+`python astro.py inventory --techniques --family dasha` lists registered Dasha routes. Other families: varga, strength, festival. Add a chart or computation selector to see which exact representations were requested, stored, unavailable or missing. Festival entries intentionally do not assert individual output pointers until audited. The registry does not certify applicability or numerical correctness.
+
+```sh
+python astro.py compute-data --chart CHART --now 2027-02-14 --sections vargas_all,all_dashas,dasha_decoded --varga-factors 9 10 60 --dasha-systems vimsottari yogini
+python astro.py inventory --chart CHART --computation COMPUTATION_ID --techniques --family dasha
+```
+
+The new filters limit actual engine computation, not just output display. Raw and decoded selected Dasha catalogs share the same cache. Additional validated options include Narayana depth, annual year/month, Arudha base, Dasha year duration for dasha/fine_dasha, entry chart count, transit conjunction/event controls, varga transit factor, and Asta-Udaya date bounds. Prashna requires a separately bound question moment; experiments and pairwise matching still require dedicated contracts. The earlier paragraph about unavailable Asta-Udaya is superseded. No numerical validation is implied by a registered route.

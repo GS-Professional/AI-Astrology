@@ -30,3 +30,6 @@ jobs:
 
       - name: Specialist data integrity
         run: python tests/run_tests.py --pattern 'test_specialist_data.py' -v
+
+      - name: Specialist registry contracts
+        run: python tests/run_tests.py --pattern 'test_specialist_registry.py' -v
