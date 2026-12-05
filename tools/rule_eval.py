@@ -565,53 +565,75 @@ def evaluate_predicate(pred: dict[str, Any], evidence: dict[str, Any], resolve) 
                     "detail": f"{system} period unavailable ({res['availability']}).", "paths": []}
         val = res["value"]
         active_lords: set[str] = set()
+        matched_paths: list[str] = []
+        checked_paths: list[str] = []
+        incomplete = False
 
-        def _absorb(rows) -> None:
-            """Collect every lord a served row names.
-
-            Coarse interval rows carry flat ``mahadasha``/``antardasha`` keys;
-            finer pratyantardasha rows carry the full lord chain (e.g.
-            ``["Mars", "Venus", "Saturn"]``) under ``chain``/``lords``; running
-            hierarchy levels carry ``lords``. All of them are active.
-            """
+        def _absorb(rows, section: str) -> None:
+            nonlocal incomplete
             for row in rows:
                 if not isinstance(row, dict):
+                    incomplete = True
                     continue
-                for k in ("mahadasha", "antardasha", "pratyantardasha"):
-                    if row.get(k):
-                        active_lords.add(str(row[k]))
-                chain = row.get("chain")
-                if chain is None:
-                    chain = row.get("lords")
-                if isinstance(chain, (list, tuple)):
-                    active_lords.update(str(x) for x in chain if x)
-                elif isinstance(chain, str) and chain.strip():
-                    active_lords.add(chain.strip())
+                names = []
+                if system == "narayana":
+                    if section == "running":
+                        signs, lords = row.get("sign_chain"), row.get("lord_chain")
+                        if (not isinstance(signs, list) or not isinstance(lords, list)
+                                or not signs or len(signs) != len(lords)
+                                or (isinstance(row.get("level"), int) and len(signs) != row["level"])):
+                            incomplete = True
+                        if isinstance(lords, list):
+                            names.extend(lords)
+                        if isinstance(signs, list) and any(not isinstance(s, str) or not s for s in signs):
+                            incomplete = True
+                    else:
+                        names = [row.get("maha_lord"), row.get("antar_lord")]
+                        if not row.get("maha_sign") or not row.get("antar_sign"):
+                            incomplete = True
+                elif section == "coarse":
+                    names = [row.get("mahadasha"), row.get("antardasha")]
+                else:
+                    chain = row.get("chain") if section == "fine" else row.get("lords")
+                    if isinstance(chain, (list, tuple)):
+                        names = list(chain)
+                        if section == "fine" and isinstance(row.get("level"), int) and len(names) != row["level"]:
+                            incomplete = True
+                    elif isinstance(chain, str) and section == "running":
+                        names = [chain]
+                    else:
+                        incomplete = True
+                if not names or any(not isinstance(n, str) or not n.strip() for n in names):
+                    incomplete = True
+                valid = {n.strip() for n in names if isinstance(n, str) and n.strip()}
+                active_lords.update(valid)
+                path = row.get("evidence_path")
+                if isinstance(path, str):
+                    if path not in checked_paths:
+                        checked_paths.append(path)
+                    if wanted & valid and path not in matched_paths:
+                        matched_paths.append(path)
 
-        # Walk ALL pages of EVERY section: a lord may be active on a later page
-        # of the coarse antardasha window OR of the finer pratyantardasha window
-        # (page sizes differ, 8 vs 12), so paging stops only when no section
-        # reports a continuation cursor — never just because the coarser one
-        # completed while finer rows remain.
         interval_key = ("overlapping_antardashas" if system == "vimshottari"
                         else "overlapping_periods")
         if isinstance(val, list):
-            # Running-hierarchy value: a flat list of active levels, not paged.
-            _absorb(val)
+            _absorb(val, "running")
         else:
             page = 1
             while True:
                 if page == 1:
                     cur = val
                 else:
-                    cur = chart_query.query_chart(doc, factor=system, frame="D1",
-                                                  start=pred.get("start"), end=pred.get("end"),
-                                                  date=pred.get("date"), page=page)
-                    if cur["availability"] != "available":
+                    result = chart_query.query_chart(doc, factor=system, frame="D1",
+                                                     start=pred.get("start"), end=pred.get("end"),
+                                                     date=pred.get("date"), page=page)
+                    if result["availability"] != "available" or not isinstance(result["value"], dict):
+                        incomplete = True
                         break
-                    cur = cur["value"]
-                _absorb(chart_query.paged_rows(cur.get(interval_key)))
-                _absorb(chart_query.paged_rows(cur.get("pratyantardashas")))
+                    cur = result["value"]
+                incomplete |= bool(cur.get("fine_periods_incomplete") or cur.get("periods_incomplete"))
+                _absorb(chart_query.paged_rows(cur.get(interval_key)), "coarse")
+                _absorb(chart_query.paged_rows(cur.get("pratyantardashas")), "fine")
                 cursors = [
                     int(section["next_cursor"])
                     for section in (cur.get(interval_key), cur.get("pratyantardashas"))
@@ -622,18 +644,20 @@ def evaluate_predicate(pred: dict[str, Any], evidence: dict[str, Any], resolve) 
                     break
                 next_page = max(cursors)
                 if next_page <= page:
-                    break  # cursor must strictly advance; never loop in place
+                    incomplete = True
+                    break
                 page = next_page
-            for k in ("mahadasha", "antardasha", "pratyantardasha"):
-                sub = val.get(k)
-                if isinstance(sub, str):
-                    active_lords.add(sub)
-                elif isinstance(sub, dict) and sub.get("lord"):
-                    active_lords.add(str(sub["lord"]))
         hit = bool(wanted & active_lords)
-        return {"status": "met" if hit else "failed", "kind": "computed", "op": op,
-                "detail": f"Active {system} lords {sorted(active_lords)} vs required {sorted(wanted)}.",
-                "paths": [str(res["evidence_path"])]}
+        status = "met" if hit else "unknown" if incomplete or not active_lords else "failed"
+        detail = f"Active {system} lords {sorted(active_lords)} vs required {sorted(wanted)}."
+        if incomplete:
+            detail += " Some required period data is missing or incomplete."
+        paths = matched_paths if hit else checked_paths
+        if not paths:
+            source = res["evidence_path"]
+            paths = source if isinstance(source, list) else [source]
+        return {"status": status, "kind": "computed", "op": op,
+                "detail": detail, "paths": paths}
 
     # Direct scalar path predicates (with strict error/null guard!)
     if op in ("path_equals", "path_in", "path_gte", "path_lte"):
