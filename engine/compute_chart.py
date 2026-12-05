@@ -39,6 +39,11 @@ from engine.config import (  # noqa: E402
     DEFAULT_TITHI_END_METHOD as _DEFAULT_TITHI_END_METHOD,
     PYJHORA_COMMIT as _PINNED_PYJHORA_COMMIT,
 )
+from engine.astronomy_contract import (  # noqa: E402
+    trace_calc_ut as _trace_calc_ut,
+    whole_sign_ascendant as _whole_sign_ascendant,
+    whole_sign_ascendant_speed as _whole_sign_ascendant_speed,
+)
 from engine.derived_facts import (  # noqa: E402
     authoritative_navamsa as _authoritative_navamsa,
     compute_d60_index_zero_based as _compute_d60_index_zero_based,
@@ -382,12 +387,9 @@ def _install_polar_support():
         except swe.Error:
             if abs(place.latitude) < 66:
                 raise
-        flags = swe.FLG_SWIEPH
-        if not const._TROPICAL_MODE:
-            flags |= swe.FLG_SIDEREAL | drik._rise_flags
-        _, angles = swe.houses_ex(jd - place.timezone / 24, place.latitude,
-                                   place.longitude, b"W", flags)
-        longitude = utils.norm360(angles[0] + dhasa_progression_correction)
+        longitude = utils.norm360(_whole_sign_ascendant(
+            swe, jd, place.latitude, place.longitude, place.timezone,
+            sidereal=not const._TROPICAL_MODE) + dhasa_progression_correction)
         sign = int(longitude / 30)
         star, quarter, _ = drik.nakshatra_pada(longitude)
         return [sign, longitude % 30, star, quarter]
@@ -405,25 +407,18 @@ def _install_polar_support():
         _apply_compat_patch(drik, name, guard_horizon(getattr(drik, name), name),
                             "Disclose absent horizon events on polar dates")
 
-    # drik.ascendant_speed uses swe.houses_ex2, which raises
-    # `Error('swisseph.houses_exN: within polar circle, switched to Porphyry')`
-    # above the polar circle. The value is only used as a speed hint for
-    # conjunction/nakshatra-pravesha searches, so for polar latitudes fall back to
-    # the equatorial mean sidereal rotation (360deg/day * cos-damped) — accurate
-    # enough for search stepping. (Upstream also has `jd_utc = jd = tz/24.0`,
-    # a sign bug vs the intended `jd - tz/24.0`; we do not fix that here, only the
-    # polar crash, to avoid changing non-polar numbers.)
+    # A polar whole-sign chart uses its actual angular derivative, not an
+    # equatorial rotation constant. At a discontinuity the value is unavailable.
     upstream_ascendant_speed = drik.ascendant_speed
 
     def ascendant_speed(jd, place):
-        try:
-            return upstream_ascendant_speed(jd, place)
-        except swe.Error:
-            if abs(place.latitude) < 66:
-                raise
-        return 360.9856  # deg/day: sidereal rotation fallback for search stepping
+        if abs(place.latitude) >= 66:
+            return _whole_sign_ascendant_speed(
+                swe, jd, place.latitude, place.longitude, place.timezone,
+                sidereal=not const._TROPICAL_MODE)
+        return upstream_ascendant_speed(jd, place)
     _apply_compat_patch(drik, "ascendant_speed", ascendant_speed,
-                        "Polar fallback for ascendant_speed (houses_ex2 raises inside polar circle)")
+                        "Polar whole-sign ascendant derivative from Swiss angles")
 
 
 def _install_compat_patches():
@@ -1152,7 +1147,7 @@ def _isolated_pyjhora_config(drik, const, nodes_kw=None, ayanamsa="LAHIRI",
 
         installed_info = _inspect_engine_installation()
         _PATCH_LEDGER.reset(
-            upstream_revision=installed_info.get("source_commit_installed") or _PINNED_PYJHORA_COMMIT,
+            upstream_revision=installed_info.get("source_commit_installed"),
             engine_mode="wrapper" if install_patches else "stock",
         )
         if install_patches:
@@ -12651,9 +12646,19 @@ def main():
         _, _dyd_effective = _resolve_effective_dasha_year(
             env["const"], drik, jd, place, requested=_dyd_arg
         )
-        _swiss_info = _effective_swiss_flags_info(drik, env["const"], jd_ut)
+        import swisseph as swe
+        with _trace_calc_ut(swe) as _core_swiss_calls:
+            planet_positions = charts.rasi_chart(jd, place)
+        _swiss_info = _effective_swiss_flags_info(
+            drik, env["const"], jd_ut, calls=_core_swiss_calls,
+            node_id=swe.MEAN_NODE if args.mean_nodes else swe.TRUE_NODE)
+        if not _swiss_info.get("verified"):
+            _installed_info["runtime_failures"].append(
+                "natal ephemeris calls did not establish complete Swiss/sidereal provenance")
+            if not args.allow_unverified_runtime:
+                raise RuntimeError("Natal Swiss Ephemeris provenance check failed: "
+                                   + json.dumps(_swiss_info, default=str))
 
-        planet_positions = charts.rasi_chart(jd, place)
 
         doc = {
             "__meta__": {
@@ -12667,7 +12672,8 @@ def main():
                 "runtime_verified": _installed_info["runtime_verified"],
                 "runtime_failures": _installed_info["runtime_failures"],
                 "installation_attestation": _installed_info["installation_attestation"],
-                "diagnostic_only": not _installed_info["runtime_verified"],
+                "core_ephemeris_verified": _swiss_info.get("verified") is True,
+                "diagnostic_only": not (_installed_info["runtime_verified"] and _swiss_info.get("verified")),
                 "source_revision_expected": _PINNED_PYJHORA_COMMIT,
                 "source_revision_matches_pin": _installed_info.get("revision_matches_baseline", False),
                 "method": "Drik sidereal",

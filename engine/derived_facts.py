@@ -385,26 +385,22 @@ def resolve_effective_dasha_year(const_mod: Any, drik_mod: Any, jd: float, place
     return enum_val, record
 
 
-def effective_swiss_flags_info(drik_mod: Any, const_mod: Any, jd_ut: float) -> dict[str, Any]:
-    """Inspect and record the actual Swiss Ephemeris position flags used at runtime."""
+def effective_swiss_flags_info(drik_mod: Any, const_mod: Any, jd_ut: float, *, calls=None, node_id=None) -> dict[str, Any]:
+    """Describe only the actual calls supplied by the caller, never a proxy probe."""
     try:
         import swisseph as swe
-        requested = int(swe.FLG_SWIEPH)
-        if not getattr(const_mod, "_TROPICAL_MODE", False):
-            requested |= int(swe.FLG_SIDEREAL)
-        _, returned = swe.calc_ut(float(jd_ut), swe.SUN, requested | int(swe.FLG_SPEED))
-        return {
-            "requested_flags": requested,
-            "returned_flags": int(returned),
-            "swieph_ephemeris_active": bool(returned & swe.FLG_SWIEPH),
-            "moshier_fallback": bool(returned & swe.FLG_MOSEPH),
-            "sidereal_active": bool(returned & swe.FLG_SIDEREAL),
+        from engine.astronomy_contract import summarize_core_trace
+        result = summarize_core_trace(
+            swe, calls or [], jd_ut, node_id=node_id,
+            sidereal=not getattr(const_mod, "_TROPICAL_MODE", False))
+        result.update({
             "ayanamsa_value_deg": round(float(swe.get_ayanamsa_ut(float(jd_ut))), 6),
             "drik_rise_flags": getattr(drik_mod, "_rise_flags", None),
             "tithi_end_method": DEFAULT_TITHI_END_METHOD,
             "combustion_rule": DEFAULT_COMBUSTION_RULE,
             "combustion_rule_refs": list(COMBUSTION_RULE_SOURCES),
             "default_dasha_year_mode": DEFAULT_DASHA_YEAR_MODE,
-        }
+        })
+        return result
     except Exception as exc:
-        return {"__error__": str(exc)}
+        return {"verified": False, "__error__": str(exc)}

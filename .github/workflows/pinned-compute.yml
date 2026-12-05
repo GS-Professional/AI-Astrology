@@ -1,0 +1,33 @@
+name: Pinned compute runtime
+on:
+  push:
+    branches:
+      - main
+      - 'arena/**'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned engine and run compute-only selftest
+        run: python setup.py --repair --compute-only
+      - name: Actual Swiss provenance and polar angle contract
+        run: .venv/bin/python tests/run_tests.py --pattern 'test_astronomy_contract.py' -v
+      - name: Runtime report (reference corpus not required)
+        run: |
+          .venv/bin/python astro.py status > runtime-status.json || test "$?" = 1
+          .venv/bin/python -c 'import json; d=json.load(open("runtime-status.json")); print(json.dumps(d, indent=2)); assert d["compute_ready"]'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runtime-status
+          path: runtime-status.json
+          if-no-files-found: ignore

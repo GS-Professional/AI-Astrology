@@ -204,9 +204,15 @@ def load_access_snapshot(chart_id: str, query_id: str | None, dated: bool):
         integrity = "digest_verified"
     # A valid content hash proves immutability, not numerical provenance.
     canonical = doc if kind == "chart" else load_canonical(profile)
-    runtime_verified = (canonical.get("__meta__") or {}).get("runtime_verified") is True
+    def computed_provenance_verified(snapshot):
+        meta = snapshot.get("__meta__") or {}
+        return (meta.get("runtime_verified") is True and meta.get("core_ephemeris_verified") is True
+                and meta.get("diagnostic_only") is not True)
+    runtime_verified = computed_provenance_verified(canonical)
     if kind == "context":
-        runtime_verified = runtime_verified and (doc.get("__meta__") or {}).get("runtime_verified") is True
+        runtime_verified = runtime_verified and computed_provenance_verified(doc)
+    elif kind == "evidence":
+        runtime_verified = runtime_verified and (scope.get("computation_provenance_verified") is True)
     identity = {"artifact_kind": kind, "chart_id": chart_id, "query_id": query_id,
                 "chart_generation": profile.get("generation"), "sha256": sha(doc, 64),
                 "integrity_status": integrity, "runtime_verified": runtime_verified,
@@ -305,8 +311,8 @@ def engine_birth_args(profile: dict[str, Any]) -> list[str]:
 def clean_chart_metadata(raw: dict[str, Any], profile: dict[str, Any], reference_date: str) -> dict[str, Any]:
     """Retain full live computation provenance, conventions, digests, and patch ledger."""
     old = raw.get("__meta__", {})
-    if old.get("runtime_verified") is not True:
-        raise ValueError("Unverified computation runtime cannot be published as a canonical chart or context.")
+    if old.get("runtime_verified") is not True or old.get("core_ephemeris_verified") is not True:
+        raise ValueError("Unverified runtime or natal ephemeris cannot be published as a canonical chart or context.")
     birth = profile["birth"]
     patches = old.get("compatibility_patches")
     if not isinstance(patches, dict):
@@ -334,6 +340,7 @@ def clean_chart_metadata(raw: dict[str, Any], profile: dict[str, Any], reference
         "pyjhora_commit": PYJHORA_COMMIT,
         "pyjhora_commit_installed": old.get("source_revision"),
         "runtime_verified": old.get("runtime_verified") is True,
+        "core_ephemeris_verified": old.get("core_ephemeris_verified") is True,
         "runtime_failures": old.get("runtime_failures", []),
         "installation_attestation": old.get("installation_attestation"),
         "diagnostic_only": old.get("runtime_verified") is not True,
@@ -651,7 +658,8 @@ def create_chart(args: argparse.Namespace) -> int:
             for name in ("chart.json", "chart_index.json", "summary.json", "MEMORY.md"):
                 if not (destination / name).is_file():
                     raise ValueError(f"Cached chart is missing {name}. Recreate with --force.")
-            if (load_canonical(previous).get("__meta__") or {}).get("runtime_verified") is not True:
+            cached_meta = load_canonical(previous).get("__meta__") or {}
+            if cached_meta.get("runtime_verified") is not True or cached_meta.get("core_ephemeris_verified") is not True:
                 raise ValueError("Cached chart has unverified computational provenance. Recreate with --force.")
             atomic_text(WORKSPACE / "active_chart", chart_id + "\n")
             update_global_memory()
@@ -1116,6 +1124,11 @@ def evidence_pack(chart: dict[str, Any], context: dict[str, Any], profile: dict[
             "chart_id": profile["chart_id"], "birth": profile["birth"], "settings": profile["settings"],
             "canonical_chart": "../../chart.json", "context_file": "context.json",
             "chart_generation": profile.get("generation"),
+            "computation_provenance_verified": all(
+                (snapshot.get("__meta__") or {}).get("runtime_verified") is True
+                and (snapshot.get("__meta__") or {}).get("core_ephemeris_verified") is True
+                and (snapshot.get("__meta__") or {}).get("diagnostic_only") is not True
+                for snapshot in (chart, context)),
             "house_list_warning": "core.houses is zero-based; use __views__.houses.H1..H12 for direct house lookup.",
         },
         "__views__": {

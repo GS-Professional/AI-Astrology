@@ -162,6 +162,10 @@ def main():
     assert chart["core"]["lagna"]["sign"] == "Cancer"
     assert abs(chart["core"]["planets"][0]["longitude"] - 30.3947) < 0.001
     assert chart["core"]["planets"][0]["sign"] == "Taurus"
+    assert chart["__meta__"]["runtime_verified"]
+    assert chart["__meta__"]["core_ephemeris_verified"]
+    assert chart["__meta__"]["effective_swiss_flags"]["observation"] == "actual_calc_ut_calls"
+    assert not chart["__meta__"]["effective_swiss_flags"]["missing_swiss_bodies"]
     assert chart["dasha"]["vimsottari_timeline"]
     active = chart["dasha"]["running_vimsottari"][1]
     timeline = next(row for row in chart["dasha"]["vimsottari_timeline"]
