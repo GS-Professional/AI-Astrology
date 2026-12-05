@@ -130,17 +130,83 @@ def load_profile(chart_id: str) -> dict[str, Any]:
     path = chart_dir(chart_id) / "profile.json"
     if not path.is_file():
         raise FileNotFoundError(f"Unknown chart {chart_id!r}. Run './astro charts' to list cached charts.")
-    return load_json(path)
+    profile = load_json(path)
+    if not isinstance(profile, dict) or profile.get("chart_id") != chart_id:
+        raise ValueError("Profile owner does not match its chart directory.")
+    return profile
 
 
 def load_canonical(profile: dict) -> dict:
     chart = load_json(chart_dir(profile["chart_id"]) / "chart.json")
-    if profile.get("calculation_version") in (CALCULATION_VERSION, *LEGACY_CALCULATION_VERSIONS):
-        expected = profile.get("chart_sha256")
-        if expected and expected != sha(chart, 64):
-            raise ValueError("The cached birth chart changed or is incomplete. Recreate with --force.")
+    expected = profile.get("chart_sha256")
+    if expected is not None and expected != sha(chart, 64):
+        raise ValueError("The cached birth chart changed or is incomplete. Recreate with --force.")
+    if expected is None and (profile.get("schema_version") == SCHEMA_VERSION
+                             or (chart.get("__meta__") or {}).get("schema_version") == SCHEMA_VERSION):
+        raise ValueError("Current chart lacks its required integrity digest. Recreate with --force.")
+    meta = chart.get("__meta__") or {}
+    for key, wanted in (("chart_id", profile["chart_id"]), ("chart_generation", profile.get("generation"))):
+        if key in meta and meta[key] != wanted:
+            raise ValueError(f"Canonical chart {key} does not match its profile.")
     schema_check.enforce_schema("chart", chart, allow_legacy=True)
     return chart
+
+
+def load_access_snapshot(chart_id: str, query_id: str | None, dated: bool):
+    """One authoritative read boundary for chart-query and extract.
+
+    Missing queries never resolve to the natal chart. A dated context must be
+    bound to the signed prepared evidence and the current chart generation.
+    Unsigned historical natal charts may be inspected, but are audit-only.
+    """
+    profile = load_profile(chart_id)
+    directory = chart_dir(chart_id)
+    if dated and not query_id:
+        raise ValueError("missing_query: --dated requires --query.")
+    if not query_id:
+        source = directory / "chart.json"
+        doc = load_canonical(profile)
+        integrity = "digest_verified" if profile.get("chart_sha256") else "legacy_unsigned"
+        kind = "chart"
+    else:
+        query_id = valid_query_id(query_id)
+        query = directory / "queries" / query_id
+        if not query.is_dir():
+            raise ValueError(f"missing_query: {query_id} for {chart_id}.")
+        evidence_path = query / "evidence.json"
+        if not evidence_path.is_file():
+            raise ValueError(f"not_prepared: {query_id} has no published evidence.")
+        evidence = load_evidence(evidence_path)
+        scope = evidence.get("__query__") or {}
+        if scope.get("id") != query_id or scope.get("chart_id") != chart_id:
+            raise ValueError("owner_mismatch: evidence belongs to a different consultation.")
+        if "chart_generation" not in scope or scope["chart_generation"] != profile.get("generation"):
+            raise ValueError("stale_query: chart generation changed or cannot be established.")
+        # Verify the current chart before serving authoritative query data.
+        load_canonical(profile)
+        if not profile.get("chart_sha256"):
+            raise ValueError("unverified_legacy: prepare from a digest-verified canonical chart.")
+        if dated:
+            source = query / "context.json"
+            if not source.is_file():
+                raise ValueError(f"missing_context: {query_id} has no dated context.")
+            doc = load_evidence(source)
+            expected = (scope.get("reading_method") or {}).get("context_sha256")
+            if not expected or expected != sha(doc, 64):
+                raise ValueError("context_mismatch: dated context is not bound to this prepared evidence.")
+            meta = doc.get("__meta__") or {}
+            for key, wanted in (("chart_id", chart_id), ("chart_generation", profile.get("generation"))):
+                if key in meta and meta[key] != wanted:
+                    raise ValueError(f"owner_mismatch: context {key} differs from the profile.")
+            kind = "context"
+        else:
+            source, doc, kind = evidence_path, evidence, "evidence"
+        integrity = "digest_verified"
+    identity = {"artifact_kind": kind, "chart_id": chart_id, "query_id": query_id,
+                "chart_generation": profile.get("generation"), "sha256": sha(doc, 64),
+                "integrity_status": integrity, "authoritative": integrity == "digest_verified",
+                "source": str(source.relative_to(directory))}
+    return doc, identity
 
 
 def active_chart_id() -> str | None:
@@ -249,6 +315,8 @@ def clean_chart_metadata(raw: dict[str, Any], profile: dict[str, Any], reference
         }
     raw["__meta__"] = {
         "schema_version": SCHEMA_VERSION,
+        "chart_id": profile["chart_id"],
+        "chart_generation": profile.get("generation"),
         "engine": "PyJHora",
         "engine_version": old.get("version", "unknown"),
         "runtime_version": old.get("runtime_version"),
@@ -964,21 +1032,27 @@ def filter_date_rows(rows: Any, start: str, end: str) -> Any:
 
 
 def filter_open_started_rows(rows: Any, start: str, end: str) -> Any:
-    """Keep the period active at the window start plus periods beginning in it."""
+    """Keep every overlapping row plus the next start that proves an inferred end."""
     if not isinstance(rows, list):
         return rows
-    dated = [row for row in rows if isinstance(row, dict) and row.get("start")]
-    if len(dated) != len(rows):
+    from tools.timing_contract import bound, span
+    query = span(start, end)
+    if not query or any(not isinstance(r, dict) or bound(r.get("start")) is None for r in rows):
         return rows
-    dated.sort(key=lambda row: str(row["start"]))
-    previous = [row for row in dated if str(row["start"])[:10] < start]
-    active = previous[-1:] if previous else []
-    if active and active[0].get("end") and str(active[0]["end"]) <= start + " 00:00":
-        active = []
-    selected = active + [
-        row for row in dated if start <= str(row["start"])[:10] <= end
-    ]
-    return selected
+    # Do not sort/reindex a malformed timeline into an apparently valid one.
+    stamps = [bound(r["start"]) for r in rows]
+    if any(b < a for a, b in zip(stamps, stamps[1:])):
+        return rows
+    indices = set()
+    for i, (r, lo) in enumerate(zip(rows, stamps)):
+        explicit = r.get("end")
+        hi = bound(explicit, inclusive_day=True) if explicit else (stamps[i+1] if i+1 < len(rows) else None)
+        overlaps = lo < query[1] and (hi is None or hi > query[0])
+        if overlaps:
+            indices.add(i)
+            if not explicit and i+1 < len(rows):
+                indices.add(i+1)
+    return [r for i, r in enumerate(rows) if i in indices]
 
 
 def compact_rasi_dasha(value: Any, start: str, end: str) -> Any:
@@ -996,9 +1070,9 @@ def evidence_pack(chart: dict[str, Any], context: dict[str, Any], profile: dict[
     reference_date, window_start, window_end = requested_window(args, timing)
     base_paths = [
         "core", "planet_flags", "house_vars", "karakas", "vargas", "doshas", "yogas",
-        "applicability", "dasha.vimsottari_start", "dasha.running_vimsottari",
+        "applicability", "dasha.vimsottari_start", "dasha.running_vimsottari", "dasha.running_depth",
         "dasha.dasha_year_duration_effective", "dasha.sandhi_chidra_entry",
-        "narayana.running", "transits", "strengths.shad_bala_summary",
+        "narayana.running", "narayana.running_depth", "narayana.depth", "transits", "strengths.shad_bala_summary",
     ]
     catalog = topic_catalog()
     active_topics = list(getattr(args, "topics", None) or [topic])
@@ -1629,22 +1703,25 @@ def chart_query_cmd(args: argparse.Namespace) -> int:
     if not args.factors:
         raise ValueError("Pass one or more factors (e.g. `Mercury --frame D9`, `lord:H10 --expand-competing`) or `--discover`.")
     chart_id = require_chart(args.chart)
-    if args.query:
-        filename = "context.json" if args.dated else "evidence.json"
-        source = chart_dir(chart_id) / "queries" / valid_query_id(args.query) / filename
-        if source.is_file():
-            document = load_evidence(source, allow_legacy=True)
-        else:
-            # --query is an optional context label; when the query has not been
-            # prepared, fall back to the chart document itself so the retrieval
-            # still works against the native chart.
-            source = chart_dir(chart_id) / "chart.json"
-            document = load_json(source)
-            document.setdefault("__meta__", {})["chart_id"] = chart_id
-    else:
-        source = chart_dir(chart_id) / "chart.json"
-        document = load_json(source)
-        document.setdefault("__meta__", {})["chart_id"] = chart_id
+    document, identity = load_access_snapshot(chart_id, args.query, args.dated)
+    request = {"factors": args.factors, "frame": args.frame, "date": args.date, "start": args.start,
+               "end": args.end, "expand_competing": args.expand_competing, "expand_counter": args.expand_counter}
+    request_digest = sha({"source": identity, "request": request}, 64)
+    if args.snapshot and args.snapshot != identity["sha256"]:
+        raise ValueError("stale_snapshot: the source changed; start a new query.")
+    if args.cursor:
+        try:
+            token_digest, page_text = args.cursor.split(":", 1)
+            page = int(page_text)
+        except (ValueError, TypeError):
+            raise ValueError("invalid_cursor: expected the returned continuation token.") from None
+        if token_digest != request_digest or page < 2 or args.page != 1:
+            raise ValueError("stale_cursor: snapshot, filters, or page do not match.")
+        args.page = page
+    elif args.page > 1 and not args.snapshot:
+        raise ValueError("unbound_page: use --cursor or supply the original --snapshot digest.")
+    if args.page < 1:
+        raise ValueError("page must be positive.")
     results = [
         chart_query.query_chart(
             document,
@@ -1659,9 +1736,33 @@ def chart_query_cmd(args: argparse.Namespace) -> int:
         )
         for fac in args.factors
     ]
+    paged = []
+    for result in results:
+        result["chart_id"] = chart_id
+        result["source_snapshot"] = identity
+        if not identity["authoritative"] and result["availability"] == "available":
+            result["availability"] = "unverified_legacy"
+        val = result.get("value")
+        if isinstance(val, dict):
+            paged.extend(v for v in val.values() if isinstance(v, dict) and "next_cursor" in v and "rows" in v)
+    if args.page > 1 and not any(s["rows"] for s in paged):
+        raise ValueError("page_out_of_range: no returned rows on this page.")
     out = results[0] if len(results) == 1 else {"chart_id": chart_id, "count": len(results), "results": results}
-    print(json.dumps(out, ensure_ascii=False, indent=2))
+    out["source_snapshot"] = identity
+    out["continuation"] = ({"cursor": f"{request_digest}:{args.page + 1}", "next_page": args.page + 1}
+                           if any(not s.get("complete") for s in paged) else None)
+    print_bounded_json(out, args.max_bytes)
     return 0
+
+
+def print_bounded_json(value, max_bytes):
+    if not 1024 <= max_bytes <= 2_000_000:
+        raise ValueError("max-bytes must be between 1024 and 2000000.")
+    encoded = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False)
+    size = len(encoded.encode("utf-8")) + 1
+    if size > max_bytes:
+        raise ValueError(f"response_budget_exceeded: {size} bytes exceeds {max_bytes}; request narrower paths or a larger explicit budget.")
+    print(encoded)
 
 
 def verify_source_first(query: Path, analysis: str) -> dict:
@@ -1806,14 +1907,9 @@ def extract_value(args: argparse.Namespace) -> int:
     if not args.paths:
         raise ValueError("Pass one or more paths to extract, or use --discover to list supported factors/frames.")
     chart_id = require_chart(args.chart)
-    if args.query:
-        filename = "context.json" if args.dated else "evidence.json"
-        source = chart_dir(chart_id) / "queries" / valid_query_id(args.query) / filename
-    elif args.dated:
-        raise ValueError("--dated requires --query.")
-    else:
-        source = chart_dir(chart_id) / "chart.json"
-    document = load_evidence(source, allow_legacy=True) if args.query else load_json(source)
+    document, identity = load_access_snapshot(chart_id, args.query, args.dated)
+    if args.snapshot and args.snapshot != identity["sha256"]:
+        raise ValueError("stale_snapshot: the source changed; start a new query.")
     output = {}
     missing = []
     for path in args.paths:
@@ -1822,8 +1918,8 @@ def extract_value(args: argparse.Namespace) -> int:
             output[path] = value
         else:
             missing.append(path)
-    relative_source = source.relative_to(chart_dir(chart_id))
-    print(json.dumps({"source": str(relative_source), "values": output, "missing": missing}, ensure_ascii=False, indent=2))
+    print_bounded_json({"source": identity["source"], "source_snapshot": identity,
+                        "values": output, "missing": missing}, args.max_bytes)
     return 1 if missing else 0
 
 
@@ -2569,7 +2665,10 @@ def build_parser() -> argparse.ArgumentParser:
     chart_q.add_argument("--date", help="Target YYYY-MM-DD for period/transit lookup")
     chart_q.add_argument("--start", help="Interval start YYYY-MM-DD")
     chart_q.add_argument("--end", help="Interval end YYYY-MM-DD")
-    chart_q.add_argument("--page", type=int, default=1, help="Timing-result page number (1 = first page; use next_cursor to page forward)")
+    chart_q.add_argument("--page", type=int, default=1, help="Page number; pages after the first require --snapshot")
+    chart_q.add_argument("--cursor", help="Resume with the returned snapshot/filter-bound continuation token")
+    chart_q.add_argument("--snapshot", help="Require this exact source SHA-256")
+    chart_q.add_argument("--max-bytes", type=int, default=131072, help="Maximum JSON response bytes; never silently truncate")
     chart_q.add_argument("--expand-competing", action="store_true", help="Include competing frame (e.g. Moon vs Lagna)")
     chart_q.add_argument("--expand-counter", action="store_true", help="Include counter-indications / Vedha / combustion")
     chart_q.add_argument("--discover", action="store_true", help="List supported factors, frames, aliases, and date rules")
@@ -2579,6 +2678,8 @@ def build_parser() -> argparse.ArgumentParser:
     extract.add_argument("--chart")
     extract.add_argument("--query", help="Optional Q0001 evidence pack")
     extract.add_argument("--dated", action="store_true", help="Read the query's dated context")
+    extract.add_argument("--snapshot", help="Require this exact source SHA-256")
+    extract.add_argument("--max-bytes", type=int, default=131072, help="Maximum JSON response bytes; never silently truncate")
     extract.add_argument("--discover", action="store_true", help="List supported fields, aliases, frames, and date rules")
     extract.add_argument("paths", nargs="*")
     extract.set_defaults(func=extract_value)

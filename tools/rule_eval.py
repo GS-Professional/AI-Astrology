@@ -490,11 +490,12 @@ def evaluate_predicate(pred: dict[str, Any], evidence: dict[str, Any], resolve) 
         threshold = float(pred["min"])
         res = chart_query.query_chart(doc, factor=f"shadbala:{planet}", frame="D1")
         ratio = (res.get("value") or {}).get("strength_ratio")
-        if res["availability"] != "available" or not isinstance(ratio, (int, float)):
+        if res["availability"] not in ("available", "partial") or not isinstance(ratio, (int, float)) or isinstance(ratio, bool):
             return {"status": "unknown", "kind": "computed", "op": op,
                     "detail": f"Shadbala ratio for {planet} unavailable.", "paths": []}
         return {"status": "met" if float(ratio) >= threshold else "failed", "kind": "computed", "op": op,
-                "detail": f"{planet} Shadbala ratio {ratio:.3f} vs min {threshold:.3f}.", "paths": [str(res["evidence_path"])]}
+                "detail": f"{planet} Shadbala ratio {ratio:.3f} vs min {threshold:.3f}.",
+                "paths": [res["value"]["field_paths"]["strength_ratio"]]}
 
     if op == "sav_bindus_min":
         target = f"H{int(pred['house'])}" if "house" in pred else str(pred["sign"])
@@ -530,8 +531,11 @@ def evaluate_predicate(pred: dict[str, Any], evidence: dict[str, Any], resolve) 
             return {"status": "unknown", "kind": "computed", "op": op,
                     "detail": f"Transit {planet} unavailable ({res['availability']}).", "paths": []}
         g = res["value"].get("gochara") or {}
-        fav = bool(g.get("classical_favorable_house"))
-        vedha = bool(g.get("vedha_obstructed"))
+        fav = g.get("classical_favorable_house")
+        vedha = g.get("vedha_obstructed")
+        if not isinstance(fav, bool) or (require_unobstructed and not isinstance(vedha, bool)):
+            return {"status": "unknown", "kind": "computed", "op": op,
+                    "detail": f"Transit {planet} lacks required Gochara/Vedha fields.", "paths": []}
         ok = fav and (not vedha if require_unobstructed else True)
         return {
             "status": "met" if ok else "failed", "kind": "computed", "op": op,
@@ -549,7 +553,10 @@ def evaluate_predicate(pred: dict[str, Any], evidence: dict[str, Any], resolve) 
             return {"status": "unknown", "kind": "computed", "op": op,
                     "detail": f"Transit {planet} unavailable ({res['availability']}).", "paths": []}
         g = res["value"].get("gochara") or {}
-        vedha = bool(g.get("vedha_obstructed"))
+        vedha = g.get("vedha_obstructed")
+        if not isinstance(vedha, bool):
+            return {"status": "unknown", "kind": "computed", "op": op,
+                    "detail": f"Transit {planet} lacks required Vedha fields.", "paths": []}
         return {
             "status": "met" if vedha else "failed", "kind": "computed", "op": op,
             "detail": f"Transit {planet} Vedha obstructed={vedha} by {g.get('vedha_obstructing_planets', [])}.",
