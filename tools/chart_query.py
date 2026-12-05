@@ -610,7 +610,7 @@ def _running_rows(running: Any, q_start: str | None, q_end: str | None,
             signs, lords = [], []
             raw_signs = row.get("signs")
             for raw in raw_signs if isinstance(raw_signs, (list, tuple)) else []:
-                match = re.fullmatch(r"([^()]+)\\(([^()]+)\\)", raw) if isinstance(raw, str) else None
+                match = re.fullmatch(r"([^()]+)\(([^()]+)\)", raw) if isinstance(raw, str) else None
                 signs.append(match.group(1) if match else raw)
                 lords.append(match.group(2) if match else None)
             normalized.update(sign_chain=signs, lord_chain=lords)
