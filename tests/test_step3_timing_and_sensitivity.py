@@ -549,10 +549,13 @@ class TestStep3TimingAndSensitivity(unittest.TestCase):
         self.assertEqual(res["status"], "met")
         self.assertIn("fine_dasha.calendar[12]", res["paths"])
         self.assertEqual(f2["rows"][0]["evidence_path"], "fine_dasha.calendar[12]")
-        # A lord absent from every page of both sections still fails.
+        # The fine rows only cover the first two weeks: a negative over
+        # the whole month is unknown, but a fully covered negative fails.
         absent = {"op": "dasha_lord_active", "system": "vimshottari",
                   "lords": ["Ketu"], "start": "2026-01-01", "end": "2026-01-31"}
-        self.assertEqual(evaluate_predicate(absent, doc, resolve_path)["status"], "failed")
+        self.assertEqual(evaluate_predicate(absent, doc, resolve_path)["status"], "unknown")
+        self.assertEqual(evaluate_predicate({**absent, "end": "2026-01-13"},
+                                            doc, resolve_path)["status"], "failed")
 
     def test_reviewer_dasha_lord_active_running_hierarchy_list_read(self) -> None:
         """dasha_lord_active must read a running-hierarchy list value directly.
@@ -664,10 +667,17 @@ class TestStep3TimingAndSensitivity(unittest.TestCase):
         result = evaluate_predicate(pred, doc, astro.resolve_path)
         self.assertEqual(result["status"], "met")
         self.assertIn("narayana.antardasha_timeline[0]", result["paths"])
-        self.assertEqual(evaluate_predicate({**pred, "lords": ["Taurus"]}, doc, astro.resolve_path)["status"], "failed")
+        # A sign is never mistaken for a lord. Since the incoming
+        # level-three evidence is missing, a negative is now unknown.
+        sign_result = evaluate_predicate({**pred, "lords": ["Taurus"]}, doc, astro.resolve_path)
+        self.assertEqual(sign_result["status"], "unknown")
+        self.assertNotIn("Taurus", sign_result["detail"].split(" vs required")[0])
         for key in ("maha_lord", "antar_lord"):
             del doc["narayana"]["antardasha_timeline"][0][key]
+        self.assertEqual(evaluate_predicate(pred, doc, astro.resolve_path)["status"], "met")
+        running = doc["narayana"].pop("running")
         self.assertEqual(evaluate_predicate(pred, doc, astro.resolve_path)["status"], "unknown")
+        doc["narayana"]["running"] = running
         del doc["narayana"]["antardasha_timeline"]
         query = query_chart(doc, factor="narayana", date=day)
         self.assertEqual(query["value"][0]["sign_chain"], ["Taurus"])
@@ -679,6 +689,68 @@ class TestStep3TimingAndSensitivity(unittest.TestCase):
         for row in doc["narayana"]["running"]:
             row["signs"] = [s.split("(")[0] for s in row["signs"]]
         self.assertEqual(evaluate_predicate(pred, doc, astro.resolve_path)["status"], "unknown")
+
+    def test_fixture_narayana_handover_combines_timeline_and_running(self) -> None:
+        from tools.chart_query import query_chart
+        from tools.rule_eval import evaluate_predicate
+        doc = self._actual_timing_fixture()
+        pred = {"op": "dasha_lord_active", "system": "narayana", "lords": ["Mars"]}
+        for day in ("2026-12-13", "2026-12-14"):
+            with self.subTest(day=day):
+                result = evaluate_predicate({**pred, "date": day}, doc, astro.resolve_path)
+                self.assertEqual(result["status"], "met")
+                self.assertIn("narayana.running[1]", result["paths"])
+                self.assertIn("narayana.running[2]", result["paths"])
+        day = "2026-12-14"
+        query = query_chart(doc, factor="narayana", date=day)
+        outgoing = query["value"]["running_periods"]["rows"][1]
+        incoming = query["value"]["overlapping_periods"]["rows"][0]
+        self.assertEqual(outgoing["end"], "2026-12-14 16:19")
+        self.assertEqual(incoming["start"], outgoing["end"])
+        self.assertEqual(incoming["antar_lord"], "Venus")
+        self.assertTrue(query["date_scope"]["periods_incomplete"])
+        self.assertEqual(evaluate_predicate({**pred, "date": day, "lords": ["Jupiter"]},
+                                            doc, astro.resolve_path)["status"], "unknown")
+        self.assertEqual(evaluate_predicate({**pred, "date": "2026-12-13", "lords": ["Jupiter"]},
+                                            doc, astro.resolve_path)["status"], "failed")
+        self.assertNotEqual(evaluate_predicate({**pred, "date": "2026-12-15"},
+                                               doc, astro.resolve_path)["status"], "met")
+
+    def test_fixture_vimshottari_midnight_calendar_cutoff(self) -> None:
+        from tools.chart_query import query_chart
+        from tools.rule_eval import evaluate_predicate
+        doc = self._actual_timing_fixture()
+        pred = {"op": "dasha_lord_active", "system": "vimshottari", "lords": ["Venus"]}
+        query = query_chart(doc, factor="vimshottari", date="2027-03-01")
+        self.assertTrue(query["date_scope"]["periods_incomplete"])
+        self.assertFalse(query["value"].get("pratyantardashas"))
+        self.assertEqual(evaluate_predicate({**pred, "date": "2027-03-01"},
+                                            doc, astro.resolve_path)["status"], "unknown")
+        self.assertEqual(evaluate_predicate({**pred, "date": "2027-02-28"},
+                                            doc, astro.resolve_path)["status"], "failed")
+        # An enclosing lord is still positively established beyond the cutoff.
+        self.assertEqual(evaluate_predicate({**pred, "date": "2027-03-01", "lords": ["Rahu"]},
+                                            doc, astro.resolve_path)["status"], "met")
+
+    def test_fixture_vimshottari_missing_declared_depth_and_interior_gap(self) -> None:
+        from tools.chart_query import query_chart
+        from tools.rule_eval import evaluate_predicate
+        doc = self._actual_timing_fixture()
+        pred = {"op": "dasha_lord_active", "lords": ["Venus"], "date": "2027-02-04"}
+        self.assertEqual(evaluate_predicate(pred, doc, astro.resolve_path)["status"], "met")
+        self.assertEqual(doc["fine_dasha"]["depth"], 4)
+        full = deepcopy(doc["fine_dasha"]["calendar"])
+        doc["fine_dasha"]["calendar"] = [row for row in full if row["level"] != 4]
+        query = query_chart(doc, factor="vimshottari", date=pred["date"])
+        self.assertEqual(query["date_scope"]["required_period_depth"], 4)
+        self.assertTrue(query["value"]["fine_periods_incomplete"])
+        self.assertEqual(evaluate_predicate(pred, doc, astro.resolve_path)["status"], "unknown")
+        # Retain other deepest rows, but remove one that covers Feb 4.
+        doc["fine_dasha"]["calendar"] = full[1:]
+        self.assertEqual(evaluate_predicate(pred, doc, astro.resolve_path)["status"], "unknown")
+        # The same damaged calendar can still prove a different day.
+        self.assertEqual(evaluate_predicate({**pred, "date": "2027-02-14"},
+                                            doc, astro.resolve_path)["status"], "failed")
 
 
 if __name__ == "__main__":

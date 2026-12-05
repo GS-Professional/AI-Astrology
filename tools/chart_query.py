@@ -524,11 +524,103 @@ def _parse_factor(raw_factor: str) -> tuple[str, str]:
     raise ValueError(f"Unsupported factor {raw_factor!r}. Run chart-query --discover to see supported factors and aliases.")
 
 
+def _timing_bound(value: Any, *, inclusive_day: bool = False):
+    """Parse local engine timestamps without truncating a clock time.
+
+    Date-only query ends and legacy date-only period ends are inclusive days.
+    Engine timestamps (including 00:00) are exclusive interval ends.
+    """
+    from datetime import datetime, timedelta
+
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        stamp = datetime.fromisoformat(value)
+        if stamp.tzinfo is not None:
+            return None  # engine timestamps are local, not offset-aware
+        return stamp + timedelta(days=1) if inclusive_day and len(value) == 10 else stamp
+    except (ValueError, OverflowError):
+        return None
+
+
+def _timing_span(start: Any, end: Any, *, inclusive_day_end: bool = True):
+    lo = _timing_bound(start)
+    hi = _timing_bound(end, inclusive_day=inclusive_day_end)
+    return (lo, hi) if lo is not None and hi is not None and lo < hi else None
+
+
 def _interval_overlaps(row_start: str, row_end: str, q_start: str, q_end: str) -> bool:
-    rs, re_ = row_start[:10], (row_end or row_start)[:10]
-    if not rs:
+    row = _timing_span(row_start, row_end)
+    query = _timing_span(q_start, q_end)
+    return bool(row and query and row[0] < query[1] and query[0] < row[1])
+
+
+def _timing_coverage(rows: list[dict[str, Any]], q_start: str | None,
+                     q_end: str | None, depth: int) -> bool:
+    """Prove full interval coverage at the required hierarchy depth.
+
+    Every accepted row must carry a complete chain at its own level.
+    A deeper complete chain also establishes its ancestor lords. The
+    union of half-open spans must cover the query with no holes.
+    """
+    query = _timing_span(q_start, q_end)
+    if not query or depth < 1:
         return False
-    return not (re_ < q_start or rs > q_end)
+    spans = []
+    for row in rows:
+        chain = row.get("coverage_chain")
+        level = row.get("level")
+        if (not isinstance(level, int) or level < depth
+                or not isinstance(chain, (list, tuple)) or len(chain) != level
+                or any(not isinstance(name, str) or not name.strip() for name in chain)):
+            continue
+        span = _timing_span(row.get("start"), row.get("end"))
+        if span and span[0] < query[1] and query[0] < span[1]:
+            spans.append(span)
+    covered = query[0]
+    for lo, hi in sorted(spans):
+        if lo > covered:
+            return False
+        covered = max(covered, hi)
+        if covered >= query[1]:
+            return True
+    return False
+
+
+def _hierarchy_depth(rows: Any, minimum: int = 1) -> int:
+    rows = rows if isinstance(rows, list) else [rows]
+    return max([minimum] + [r["level"] for r in rows
+                            if isinstance(r, dict) and isinstance(r.get("level"), int)
+                            and r["level"] > 0])
+
+
+def _running_rows(running: Any, q_start: str | None, q_end: str | None,
+                  root: str, *, narayana: bool = False) -> list[dict[str, Any]]:
+    """Normalize overlapping hierarchy rows while retaining source indices."""
+    import re
+
+    served = _filter_running_levels(running, q_start, q_end)
+    source = running if isinstance(running, list) else [running]
+    result = []
+    for i, row in enumerate(source):
+        if not isinstance(row, dict) or row not in served:
+            continue
+        normalized = {**row, "evidence_path": f"{root}[{i}]" if isinstance(running, list) else root}
+        if narayana:
+            signs, lords = [], []
+            raw_signs = row.get("signs")
+            for raw in raw_signs if isinstance(raw_signs, (list, tuple)) else []:
+                match = re.fullmatch(r"([^()]+)\\(([^()]+)\\)", raw) if isinstance(raw, str) else None
+                signs.append(match.group(1) if match else raw)
+                lords.append(match.group(2) if match else None)
+            normalized.update(sign_chain=signs, lord_chain=lords)
+        result.append(normalized)
+    return result
+
+
+def _running_coverage_rows(rows: list[dict[str, Any]], *, narayana: bool = False) -> list[dict[str, Any]]:
+    return [{**row, "coverage_chain": row.get("lord_chain" if narayana else "lords")}
+            for row in rows]
 
 
 def _paged(rows: list[dict[str, Any]], page_size: int, *, page: int = 1) -> dict[str, Any]:
@@ -996,84 +1088,97 @@ def query_chart(
         dasha = doc.get("dasha") or {}
         q_s, q_e = scope["requested_start"], scope["requested_end"]
         timeline = dasha.get("vimsottari_timeline") or []
+        running = dasha.get("running_vimsottari")
         year_conv = dasha.get("dasha_year_duration_effective") or "TRUE_SIDEREAL_YEAR (365.25493d)"
-        if q_s and q_e and timeline:
+        conv = {"dasha_system": "Vimshottari (from Moon nakshatra longitude)", "year_convention": year_conv}
+        served = _running_rows(running, q_s, q_e, "dasha.running_vimsottari")
+        fd = doc.get("fine_dasha") or {}
+        fine_key = next((k for k in ("calendar", "pratyantardasha", "rows") if k in fd), None)
+        source = fd.get(fine_key) if fine_key else None
+        fine_rows = []
+        calendar_coverage = []
+        overlaps = []
+        if q_s and q_e:
             overlaps = [
                 {"mahadasha": r.get("mahadasha"), "antardasha": r.get("antardasha"),
                  "start": r.get("start"), "end": r.get("end"),
                  "evidence_path": f"dasha.vimsottari_timeline[{i}]"}
                 for i, r in enumerate(timeline)
-                if isinstance(r, dict) and _interval_overlaps(str(r.get("start") or ""), str(r.get("end") or ""), q_s, q_e)
+                if isinstance(r, dict) and _interval_overlaps(r.get("start"), r.get("end"), q_s, q_e)
             ]
-            # Engine calendars carry all levels. Keep level >= 3 and the
-            # original row index, including when the result is paginated.
-            fine_rows = []
-            fd = doc.get("fine_dasha") or {}
-            fine_key = next((k for k in ("calendar", "pratyantardasha", "rows") if k in fd), None)
-            source = fd.get(fine_key) if fine_key else None
-            fine_incomplete = not isinstance(source, list) or not source
+            # Calendar rows are clipped to the prepared window. Never use
+            # period_start/period_end to invent coverage outside that window.
+            query_span = _timing_span(q_s, q_e)
+            calendar_window = (_timing_span(fd.get("from"), fd.get("to"), inclusive_day_end=False)
+                               if fd.get("from") or fd.get("to") else None)
             if isinstance(source, list):
                 for i, r in enumerate(source):
-                    if not isinstance(r, dict) or not r.get("start") or not r.get("end"):
-                        fine_incomplete = True
+                    if not isinstance(r, dict):
                         continue
-                    if not _interval_overlaps(str(r["start"]), str(r["end"]), q_s, q_e):
+                    span = _timing_span(r.get("start"), r.get("end"))
+                    if not span or not query_span:
                         continue
-                    level = r.get("level")
-                    if fine_key == "calendar" and level in (1, 2):
+                    if fd.get("from") or fd.get("to"):
+                        if not calendar_window:
+                            continue
+                        span = (max(span[0], calendar_window[0]), min(span[1], calendar_window[1]))
+                    if span[0] >= span[1] or span[0] >= query_span[1] or span[1] <= query_span[0]:
                         continue
-                    if fine_key == "calendar" and (not isinstance(level, int) or level < 3):
-                        fine_incomplete = True
                     chain = r.get("lords") if fine_key == "calendar" else r.get("chain") or r.get("lords")
-                    fine_rows.append({**r, "chain": chain,
-                                      "evidence_path": f"fine_dasha.{fine_key}[{i}]"})
-            if (fd.get("from") and str(fd["from"])[:10] > q_s
-                    or fd.get("to") and str(fd["to"])[:10] < q_e):
-                fine_incomplete = True
-            if not fine_rows:
-                fine_incomplete = True
-            if not overlaps:
-                return _reply(canonical_factor="vimshottari", value=None, availability="wrong_date_scope",
-                              evidence_path="dasha.vimsottari_timeline", date_scope=scope,
-                              note=f"No Vimshottari period in loaded timeline overlaps {q_s}..{q_e} (evidence may be filtered to the query window).")
-            page_v = _paged(overlaps, 8, page=page)
-            val: dict[str, Any] = {"overlapping_antardashas": page_v,
-                                   "fine_periods_incomplete": fine_incomplete}
+                    level = r.get("level")
+                    if fine_key != "calendar" and not isinstance(level, int) and isinstance(chain, (list, tuple)):
+                        level = len(chain)
+                    # Preserve source timestamps/metadata and expose the
+                    # actual bounded interval used by the coverage check.
+                    row = {**r, "chain": chain, "level": level,
+                           "evidence_path": f"fine_dasha.{fine_key}[{i}]"}
+                    calendar_coverage.append({**row, "coverage_chain": chain,
+                                              "start": span[0].isoformat(), "end": span[1].isoformat()})
+                    if fine_key != "calendar" or level not in (1, 2) or not overlaps:
+                        fine_rows.append(row)
+        # The declared calendar depth is a requirement, not a count of
+        # whatever rows survived filtering. Legacy calendars have no depth.
+        declared = fd.get("depth")
+        valid_declared = isinstance(declared, int) and not isinstance(declared, bool) and declared > 0
+        minimum = declared if valid_declared else (3 if timeline or fine_key else 1)
+        depth = max(_hierarchy_depth(source, minimum), _hierarchy_depth(running))
+        if fine_key != "calendar":
+            depth = max([depth] + [r["level"] for r in fine_rows if isinstance(r.get("level"), int)])
+        coverage = ([{**row, "level": 2, "coverage_chain": [row.get("mahadasha"), row.get("antardasha")]}
+                     for row in overlaps] + calendar_coverage + _running_coverage_rows(served))
+        incomplete = not _timing_coverage(coverage, q_s, q_e, depth)
+        if "depth" in fd and not valid_declared:
+            incomplete = True
+        scope.update(required_period_depth=depth, periods_incomplete=incomplete)
+        if overlaps or fine_rows:
+            value = {"overlapping_antardashas": _paged(overlaps, 8, page=page),
+                     "fine_periods_incomplete": incomplete}
             if fine_rows:
-                val["pratyantardashas"] = _paged(fine_rows, 12, page=page)
-            return _reply(canonical_factor="vimshottari", value=val, availability="available",
-                          evidence_path="dasha.vimsottari_timeline", date_scope=scope,
-                          extra_conv={"dasha_system": "Vimshottari (from Moon nakshatra longitude)", "year_convention": year_conv})
-        running = dasha.get("running_vimsottari")
-        if running:
-            # Only serve the running period when it actually covers the requested
-            # scope. A running period dated outside the requested interval is a
-            # stale value and must be reported as wrong_date_scope, not 'available'.
-            if q_s and q_e and not _running_overlaps(running, q_s, q_e):
-                return _reply(canonical_factor="vimshottari", value=running, availability="wrong_date_scope",
-                              evidence_path="dasha.running_vimsottari", date_scope=scope,
-                              note=f"Running Vimshottari period does not overlap requested interval {q_s}..{q_e}; this running value is for a different date. Query an interval covered by the timeline or prepare the target date.")
-            # Each hierarchy level carries its own date span. Deeper sub-periods
-            # may have expired while the enclosing mahadasha is still active, so
-            # filter levels independently — never serve an expired sub-period as
-            # if it were current for the requested date.
-            served = _filter_running_levels(running, q_s, q_e)
-            note = None
-            if q_s and q_e:
-                excluded = _filter_running_levels(running, None, None)
-                dropped = [r for r in excluded if r not in served]
-                if dropped:
-                    levels = [r.get("level") for r in dropped]
-                    note = (f"Excluded {len(dropped)} running-hierarchy level(s) "
-                            f"(levels {levels}) whose span ends before {q_s}..{q_e}; only "
-                            "currently-active levels are returned.")
-            source_rows = running if isinstance(running, list) else [running]
-            served = [{**row, "evidence_path": f"dasha.running_vimsottari[{i}]" if isinstance(running, list) else "dasha.running_vimsottari"}
-                      for i, row in enumerate(source_rows) if row in served]
+                value["pratyantardashas"] = _paged(fine_rows, 12, page=page)
+            if served:
+                value["running_periods"] = _paged(served, 8, page=page)
+            sources = []
+            if overlaps:
+                sources.append("dasha.vimsottari_timeline")
+            if fine_rows:
+                sources.append(f"fine_dasha.{fine_key}")
+            if served:
+                sources.append("dasha.running_vimsottari")
+            return _reply(canonical_factor="vimshottari", value=value, availability="available",
+                          evidence_path=sources, date_scope=scope, extra_conv=conv)
+        if served:
+            dropped = [r for r in _filter_running_levels(running, None, None)
+                       if r not in _filter_running_levels(running, q_s, q_e)]
+            note = f"Excluded {len(dropped)} non-overlapping running-hierarchy level(s)." if dropped else None
             return _reply(canonical_factor="vimshottari", value=served, availability="available",
                           evidence_path="dasha.running_vimsottari", date_scope=scope,
-                          extra_conv={"dasha_system": "Vimshottari", "year_convention": year_conv}, note=note)
-        return _reply(canonical_factor="vimshottari", value=None, availability="missing_section", evidence_path="dasha", date_scope=scope)
+                          extra_conv=conv, note=note)
+        if timeline or running or source:
+            return _reply(canonical_factor="vimshottari", value=None, availability="wrong_date_scope",
+                          evidence_path="dasha", date_scope=scope,
+                          note=f"Loaded Vimshottari evidence does not overlap {q_s}..{q_e}.")
+        return _reply(canonical_factor="vimshottari", value=None, availability="missing_section",
+                      evidence_path="dasha", date_scope=scope)
 
     # --- NARAYANA ---
     if kind == "narayana":
@@ -1088,68 +1193,58 @@ def query_chart(
         nar = doc.get("narayana") or {}
         q_s, q_e = scope["requested_start"], scope["requested_end"]
         rows = nar.get("antardasha_timeline") or []
-        if q_s and q_e and rows:
-            hits = []
-            incomplete = False
+        running = nar.get("running")
+        served = _running_rows(running, q_s, q_e, "narayana.running", narayana=True)
+        hits = []
+        coverage = _running_coverage_rows(served, narayana=True)
+        query_span = _timing_span(q_s, q_e)
+        if query_span:
             for i, r in enumerate(rows):
-                if not isinstance(r, dict) or not r.get("start"):
-                    incomplete = True
+                if not isinstance(r, dict):
                     continue
-                # The engine often omits end. A next start is authoritative;
-                # the rounded duration_years is not an exact end timestamp.
+                # Engine timeline rows omit end. An adjacent start is the
+                # known boundary; an open final row proves its start only.
                 next_row = rows[i + 1] if i + 1 < len(rows) else None
                 next_start = next_row.get("start") if isinstance(next_row, dict) else None
                 end_at = r.get("end") or next_start
-                if not end_at and str(r["start"])[:10] < q_e:
-                    incomplete = True
-                if _interval_overlaps(str(r["start"]), str(end_at or ""), q_s, q_e):
-                    hits.append({**r, "end": end_at,
-                                 "evidence_path": f"narayana.antardasha_timeline[{i}]",
-                                 **({"end_evidence_path": f"narayana.antardasha_timeline[{i + 1}].start"}
-                                    if not r.get("end") and next_start else {})})
-            if not hits:
-                return _reply(canonical_factor="narayana", value=None, availability="wrong_date_scope",
-                              evidence_path="narayana.antardasha_timeline", date_scope=scope,
-                              note=f"No Narayana period in loaded timeline overlaps {q_s}..{q_e}.")
-            return _reply(canonical_factor="narayana", value={"overlapping_periods": _paged(hits, 8, page=page),
-                                                               "periods_incomplete": incomplete}, availability="available",
-                          evidence_path="narayana.antardasha_timeline", date_scope=scope,
-                          extra_conv={"dasha_system": "Narayana Rasi Dasha (sign-based)"}, needs_ascendant=True)
-        if nar.get("running"):
-            if q_s and q_e and not _running_overlaps(nar.get("running"), q_s, q_e):
-                return _reply(canonical_factor="narayana", value=nar["running"], availability="wrong_date_scope",
-                              evidence_path="narayana.running", date_scope=scope,
-                              note=f"Running Narayana period does not overlap requested interval {q_s}..{q_e}; this running value is for a different date. Query an interval covered by the timeline or prepare the target date.",
-                              needs_ascendant=True)
-            served = _filter_running_levels(nar.get("running"), q_s, q_e)
-            # Preserve engine strings and expose sign and lord separately.
-            import re
-            source_rows = nar["running"] if isinstance(nar["running"], list) else [nar["running"]]
-            normalized = []
-            for i, row in enumerate(source_rows):
-                if row not in served:
+                stamp = _timing_bound(r.get("start"))
+                start_known = (not end_at and stamp is not None and query_span[0] <= stamp < query_span[1])
+                if not (start_known or _interval_overlaps(r.get("start"), end_at, q_s, q_e)):
                     continue
-                raw_signs = row.get("signs")
-                sign_chain, lord_chain = [], []
-                for raw in raw_signs if isinstance(raw_signs, (list, tuple)) else []:
-                    match = re.fullmatch(r"([^()]+)\(([^()]+)\)", raw) if isinstance(raw, str) else None
-                    sign_chain.append(match.group(1) if match else raw)
-                    lord_chain.append(match.group(2) if match else None)
-                normalized.append({**row, "sign_chain": sign_chain, "lord_chain": lord_chain,
-                                   "evidence_path": f"narayana.running[{i}]" if isinstance(nar["running"], list) else "narayana.running"})
-            note = None
-            if q_s and q_e:
-                excluded = _filter_running_levels(nar.get("running"), None, None)
-                dropped = [r for r in excluded if r not in served]
-                if dropped:
-                    levels = [r.get("level") for r in dropped]
-                    note = (f"Excluded {len(dropped)} running-hierarchy level(s) "
-                            f"(levels {levels}) whose span ends before {q_s}..{q_e}; only "
-                            "currently-active levels are returned.")
-            return _reply(canonical_factor="narayana", value=normalized, availability="available",
+                row = {**r, "end": end_at,
+                       "evidence_path": f"narayana.antardasha_timeline[{i}]",
+                       **({"end_evidence_path": f"narayana.antardasha_timeline[{i + 1}].start"}
+                          if not r.get("end") and next_start else {})}
+                hits.append(row)
+                if row.get("maha_sign") and row.get("antar_sign"):
+                    coverage.append({**row, "level": 2,
+                                     "coverage_chain": [row.get("maha_lord"), row.get("antar_lord")]})
+        declared = nar.get("depth")
+        depth = max(_hierarchy_depth(running, 2 if rows else 1),
+                    declared if isinstance(declared, int) and declared > 0 else 1)
+        incomplete = not _timing_coverage(coverage, q_s, q_e, depth)
+        scope.update(required_period_depth=depth, periods_incomplete=incomplete)
+        conv = {"dasha_system": "Narayana Rasi Dasha (sign-based)"}
+        # Do not let a partial or non-overlapping timeline suppress running
+        # periods. Both sources contribute, each with its own pagination.
+        if rows and (hits or served):
+            value = {"overlapping_periods": _paged(hits, 8, page=page),
+                     "periods_incomplete": incomplete}
+            if served:
+                value["running_periods"] = _paged(served, 8, page=page)
+            sources = (["narayana.antardasha_timeline"] if hits else []) + (["narayana.running"] if served else [])
+            return _reply(canonical_factor="narayana", value=value, availability="available",
+                          evidence_path=sources, date_scope=scope, extra_conv=conv, needs_ascendant=True)
+        if served:
+            return _reply(canonical_factor="narayana", value=served, availability="available",
                           evidence_path="narayana.running", date_scope=scope,
-                          extra_conv={"dasha_system": "Narayana Rasi Dasha"}, needs_ascendant=True, note=note)
-        return _reply(canonical_factor="narayana", value=None, availability="missing_section", evidence_path="narayana", date_scope=scope)
+                          extra_conv=conv, needs_ascendant=True)
+        if rows or running:
+            return _reply(canonical_factor="narayana", value=None, availability="wrong_date_scope",
+                          evidence_path="narayana", date_scope=scope, needs_ascendant=True,
+                          note=f"No Narayana period in loaded evidence overlaps {q_s}..{q_e}.")
+        return _reply(canonical_factor="narayana", value=None, availability="missing_section",
+                      evidence_path="narayana", date_scope=scope)
 
     # --- TRANSIT (WITH CLASSICAL GOCHARA VEDHA CHECK FROM PHALA:L001630!) ---
     if kind == "transit":

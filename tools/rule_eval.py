@@ -567,7 +567,7 @@ def evaluate_predicate(pred: dict[str, Any], evidence: dict[str, Any], resolve) 
         active_lords: set[str] = set()
         matched_paths: list[str] = []
         checked_paths: list[str] = []
-        incomplete = False
+        incomplete = bool((res.get("date_scope") or {}).get("periods_incomplete"))
 
         def _absorb(rows, section: str) -> None:
             nonlocal incomplete
@@ -634,9 +634,14 @@ def evaluate_predicate(pred: dict[str, Any], evidence: dict[str, Any], resolve) 
                 incomplete |= bool(cur.get("fine_periods_incomplete") or cur.get("periods_incomplete"))
                 _absorb(chart_query.paged_rows(cur.get(interval_key)), "coarse")
                 _absorb(chart_query.paged_rows(cur.get("pratyantardashas")), "fine")
+                _absorb(chart_query.paged_rows(cur.get("running_periods")), "running")
+                sections = (cur.get(interval_key), cur.get("pratyantardashas"), cur.get("running_periods"))
+                if any(isinstance(section, dict) and not section.get("complete")
+                       and not section.get("next_cursor") for section in sections):
+                    incomplete = True
                 cursors = [
                     int(section["next_cursor"])
-                    for section in (cur.get(interval_key), cur.get("pratyantardashas"))
+                    for section in sections
                     if (isinstance(section, dict) and not section.get("complete")
                         and section.get("next_cursor"))
                 ]
