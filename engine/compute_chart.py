@@ -58,6 +58,7 @@ from engine.compat_adapters import (  # noqa: E402
     vimshottari_adapter_mode as _vimshottari_adapter_mode,
     vimshottari_children_compat as _vimshottari_children_compat,
     vimshottari_major_periods_compat as _vimshottari_major_periods_compat,
+    vimshottari_running_from_periods as _vimshottari_running_from_periods,
     vimshottari_variant_periods_compat as _vimshottari_variant_periods_compat,
     yogini_periods_compat as _yogini_periods_compat,
     yogini_proportional_periods as _yogini_proportional_periods,
@@ -3643,8 +3644,10 @@ def _vimsottari_name(seq_index):
 
 def _date_str(y, m, d, frac_hour):
     try:
-        hh = int(frac_hour); mm = int((frac_hour - hh) * 60)
-        return f"{y:04d}-{int(m):02d}-{int(d):02d} {hh:02d}:{mm:02d}"
+        midnight = dt.datetime(int(y), int(m), int(d))
+        # Round only floating-point noise, then floor to the documented minute.
+        minutes = math.floor(float(frac_hour) * 60 + 1e-7)
+        return (midnight + dt.timedelta(minutes=minutes)).strftime("%Y-%m-%d %H:%M")
     except Exception:
         return str([y, m, d, frac_hour])
 
@@ -3785,6 +3788,7 @@ def build_dhasa(env, h, jd, place, planet_positions, jd_now=None,
         vims_kw["dhasa_duration_type"] = dasha_duration_type
     drik, utils = env["drik"], env["utils"]
     summary = []
+    major_periods, periods = [], []
     variant = vims_kw.get("use_tribhagi_variation") or vims_kw.get("use_rasi_bhukthi_variation")
     try:
         year_days = drik.dhasa_year_duration(jd=jd, place=place, dhasa_duration_type=dasha_duration_type)
@@ -3794,9 +3798,10 @@ def build_dhasa(env, h, jd, place, planet_positions, jd_now=None,
             periods = _vimshottari_variant_periods_compat(
                 vimsottari, drik, utils, jd, place, vims_kw, year_days, h=h)
         else:
+            major_periods = list(vimsottari_major_periods(vimsottari, drik, utils, jd, place, vims_kw, h=h))
             periods = [
                 child
-                for lords, start, end in vimsottari_major_periods(vimsottari, drik, utils, jd, place, vims_kw, h=h)
+                for lords, start, end in major_periods
                 for child in _vimshottari_children_compat(
                     vimsottari, utils, lords, start, end, jd=jd, place=place,
                     dhasa_duration_type=dasha_duration_type)
@@ -3975,82 +3980,47 @@ def build_dhasa(env, h, jd, place, planet_positions, jd_now=None,
             if jd_now:
                 _cur_p = None
                 for _i, _row in enumerate(_rows):
-                    if _row["start_jd"] <= jd_now <= _row["end_jd"]:
+                    if _row["start_jd"] <= jd_now < _row["end_jd"]:
                         _cur_p = _i
                         break
-                if _cur_p is None:
-                    _cur_p = max(
-                        (i for i, r in enumerate(_rows) if r["start_jd"] <= jd_now),
-                        default=None)
+                out["yogini_proportional"]["current_status"] = "available" if _cur_p is not None else "outside_computed_calendar"
                 if _cur_p is not None:
                     out["yogini_proportional"]["current_index"] = _cur_p
                     out["yogini_proportional"]["current"] = out["yogini_proportional"]["timeline"][_cur_p]
     except Exception as e:
         out["yogini_proportional"] = {"__error__": str(e)}
 
-    if jd_now:
+    if jd_now is not None:
+        depth = int(running_depth if running_depth is not None else 3)
+        out["running_depth"] = depth
+        out["running_reference_jd"] = jd_now
+        out["running_reference"] = _tuple_iso(utils.jd_to_gregorian(jd_now))
         try:
-            _run_kw = {}
-            if running_depth is not None:
-                _run_kw["dhasa_level_index"] = int(running_depth)   
-            if dasha_duration_type is not None:
-                _run_kw["dhasa_duration_type"] = dasha_duration_type
             if variant:
                 raise ValueError("Running hierarchy is unavailable for this Vimshottari variant.")
-            raw_r = vimsottari.get_running_dhasa_for_given_date(jd_now, jd, place, **(vims_kw | _run_kw))
-            levels = []
-            for item in raw_r:
-                if isinstance(item, (list, tuple)) and item:
-                    chain = item[0]
-                    start = item[1] if len(item) > 1 else None
-                    end = item[2] if len(item) > 2 else None
-                    levels.append({
-                        "level": len(chain),
-                        "lords": [_vimsottari_name(c) for c in chain],
-                        "start": _date_str(*start) if start else None,
-                        "end": _date_str(*end) if end else None,
-                    })
-            out["running_vimsottari"] = levels
-            out["running_depth"] = max([0] + [l.get("level", 0) for l in levels])
-        except Exception as e:
-            # Boundary-date failures are expected, not engine defects: the running
-            # hierarchy needs the seed MD's children (unavailable when the reference
-            # date precedes the first period start of a 2200-era chart, or the
-            # children generator refuses the 1789-era ephemeris span). Fall back to
-            # the MD-level row containing jd_now from the already-computed decoded
-            # timeline so the agent still gets the top-level running period.
-            _fb = None
-            try:
-                _tl = out.get("vimsottari_timeline")
-                if isinstance(_tl, list):
-                    for _row in _tl:
-                        _sjd = _period_tuple_to_jd(_row.get("start"), utils) if isinstance(_row, dict) else None
-                        if _sjd is None and isinstance(_row, dict):
-                            try:
-                                y, m, d = str(_row.get("start"))[:10].split("-")
-                                _sjd = utils.julian_day_number((int(y), int(m), int(d)), (0, 0, 0))
-                            except Exception:
-                                _sjd = None
-                        if _sjd is not None and _sjd <= jd_now:
-                            _fb = _row
-                        elif _sjd is not None:
-                            break
-            except Exception:
-                _fb = None
-            if _fb is not None:
-                out["running_vimsottari"] = {
-                    "level": 1,
-                    "lords": [p for p in (_fb.get("mahadasha"), _fb.get("antardasha")) if p],
-                    "start": _fb.get("start"),
-                    "end": _fb.get("end"),
-                    "__degraded__": (
-                        "full running hierarchy unavailable (%s); showing the "
-                        "antardasha-level row from dasha.vimsottari_timeline that "
-                        "contains the reference date" % str(e)[:120]),
-                }
-                out["running_depth"] = 1
-            else:
-                out["running_vimsottari"] = {"__error__": str(e)}
+            if not major_periods or not isinstance(out.get("vimsottari_timeline"), list):
+                raise ValueError("Canonical Vimshottari timeline is unavailable.")
+            def children(parent):
+                lords, start, end = parent
+                return _vimshottari_children_compat(vimsottari, utils, lords, start, end,
+                                                      jd=jd, place=place,
+                                                      dhasa_duration_type=dasha_duration_type)
+            active, reason = _vimshottari_running_from_periods(
+                major_periods, periods, children, utils, jd_now, depth)
+            out["running_vimsottari"] = [
+                {"level": len(chain), "lords": [_vimsottari_name(p) for p in chain],
+                 "start": _tuple_iso(start), "end": _tuple_iso(end),
+                 "start_jd": _period_tuple_to_jd(start, utils), "end_jd": _period_tuple_to_jd(end, utils)}
+                for chain, start, end in active
+            ]
+            out["running_available_depth"] = len(active)
+            out["running_status"] = {"status": "complete" if reason is None else "partial" if active else "unavailable",
+                                     "reason": reason}
+        except Exception as exc:
+            out["running_vimsottari"] = []
+            out["running_available_depth"] = 0
+            out["running_status"] = {"status": "unavailable", "reason": str(exc)}
+
     return out
 
 
@@ -12514,6 +12484,8 @@ def main():
                          "(ascendant_is_middle_of_house=False)")
     ap.add_argument("--bhava-starts-with-ascendant", action="store_true",
                     help="pass bhava_starts_with_ascendant=True to bhava_chart_houses")
+    ap.add_argument("--allow-unverified-runtime", action="store_true",
+                    help="Diagnostic computation only; results are explicitly non-authoritative")
     ap.add_argument("--stock", action="store_true",
                     help="install NO wrapper compatibility patches (pure upstream behavior; "
                          "paths broken upstream surface as guarded __error__ fields) — "
@@ -12618,12 +12590,14 @@ def main():
 
     _reset_dasha_cache()
 
+    _installed_info = _inspect_engine_installation()
+    if not _installed_info["runtime_verified"] and not args.allow_unverified_runtime:
+        print("Unverified computation runtime: " + "; ".join(_installed_info["runtime_failures"])
+              + ". Run setup.py --repair --compute-only.", file=sys.stderr)
+        return 2
     env = _imports()
     drik = env["drik"]; utils = env["utils"]
     Horoscope = env["Horoscope"]; charts = env["charts"]
-
-
-    _installed_info = _inspect_engine_installation()
     _installed_version = _pyjhora_version(env)
     _dyd_arg = args.dasha_year_duration
     if _dyd_arg is None:
@@ -12689,7 +12663,11 @@ def main():
                 "distribution_version": _installed_info.get("distribution_version") or _installed_version,
                 "swiss_ephemeris_version": _installed_info.get("swiss_ephemeris_version"),
                 "calculation_version": _WRAPPER_CALC_VERSION,
-                "source_revision": _installed_info.get("source_commit_installed") or _PINNED_PYJHORA_COMMIT,
+                "source_revision": _installed_info.get("source_commit_installed"),
+                "runtime_verified": _installed_info["runtime_verified"],
+                "runtime_failures": _installed_info["runtime_failures"],
+                "installation_attestation": _installed_info["installation_attestation"],
+                "diagnostic_only": not _installed_info["runtime_verified"],
                 "source_revision_expected": _PINNED_PYJHORA_COMMIT,
                 "source_revision_matches_pin": _installed_info.get("revision_matches_baseline", False),
                 "method": "Drik sidereal",

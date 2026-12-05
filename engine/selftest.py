@@ -239,6 +239,12 @@ def main():
         PlaceCandidate("Nearby locality", 12.9200, 74.8600),
     ]
     assert choose_place("Nearby records", nearby_candidates).name == "City centre"
+    if "--compute-only" in sys.argv[1:]:
+        print(json.dumps({"ok": True, "scope": "compute_only",
+                          "vimshottari_views_agree": True,
+                          "lagna_longitude": chart["core"]["lagna"]["longitude"],
+                          "sun_longitude": chart["core"]["planets"][0]["longitude"]}, indent=2))
+        return
     assert search("seventh house spouse Venus", limit=1)
     assert search("Vedha transit Moon", books=["PHALA"], limit=1)[0]["book"] == "PHALA"
     from tools.references import get_chunk

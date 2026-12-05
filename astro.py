@@ -202,9 +202,15 @@ def load_access_snapshot(chart_id: str, query_id: str | None, dated: bool):
         else:
             source, doc, kind = evidence_path, evidence, "evidence"
         integrity = "digest_verified"
+    # A valid content hash proves immutability, not numerical provenance.
+    canonical = doc if kind == "chart" else load_canonical(profile)
+    runtime_verified = (canonical.get("__meta__") or {}).get("runtime_verified") is True
+    if kind == "context":
+        runtime_verified = runtime_verified and (doc.get("__meta__") or {}).get("runtime_verified") is True
     identity = {"artifact_kind": kind, "chart_id": chart_id, "query_id": query_id,
                 "chart_generation": profile.get("generation"), "sha256": sha(doc, 64),
-                "integrity_status": integrity, "authoritative": integrity == "digest_verified",
+                "integrity_status": integrity, "runtime_verified": runtime_verified,
+                "authoritative": integrity == "digest_verified" and runtime_verified,
                 "source": str(source.relative_to(directory))}
     return doc, identity
 
@@ -299,6 +305,8 @@ def engine_birth_args(profile: dict[str, Any]) -> list[str]:
 def clean_chart_metadata(raw: dict[str, Any], profile: dict[str, Any], reference_date: str) -> dict[str, Any]:
     """Retain full live computation provenance, conventions, digests, and patch ledger."""
     old = raw.get("__meta__", {})
+    if old.get("runtime_verified") is not True:
+        raise ValueError("Unverified computation runtime cannot be published as a canonical chart or context.")
     birth = profile["birth"]
     patches = old.get("compatibility_patches")
     if not isinstance(patches, dict):
@@ -324,7 +332,11 @@ def clean_chart_metadata(raw: dict[str, Any], profile: dict[str, Any], reference
         "swiss_ephemeris_version": old.get("swiss_ephemeris_version"),
         "calculation_version": CALCULATION_VERSION,
         "pyjhora_commit": PYJHORA_COMMIT,
-        "pyjhora_commit_installed": old.get("source_revision") or PYJHORA_COMMIT,
+        "pyjhora_commit_installed": old.get("source_revision"),
+        "runtime_verified": old.get("runtime_verified") is True,
+        "runtime_failures": old.get("runtime_failures", []),
+        "installation_attestation": old.get("installation_attestation"),
+        "diagnostic_only": old.get("runtime_verified") is not True,
         "pyjhora_commit_verified": bool(old.get("source_revision_matches_pin", old.get("pyjhora_commit_verified", False))),
         "method": "Drik sidereal",
         "ayanamsa": profile["settings"]["ayanamsa"],
@@ -639,7 +651,8 @@ def create_chart(args: argparse.Namespace) -> int:
             for name in ("chart.json", "chart_index.json", "summary.json", "MEMORY.md"):
                 if not (destination / name).is_file():
                     raise ValueError(f"Cached chart is missing {name}. Recreate with --force.")
-            load_canonical(previous)
+            if (load_canonical(previous).get("__meta__") or {}).get("runtime_verified") is not True:
+                raise ValueError("Cached chart has unverified computational provenance. Recreate with --force.")
             atomic_text(WORKSPACE / "active_chart", chart_id + "\n")
             update_global_memory()
             print(f"Using cached chart {chart_id}; no natal recomputation was needed.")
@@ -689,7 +702,7 @@ def create_chart(args: argparse.Namespace) -> int:
         raw_path.unlink(missing_ok=True)
         profile["engine"] = {
             "name": "PyJHora", "version": raw["__meta__"]["engine_version"],
-            "commit": PYJHORA_COMMIT, "computed_at": utc_now(),
+            "commit": raw["__meta__"]["pyjhora_commit_installed"], "computed_at": utc_now(),
         }
         profile["section_count"] = sum(not key.startswith("__") for key in raw)
         profile["computation_error_count"] = len(raw.get("__errors__", []))
@@ -2514,53 +2527,39 @@ def list_charts() -> int:
 
 
 def status() -> int:
-    import importlib.metadata
-    import importlib.util
-    engine_found = importlib.util.find_spec("jhora") is not None
-    version = None
-    if engine_found:
-        try:
-            version = importlib.metadata.version("PyJHora")
-        except importlib.metadata.PackageNotFoundError:
-            version = "unknown"
-    ephemeris = {}
-    ephemeris_sha_ok = {}
-    spec = importlib.util.find_spec("jhora")
-    if spec and spec.origin:
-        folder = Path(spec.origin).parent / "data" / "ephe"
-        for name, size in EPHEMERIS_FILES.items():
-            path = folder / name
-            size_ok = path.is_file() and path.stat().st_size == size
-            expected_sha = EPHEMERIS_SHA256.get(name)
-            digest_ok = bool(
-                size_ok and (not expected_sha or hashlib.sha256(path.read_bytes()).hexdigest() == expected_sha)
-            )
-            ephemeris[name] = bool(size_ok and digest_ok)
-            ephemeris_sha_ok[name] = digest_ok
-    marker = Path(sys.prefix) / "pyjhora_commit"
-    revision_ok = marker.is_file() and marker.read_text(encoding="utf-8").strip() == PYJHORA_COMMIT
+    from engine.derived_facts import inspect_engine_installation
+    info = inspect_engine_installation()
+    sources = []
+    index_ok = False
+    reference_error = None
     try:
-        swiss_version = importlib.metadata.version("pyswisseph")
-    except importlib.metadata.PackageNotFoundError:
-        swiss_version = None
-    sources = reference_search.source_manifest()
-    index_ok = bool(reference_search.current_index_count(reference_search.DEFAULT_DB, sources))
+        sources = reference_search.source_manifest()
+        index_ok = bool(reference_search.current_index_count(reference_search.DEFAULT_DB, sources))
+        if not set(reference_search.APPROVED_BOOKS) <= {source["code"] for source in sources}:
+            index_ok = False
+    except (OSError, ValueError, RuntimeError) as exc:
+        reference_error = str(exc)
     result = {
-        "ok": bool(version == PYJHORA_VERSION and revision_ok and swiss_version == SWISSEPH_PACKAGE
-                   and ephemeris and all(ephemeris.values()) and index_ok
-                   and set(reference_search.APPROVED_BOOKS) <= {source["code"] for source in sources}),
+        "ok": bool(info["runtime_verified"] and index_ok),
+        "compute_ready": info["runtime_verified"],
+        "reference_index_ready": index_ok,
+        "reference_error": reference_error,
         "python": sys.version.split()[0],
-        "pyjhora": version,
-        "swiss_ephemeris_binding": swiss_version,
-        "pyjhora_revision_verified": revision_ok,
+        "pyjhora": info["distribution_version"],
+        "pyjhora_runtime": info["runtime_version"],
+        "swiss_ephemeris_binding": info["swiss_ephemeris_version"],
+        "pyjhora_revision_verified": info["revision_matches_baseline"],
         "pyjhora_commit_expected": PYJHORA_COMMIT,
+        "pyjhora_commit_installed": info["source_commit_installed"],
+        "installation_attestation": info["installation_attestation"],
+        "runtime_failures": info["runtime_failures"],
         "calculation_version": CALCULATION_VERSION,
         "schema_version": SCHEMA_VERSION,
-        "ephemeris": ephemeris,
-        "ephemeris_sha256_verified": ephemeris_sha_ok,
+        "ephemeris": info["ephemeris_ok"],
+        "ephemeris_sha256_verified": info["ephemeris_ok"],
+        "ephemeris_digests": info["ephemeris_digests"],
         "reference_books": len(sources),
-        "reference_index": str(reference_search.DEFAULT_DB.relative_to(ROOT)) if reference_search.DEFAULT_DB.is_relative_to(ROOT) else str(reference_search.DEFAULT_DB),
-        "reference_index_ready": index_ok,
+        "reference_index": str(reference_search.DEFAULT_DB),
         "workspace": str(WORKSPACE),
         "active_chart": active_chart_id(),
         "cached_charts": len(list(CHARTS.glob("*/profile.json"))) if CHARTS.exists() else 0,

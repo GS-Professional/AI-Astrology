@@ -36,5 +36,5 @@ DEFAULT_COMBUSTION_RULE = "bphs_ch7_v28_30"
 DEFAULT_TITHI_END_METHOD = "drik_inverse_lagrange_phase_boundary"
 
 # Bumped when wrapper calculation output or authoritative conventions change.
-CALCULATION_VERSION = 4
-LEGACY_CALCULATION_VERSIONS = (3,)
+CALCULATION_VERSION = 5
+LEGACY_CALCULATION_VERSIONS = (3, 4)

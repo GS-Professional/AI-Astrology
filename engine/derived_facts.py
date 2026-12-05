@@ -292,8 +292,14 @@ def inspect_engine_installation() -> dict[str, Any]:
     except importlib.metadata.PackageNotFoundError:
         swiss_version = None
 
-    marker = Path(sys.prefix) / "pyjhora_commit"
-    installed_commit = marker.read_text(encoding="utf-8").strip() if marker.is_file() else None
+    from engine.installation_integrity import verify_manifest, runtime_failures
+    try:
+        import swisseph as swe
+        swiss_module = swe.__file__
+    except Exception:
+        swiss_module = None
+    attestation = verify_manifest(sys.prefix, jhora_origin, swiss_module, PYJHORA_COMMIT)
+    installed_commit = attestation.get("commit")
 
     ephemeris_ok: dict[str, bool] = {}
     ephemeris_digests: dict[str, dict[str, Any]] = {}
@@ -321,10 +327,11 @@ def inspect_engine_installation() -> dict[str, Any]:
             ephemeris_ok[name] = False
             ephemeris_digests[name] = {"bytes": None, "sha256": None, "verified": False}
 
-    return {
+    result = {
         "source_commit_installed": installed_commit,
         "source_commit_expected": PYJHORA_COMMIT,
-        "revision_matches_baseline": installed_commit == PYJHORA_COMMIT,
+        "revision_matches_baseline": attestation["verified"],
+        "installation_attestation": attestation,
         "distribution_version": dist_version,
         "distribution_version_expected": PYJHORA_VERSION,
         "runtime_version": runtime_version,
@@ -335,6 +342,9 @@ def inspect_engine_installation() -> dict[str, Any]:
         "ephemeris_ok": ephemeris_ok,
         "ephemeris_digests": ephemeris_digests,
     }
+    result["runtime_failures"] = runtime_failures(result)
+    result["runtime_verified"] = not result["runtime_failures"]
+    return result
 
 
 def resolve_effective_dasha_year(const_mod: Any, drik_mod: Any, jd: float, place: Any,

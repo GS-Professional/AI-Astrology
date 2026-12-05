@@ -39,6 +39,9 @@ def install_swiss_binding():
 def install_engine():
     if not shutil.which("git"):
         raise RuntimeError("Git is required to fetch the pinned PyJHora source.")
+    from engine.installation_integrity import MANIFEST_NAME, write_manifest
+    (VENV / MANIFEST_NAME).unlink(missing_ok=True)
+    (VENV / "pyjhora_commit").unlink(missing_ok=True)
     with tempfile.TemporaryDirectory(prefix="jyotish-engine-") as temp:
         source = Path(temp)
         run("git", "init", "-q", cwd=source)
@@ -66,37 +69,46 @@ def install_engine():
             if expected_sha and hashlib.sha256(asset.read_bytes()).hexdigest() != expected_sha:
                 raise RuntimeError(f"Unexpected ephemeris asset SHA-256 digest: {filename}")
             shutil.copyfile(asset, ephemeris / filename)
-        (VENV / "pyjhora_commit").write_text(PYJHORA_COMMIT + "\n", encoding="utf-8")
+        swiss_module = Path(run(PYTHON, "-c", "import swisseph; print(swisseph.__file__)", capture=True).splitlines()[-1])
+        write_manifest(VENV, source / "src" / "jhora", folder, swiss_module, PYJHORA_COMMIT)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repair", action="store_true", help="Reinstall the engine and rerun checks")
+    parser.add_argument("--compute-only", action="store_true", help="Install and test computation without the private reference corpus")
     args = parser.parse_args()
     if not (3, 11) <= sys.version_info[:2] <= (3, 13):
         raise RuntimeError("Use Python 3.11–3.13 with venv and pip available.")
     if not PYTHON.is_file():
         venv.EnvBuilder(with_pip=True).create(VENV)
+    import json
     if not args.repair:
         status = subprocess.run([PYTHON, ROOT / "astro.py", "status"], capture_output=True, text=True)
-        if status.returncode == 1:
-            import json
+        try:
             info = json.loads(status.stdout)
-            if (info.get("pyjhora_revision_verified") and info.get("swiss_ephemeris_binding") == SWISSEPH_PACKAGE
-                    and info.get("ephemeris") and all(info["ephemeris"].values())):
+        except (ValueError, TypeError):
+            info = {}
+        if info.get("compute_ready"):
+            if args.compute_only:
+                run(PYTHON, ROOT / "engine" / "selftest.py", "--compute-only")
+                return
+            if not info.get("reference_index_ready"):
                 run(PYTHON, ROOT / "astro.py", "refs", "index")
-                status = subprocess.run([PYTHON, ROOT / "astro.py", "status"], capture_output=True, text=True)
-        if status.returncode == 0:
             run(PYTHON, ROOT / "engine" / "selftest.py")
+            run(PYTHON, ROOT / "astro.py", "status")
             return
     run(PYTHON, "-m", "pip", "install", "--only-binary=:all:", "setuptools==80.9.0", "wheel==0.45.1")
     run(PYTHON, "-m", "pip", "install", "--only-binary=:all:", "-r", ROOT / "requirements.txt")
     install_swiss_binding()
     install_engine()
     run(PYTHON, "-m", "pip", "check")
-    run(PYTHON, ROOT / "astro.py", "refs", "index")
-    run(PYTHON, ROOT / "engine" / "selftest.py")
-    run(PYTHON, ROOT / "astro.py", "status")
+    if args.compute_only:
+        run(PYTHON, ROOT / "engine" / "selftest.py", "--compute-only")
+    else:
+        run(PYTHON, ROOT / "astro.py", "refs", "index")
+        run(PYTHON, ROOT / "engine" / "selftest.py")
+        run(PYTHON, ROOT / "astro.py", "status")
 
 
 if __name__ == "__main__":

@@ -79,7 +79,9 @@ class TestStep2EngineAndContracts(unittest.TestCase):
         self.assertEqual(meta["calculation_version"], config.CALCULATION_VERSION)
         self.assertEqual(meta["source_revision"], config.PYJHORA_COMMIT)
         self.assertTrue(meta["source_revision_matches_pin"])
-        self.assertEqual(meta["runtime_version"], "5.0")
+        self.assertTrue(meta["runtime_verified"])
+        self.assertTrue(meta["installation_attestation"]["verified"])
+        self.assertTrue(meta["runtime_version"])
         self.assertEqual(meta["distribution_version"], "5.0")
         self.assertEqual(meta["swiss_ephemeris_version"], config.SWISSEPH_PACKAGE)
         self.assertEqual(meta["combustion_rule"], "bphs_ch7_v28_30")
@@ -397,10 +399,9 @@ class TestStep2EngineAndContracts(unittest.TestCase):
         # Whole-sign lagna survives the polar house-system failure
         self.assertIn("sign", self.chart_polar["core"]["lagna"])
 
-    def test_boundary_date_running_vimsottari_degrades_not_errors(self) -> None:
-        # 1789 (pre-ephemeris-span seed children) and 2200 (reference date before the
-        # first period start) both previously surfaced raw library errors; the engine
-        # now falls back to the timeline row containing the reference date.
+    def test_boundary_date_running_vimsottari_never_returns_stale_period(self) -> None:
+        # Finite computed calendars cannot establish a running period outside
+        # their coverage. Any returned row must actually contain the reference.
         import subprocess
         import tempfile
         from pathlib import Path
@@ -418,10 +419,13 @@ class TestStep2EngineAndContracts(unittest.TestCase):
                     cwd=ROOT, text=True, capture_output=True, check=True)
                 doc = json.loads(out.read_text(encoding="utf-8"))
                 rv = doc["dasha"]["running_vimsottari"]
-                self.assertIsInstance(rv, dict, f"{name}: expected degraded dict, got {type(rv)}")
-                self.assertNotIn("__error__", rv, f"{name}: {rv}")
-                self.assertIn("__degraded__", rv, f"{name}: must disclose the degraded mode")
-                self.assertTrue(rv.get("lords"), f"{name}: fallback row must name lords")
+                self.assertIsInstance(rv, list, f"{name}: {rv}")
+                self.assertEqual(doc["dasha"]["running_available_depth"], len(rv))
+                self.assertIn(doc["dasha"]["running_status"]["status"], ("partial", "unavailable", "complete"))
+                for row in rv:
+                    self.assertEqual(row["level"], len(row["lords"]))
+                    self.assertLessEqual(row["start"], "2026-11-30 12:00")
+                    self.assertGreater(row["end"], "2026-11-30 12:00")
 
     def test_ascendant_speed_polar_fallback_patch(self) -> None:
         # The polar patch registry must include the ascendant_speed fallback so

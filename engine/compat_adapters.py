@@ -375,6 +375,52 @@ def vimshottari_children_compat(
     return out
 
 
+def select_active_period(rows, jd, utils_mod):
+    """Select one half-open period; missing coverage and overlapping periods are distinct."""
+    matches = []
+    for row in rows:
+        start = _period_tuple_to_jd(row[1], utils_mod)
+        end = _period_tuple_to_jd(row[2], utils_mod)
+        if start is None or end is None or not start < end:
+            raise ValueError("Invalid Vimshottari period bounds.")
+        if start <= jd < end:
+            matches.append(row)
+    if len(matches) > 1:
+        raise ValueError("Overlapping Vimshottari periods at requested instant.")
+    return matches[0] if matches else None
+
+
+def vimshottari_running_from_periods(majors, antars, children, utils_mod, reference_jd, depth):
+    """Walk the same normalized major/antar rows used in the public calendar.
+
+    Keep only complete ancestors of the reference instant. Do not extrapolate
+    outside the finite computed timeline or promote an antar row to level one.
+    """
+    if not isinstance(depth, int) or isinstance(depth, bool) or not 1 <= depth <= 6:
+        raise ValueError("Running Vimshottari depth must be 1..6.")
+    active = select_active_period(majors, reference_jd, utils_mod)
+    if active is None:
+        return [], "Reference instant is outside the computed mahadasha timeline."
+    result = [active]
+    while len(result) < depth:
+        parent = result[-1]
+        try:
+            available = [r for r in antars if list(r[0][:-1]) == list(parent[0])] if len(result) == 1 else children(parent)
+            row = select_active_period(available, reference_jd, utils_mod)
+            if row is None:
+                return result, f"No level {len(result)+1} period covers the reference instant."
+            if list(row[0][:-1]) != list(parent[0]) or len(row[0]) != len(parent[0]) + 1:
+                raise ValueError("Child period hierarchy does not match its parent.")
+            pstart, pend = (_period_tuple_to_jd(v, utils_mod) for v in parent[1:])
+            start, end = (_period_tuple_to_jd(v, utils_mod) for v in row[1:])
+            if start < pstart - 1e-8 or end > pend + 1e-8:
+                raise ValueError("Child period extends outside its parent.")
+        except Exception as exc:
+            return result, str(exc)
+        result.append(row)
+    return result, None
+
+
 def vimshottari_variant_periods_compat(
     vimsottari_mod: Any, drik_mod: Any, utils_mod: Any,
     jd: float, place: Any, vims_kw: dict[str, Any], year_days: float, h: Any = None,
@@ -464,9 +510,9 @@ def yogini_proportional_periods(
     years = {int(k): float(v) for k, v in adhipathi.items()}
     # Fixed 1..8-years order: Mangala, Pingala, Dhanya, Bhramari, Bhadrika, Ulka,
     # Siddha, Sankata (== the adhipathi table's key order in every PyJHora build).
-    order = list(years.keys())
+    order = sorted(years, key=years.get)
     cycle_total = sum(years.values())
-    if len(order) != 8 or abs(cycle_total - 36.0) > 1e-9:
+    if len(order) != 8 or sorted(years.values()) != list(range(1, 9)) or abs(cycle_total - 36.0) > 1e-9:
         raise RuntimeError(f"Unexpected yogini adhipathi table: {adhipathi!r}")
 
     def _rotate_to(lord: int) -> list[int]:
@@ -475,12 +521,34 @@ def yogini_proportional_periods(
         i = order.index(lord)
         return order[i:] + order[:i]
 
+    params = inspect.signature(seed_fn).parameters
     kw = {"jd": jd, "place": place}
     if dhasa_duration_type is not None:
-        kw["dhasa_duration_type"] = dhasa_duration_type
+        for name in ("dhasa_duration_type", "dasha_duration_type", "dhasa_year_duration_type"):
+            if name in params:
+                kw[name] = dhasa_duration_type
+    # Some builds require an explicit nakshatra seed or starting-planet
+    # argument. Prefer the library's own public API default when available;
+    # never invent a seed convention for an unrecognized required parameter.
+    for name, param in params.items():
+        if name in kw or param.default is not inspect.Parameter.empty or param.kind in (
+                inspect.Parameter.VAR_POSITIONAL, inspect.Parameter.VAR_KEYWORD):
+            continue
+        for public_name in ("get_dhasa_bhukthi", "get_dhasa_antardhasa"):
+            public = getattr(yogini_mod, public_name, None)
+            if public is None:
+                continue
+            candidate = inspect.signature(public).parameters.get(name)
+            if candidate is not None and candidate.default is not inspect.Parameter.empty:
+                kw[name] = candidate.default
+                break
+        else:
+            raise RuntimeError(f"Unsupported required Yogini seed parameter {name!r}; signature {inspect.signature(seed_fn)}")
     filtered = _filtered_kwargs(seed_fn, kw)
     with _quiet():
         seed_lord, seed_jd, _seed_years = seed_fn(**filtered)
+    if seed_lord not in years or not isinstance(seed_jd, (int, float)) or seed_jd > jd:
+        raise RuntimeError("Yogini seed is invalid or begins after birth.")
 
     def _end_jd(start_jd: float, total_years: float) -> float:
         return drik_mod._get_dhasa_end_jd(start_jd=start_jd, place=place, total_dasa_years=total_years)
@@ -489,6 +557,8 @@ def yogini_proportional_periods(
         bounds, cur = [], start_jd
         for dur in durations:
             end = _end_jd(cur, dur)
+            if not end > cur:
+                raise RuntimeError("Non-increasing Yogini period boundary.")
             bounds.append((cur, end))
             cur = end
         return bounds
@@ -522,11 +592,11 @@ def yogini_proportional_periods(
 
     birth_index = None
     for i, row in enumerate(ad_rows):
-        if row["start_jd"] <= jd <= row["end_jd"]:
+        if row["start_jd"] <= jd < row["end_jd"]:
             birth_index = i
             break
-    if birth_index is None:  # birth precedes the seed (defensive; seed is in progress at birth)
-        birth_index = next((i for i, row in enumerate(ad_rows) if row["end_jd"] >= jd), 0)
+    if birth_index is None:
+        raise RuntimeError("Computed Yogini calendar does not cover the birth instant.")
 
     return {
         "method": "bphs_proportional_antardasha",

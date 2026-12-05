@@ -54,7 +54,9 @@ class TestPublicAccessContracts(unittest.TestCase):
         self.assertEqual(good.returncode, 0, good.stderr)
         identity = json.loads(good.stdout)["source_snapshot"]
         self.assertEqual(identity["sha256"], self.profile["chart_sha256"])
-        self.assertTrue(identity["authoritative"])
+        self.assertTrue(identity["integrity_status"], "digest_verified")
+        self.assertFalse(identity["authoritative"])  # fixture predates runtime attestation
+        self.assertFalse(identity["runtime_verified"])
         self.chart["dasha"]["vimsottari_timeline"][0]["mahadasha"] = "Ketu"
         astro.atomic_json(self.directory / "chart.json", self.chart)
         for command, factor in (("extract", "dasha"), ("chart-query", "vimshottari")):
