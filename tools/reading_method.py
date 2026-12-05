@@ -9,7 +9,7 @@ from datetime import date, datetime, time, timedelta
 from itertools import product
 from typing import Any
 
-from tools import chart_query, evidence_types, rule_eval, sensitivity, source_policy
+from tools import chart_query, evidence_types, rule_eval, sensitivity, source_policy, timing_contract
 from tools.references import get_chunk
 
 LAYERS = {
@@ -318,7 +318,7 @@ def _normalize_narayana_chain(row: dict[str, Any]) -> list[str] | None:
         signs = [str(s).split("(", 1)[0].strip() for s in raw if str(s).strip()]
         return signs or None
     parts = []
-    for k in ("mahadasha", "antardasha", "sign"):
+    for k in ("maha_sign", "antar_sign", "mahadasha", "antardasha", "sign"):
         v = row.get(k)
         if isinstance(v, str) and v.strip():
             s = v.split("(", 1)[0].strip()
@@ -339,37 +339,41 @@ def dated_support(
     """Return verified `('period', (system, chain))` or `('trigger', ('transit_search', spec))`."""
     allowed = allowed_period_systems or {"vimshottari"}
 
-    # 1. Vimshottari dasha support (fine_dasha calendar, vimsottari_timeline, running_vimsottari)
-    vims = re.fullmatch(
-        r"(fine_dasha\.calendar\[\d+\]|dasha\.vimsottari_timeline\[\d+\]|dasha\.running_vimsottari\[\d+\])\..+",
+    # Period evidence uses the same normalized interval/chain contract as
+    # the public query and predicates. A row or its exact leaf can be cited.
+    # A broad occurrence is NOT enough for a full-day reading claim.
+    period = re.fullmatch(
+        r"(fine_dasha\.(?:calendar|pratyantardasha|rows)\[\d+\]|dasha\.vimsottari_timeline\[\d+\]|"
+        r"dasha\.running_vimsottari(?:\[\d+\])?|narayana\.(?:running|antardasha_timeline)(?:\[\d+\])?)(?:\..+)?",
         path,
     )
-    if vims:
-        if "vimshottari" not in allowed or (rule_period_system and rule_period_system != "vimshottari"):
+    if period:
+        system = "narayana" if period[1].startswith("narayana.") else "vimshottari"
+        if system not in allowed or (rule_period_system and rule_period_system != system):
             return None
-        _, row = resolve(evidence, vims[1])
-        if row_covers(row, window):
-            chain = row.get("lords") or [x for x in (row.get("mahadasha"), row.get("antardasha")) if x]
-            if chain and all(isinstance(lord, str) and lord for lord in chain):
-                return "period", ("vimshottari", list(chain))
-        return None
-
-    # 2. Narayana sign-dasha support (ONLY when planned & rule-backed, D1 frame, Lagna established)
-    nara = re.fullmatch(
-        r"(narayana\.(?:running|mahadasha_timeline|antardasha_timeline)\[\d+\])\..+",
-        path,
-    )
-    if nara:
-        if "narayana" not in allowed or rule_period_system != "narayana":
+        if system == "narayana" and rule_period_system != "narayana":
             return None
-        sens = evidence.get("birth_sensitivity") or {}
-        if sens.get("ascendant_established") is False:
+        if not resolve(evidence, path)[0]:
             return None
-        _, row = resolve(evidence, nara[1])
-        if isinstance(row, dict) and row_covers(row, window):
-            chain = _normalize_narayana_chain(row)
-            if chain:
-                return "period", ("narayana", chain)
+        first, facts, complete = chart_query.query_period_facts(
+            evidence, system=system, start=window[0].isoformat(), end=window[1].isoformat())
+        if not complete:
+            return None
+        query = timing_contract.span(window[0].isoformat(), window[1].isoformat())
+        identity = "sign" if system == "narayana" else "lord"
+        for fact in facts:
+            if fact["row_path"] != period[1]:
+                continue
+            chain = fact["signs" if identity == "sign" else "lords"]
+            bounds = timing_contract.span(fact["start"], fact["end"], False)
+            if not bounds or not query or bounds[0] > query[0] or bounds[1] < query[1]:
+                continue
+            if not chain or len(chain) != fact["level"] or any(not isinstance(v, str) or not v for v in chain):
+                continue
+            report = timing_contract.assess(facts, window[0].isoformat(), window[1].isoformat(),
+                                            len(chain), chain=chain, identity=identity, quantifier="whole")
+            if report["status"] == "met":
+                return "period", (system, list(chain))
         return None
 
     # 3. Transit-search trigger support (with sub-day scan guard for fast Moon windows)

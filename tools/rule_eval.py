@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from tools import chart_query, evidence_types, source_policy
+from tools import chart_query, evidence_types, source_policy, timing_contract
 
 # Classical Parashari dignity tables (BPHS Ch. 3)
 EXALTATION_SIGN: dict[str, str] = {
@@ -558,111 +558,39 @@ def evaluate_predicate(pred: dict[str, Any], evidence: dict[str, Any], resolve) 
 
     if op == "dasha_lord_active":
         system = str(pred.get("system", "vimshottari")).lower()
-        wanted = {str(x) for x in pred["lords"]}
-        res = chart_query.query_chart(doc, factor=system, frame="D1", start=pred.get("start"), end=pred.get("end"), date=pred.get("date"))
-        if res["availability"] != "available" or not res["value"]:
+        if system not in ("vimshottari", "narayana"):
             return {"status": "unknown", "kind": "computed", "op": op,
-                    "detail": f"{system} period unavailable ({res['availability']}).", "paths": []}
-        val = res["value"]
-        active_lords: set[str] = set()
-        matched_paths: list[str] = []
-        checked_paths: list[str] = []
-        incomplete = bool((res.get("date_scope") or {}).get("periods_incomplete"))
-
-        def _absorb(rows, section: str) -> None:
-            nonlocal incomplete
-            for row in rows:
-                if not isinstance(row, dict):
-                    incomplete = True
-                    continue
-                names = []
-                if system == "narayana":
-                    if section == "running":
-                        signs, lords = row.get("sign_chain"), row.get("lord_chain")
-                        if (not isinstance(signs, list) or not isinstance(lords, list)
-                                or not signs or len(signs) != len(lords)
-                                or (isinstance(row.get("level"), int) and len(signs) != row["level"])):
-                            incomplete = True
-                        if isinstance(lords, list):
-                            names.extend(lords)
-                        if isinstance(signs, list) and any(not isinstance(s, str) or not s for s in signs):
-                            incomplete = True
-                    else:
-                        names = [row.get("maha_lord"), row.get("antar_lord")]
-                        if not row.get("maha_sign") or not row.get("antar_sign"):
-                            incomplete = True
-                elif section == "coarse":
-                    names = [row.get("mahadasha"), row.get("antardasha")]
-                else:
-                    chain = row.get("chain") if section == "fine" else row.get("lords")
-                    if isinstance(chain, (list, tuple)):
-                        names = list(chain)
-                        if section == "fine" and isinstance(row.get("level"), int) and len(names) != row["level"]:
-                            incomplete = True
-                    elif isinstance(chain, str) and section == "running":
-                        names = [chain]
-                    else:
-                        incomplete = True
-                if not names or any(not isinstance(n, str) or not n.strip() for n in names):
-                    incomplete = True
-                valid = {n.strip() for n in names if isinstance(n, str) and n.strip()}
-                active_lords.update(valid)
-                path = row.get("evidence_path")
-                if isinstance(path, str):
-                    if path not in checked_paths:
-                        checked_paths.append(path)
-                    if wanted & valid and path not in matched_paths:
-                        matched_paths.append(path)
-
-        interval_key = ("overlapping_antardashas" if system == "vimshottari"
-                        else "overlapping_periods")
-        if isinstance(val, list):
-            _absorb(val, "running")
-        else:
-            page = 1
-            while True:
-                if page == 1:
-                    cur = val
-                else:
-                    result = chart_query.query_chart(doc, factor=system, frame="D1",
-                                                     start=pred.get("start"), end=pred.get("end"),
-                                                     date=pred.get("date"), page=page)
-                    if result["availability"] != "available" or not isinstance(result["value"], dict):
-                        incomplete = True
-                        break
-                    cur = result["value"]
-                incomplete |= bool(cur.get("fine_periods_incomplete") or cur.get("periods_incomplete"))
-                _absorb(chart_query.paged_rows(cur.get(interval_key)), "coarse")
-                _absorb(chart_query.paged_rows(cur.get("pratyantardashas")), "fine")
-                _absorb(chart_query.paged_rows(cur.get("running_periods")), "running")
-                sections = (cur.get(interval_key), cur.get("pratyantardashas"), cur.get("running_periods"))
-                if any(isinstance(section, dict) and not section.get("complete")
-                       and not section.get("next_cursor") for section in sections):
-                    incomplete = True
-                cursors = [
-                    int(section["next_cursor"])
-                    for section in sections
-                    if (isinstance(section, dict) and not section.get("complete")
-                        and section.get("next_cursor"))
-                ]
-                if not cursors:
-                    break
-                next_page = max(cursors)
-                if next_page <= page:
-                    incomplete = True
-                    break
-                page = next_page
-        hit = bool(wanted & active_lords)
-        status = "met" if hit else "unknown" if incomplete or not active_lords else "failed"
-        detail = f"Active {system} lords {sorted(active_lords)} vs required {sorted(wanted)}."
-        if incomplete:
+                    "detail": f"Unsupported period system: {system}.", "paths": []}
+        identity = pred.get("identity", "lord")
+        if identity == "sign" and system != "narayana":
+            raise ValueError("Sign selectors require a sign-dasha system.")
+        names = pred.get("lords", ())
+        chain = pred.get("chain")
+        if chain is None and not names:
+            raise ValueError("A dasha predicate requires lords or an ordered chain.")
+        res, facts, pages_complete = chart_query.query_period_facts(
+            doc, system=system, start=pred.get("start"), end=pred.get("end"), date=pred.get("date"))
+        scope = res["date_scope"]
+        if res["availability"] != "available" or not pages_complete:
+            return {"status": "unknown", "kind": "computed", "op": op,
+                    "detail": f"{system} evidence unavailable or incomplete during paging ({res['availability']}).", "paths": []}
+        report = timing_contract.assess(
+            facts, scope["requested_start"], scope["requested_end"], scope["required_period_depth"],
+            lords=names, level=pred.get("level"), chain=chain, identity=identity,
+            quantifier=pred.get("quantifier", "any"))
+        if (report["status"] == "failed" and scope.get("invalid_depth_declarations")
+                and pred.get("level") is None and chain is None):
+            report["status"] = "unknown"
+        detail = (f"Active {system} {identity}s {report['active_names']} vs required {list(chain or names)}. "
+                  f"Quantifier={report['quantifier']}; requested depth={report['requested_depth']}; "
+                  f"proven depth={report['proven_depth']}.")
+        if report["conflicts"]:
+            detail += " Contradictory timing evidence; no decisive judgment."
+        elif not report["complete"]:
             detail += " Some required period data is missing or incomplete."
-        paths = matched_paths if hit else checked_paths
-        if not paths:
-            source = res["evidence_path"]
-            paths = source if isinstance(source, list) else [source]
-        return {"status": status, "kind": "computed", "op": op,
-                "detail": detail, "paths": paths}
+        return {**report, "kind": "computed", "op": op, "detail": detail,
+                "snapshot_sha256": scope.get("snapshot_sha256"), "system": system,
+                "window": {"start": scope["requested_start"], "end": scope["requested_end"]}}
 
     # Direct scalar path predicates (with strict error/null guard!)
     if op in ("path_equals", "path_in", "path_gte", "path_lte"):

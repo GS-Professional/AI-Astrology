@@ -15,6 +15,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from tools import timing_contract
+
 SIGNS: tuple[str, ...] = (
     "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
     "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
@@ -524,67 +526,14 @@ def _parse_factor(raw_factor: str) -> tuple[str, str]:
     raise ValueError(f"Unsupported factor {raw_factor!r}. Run chart-query --discover to see supported factors and aliases.")
 
 
-def _timing_bound(value: Any, *, inclusive_day: bool = False):
-    """Parse local engine timestamps without truncating a clock time.
-
-    Date-only query ends and legacy date-only period ends are inclusive days.
-    Engine timestamps (including 00:00) are exclusive interval ends.
-    """
-    from datetime import datetime, timedelta
-
-    if not isinstance(value, str) or not value:
-        return None
-    try:
-        stamp = datetime.fromisoformat(value)
-        if stamp.tzinfo is not None:
-            return None  # engine timestamps are local, not offset-aware
-        return stamp + timedelta(days=1) if inclusive_day and len(value) == 10 else stamp
-    except (ValueError, OverflowError):
-        return None
-
-
-def _timing_span(start: Any, end: Any, *, inclusive_day_end: bool = True):
-    lo = _timing_bound(start)
-    hi = _timing_bound(end, inclusive_day=inclusive_day_end)
-    return (lo, hi) if lo is not None and hi is not None and lo < hi else None
+_timing_bound = timing_contract.bound
+_timing_span = timing_contract.span
 
 
 def _interval_overlaps(row_start: str, row_end: str, q_start: str, q_end: str) -> bool:
     row = _timing_span(row_start, row_end)
     query = _timing_span(q_start, q_end)
     return bool(row and query and row[0] < query[1] and query[0] < row[1])
-
-
-def _timing_coverage(rows: list[dict[str, Any]], q_start: str | None,
-                     q_end: str | None, depth: int) -> bool:
-    """Prove full interval coverage at the required hierarchy depth.
-
-    Every accepted row must carry a complete chain at its own level.
-    A deeper complete chain also establishes its ancestor lords. The
-    union of half-open spans must cover the query with no holes.
-    """
-    query = _timing_span(q_start, q_end)
-    if not query or depth < 1:
-        return False
-    spans = []
-    for row in rows:
-        chain = row.get("coverage_chain")
-        level = row.get("level")
-        if (not isinstance(level, int) or level < depth
-                or not isinstance(chain, (list, tuple)) or len(chain) != level
-                or any(not isinstance(name, str) or not name.strip() for name in chain)):
-            continue
-        span = _timing_span(row.get("start"), row.get("end"))
-        if span and span[0] < query[1] and query[0] < span[1]:
-            spans.append(span)
-    covered = query[0]
-    for lo, hi in sorted(spans):
-        if lo > covered:
-            return False
-        covered = max(covered, hi)
-        if covered >= query[1]:
-            return True
-    return False
 
 
 def _hierarchy_depth(rows: Any, minimum: int = 1) -> int:
@@ -614,13 +563,56 @@ def _running_rows(running: Any, q_start: str | None, q_end: str | None,
                 signs.append(match.group(1) if match else raw)
                 lords.append(match.group(2) if match else None)
             normalized.update(sign_chain=signs, lord_chain=lords)
+        normalized["period_fact"] = timing_contract.fact(normalized, system="narayana" if narayana else "vimshottari", section="running")
         result.append(normalized)
     return result
 
 
-def _running_coverage_rows(rows: list[dict[str, Any]], *, narayana: bool = False) -> list[dict[str, Any]]:
-    return [{**row, "coverage_chain": row.get("lord_chain" if narayana else "lords")}
-            for row in rows]
+def _period_scope(doc, scope, rows, declarations, observed, minimum):
+    depth, declared, invalid = timing_contract.required_depth(declarations, observed, minimum)
+    facts = [row["period_fact"] for row in rows]
+    report = timing_contract.assess(facts, scope["requested_start"], scope["requested_end"], depth)
+    incomplete = not report["complete"] or bool(invalid)
+    scope.update(required_period_depth=depth, depth_declarations=declared,
+                 invalid_depth_declarations=invalid, available_period_depth=report["available_depth"],
+                 proven_period_depth=report["proven_depth"], periods_incomplete=incomplete,
+                 period_conflicts=report["conflicts"], snapshot_sha256=timing_contract.digest(doc),
+                 predicate_semantics="any-level occurrence unless a level, ordered chain or whole-window selector is specified")
+    return incomplete
+
+
+def query_period_facts(doc, *, system, date=None, start=None, end=None):
+    """Reassemble all public pages, rejecting a stale or stalled continuation."""
+    first = query_chart(doc, factor=system, date=date, start=start, end=end)
+    if first["availability"] != "available":
+        return first, [], False
+    digest = first["date_scope"].get("snapshot_sha256")
+    facts = []
+    current, page = first, 1
+    while True:
+        if current["availability"] != "available" or current["date_scope"].get("snapshot_sha256") != digest:
+            return first, facts, False
+        value = current["value"]
+        if isinstance(value, list):
+            rows = value
+            sections = []
+        elif isinstance(value, dict):
+            sections = [value.get(k) for k in ("overlapping_antardashas", "overlapping_periods",
+                       "pratyantardashas", "calendar_ancestor_periods", "running_periods")]
+            rows = [r for section in sections for r in paged_rows(section)]
+        else:
+            return first, facts, False
+        for row in rows:
+            if not isinstance(row.get("period_fact"), dict):
+                return first, facts, False
+            facts.append(row["period_fact"])
+        pending = [s for s in sections if isinstance(s, dict) and not s.get("complete")]
+        if not pending:
+            return first, facts, True
+        if any(s.get("next_cursor") != page + 1 for s in pending):
+            return first, facts, False
+        page += 1
+        current = query_chart(doc, factor=system, date=date, start=start, end=end, page=page)
 
 
 def _paged(rows: list[dict[str, Any]], page_size: int, *, page: int = 1) -> dict[str, Any]:
@@ -1096,16 +1088,19 @@ def query_chart(
         fine_key = next((k for k in ("calendar", "pratyantardasha", "rows") if k in fd), None)
         source = fd.get(fine_key) if fine_key else None
         fine_rows = []
-        calendar_coverage = []
+        calendar_ancestors = []
         overlaps = []
         if q_s and q_e:
             overlaps = [
                 {"mahadasha": r.get("mahadasha"), "antardasha": r.get("antardasha"),
                  "start": r.get("start"), "end": r.get("end"),
-                 "evidence_path": f"dasha.vimsottari_timeline[{i}]"}
+                 "evidence_path": f"dasha.vimsottari_timeline[{i}]",
+                 "variant": r.get("variant"), "profile_id": r.get("profile_id")}
                 for i, r in enumerate(timeline)
                 if isinstance(r, dict) and _interval_overlaps(r.get("start"), r.get("end"), q_s, q_e)
             ]
+            for row in overlaps:
+                row["period_fact"] = timing_contract.fact(row, system="vimshottari", section="coarse")
             # Calendar rows are clipped to the prepared window. Never use
             # period_start/period_end to invent coverage outside that window.
             query_span = _timing_span(q_s, q_e)
@@ -1132,35 +1127,37 @@ def query_chart(
                     # actual bounded interval used by the coverage check.
                     row = {**r, "chain": chain, "level": level,
                            "evidence_path": f"fine_dasha.{fine_key}[{i}]"}
-                    calendar_coverage.append({**row, "coverage_chain": chain,
-                                              "start": span[0].isoformat(), "end": span[1].isoformat()})
+                    row["period_fact"] = timing_contract.fact(row, system="vimshottari", section="fine", effective_span=span)
                     if fine_key != "calendar" or level not in (1, 2) or not overlaps:
                         fine_rows.append(row)
-        # The declared calendar depth is a requirement, not a count of
-        # whatever rows survived filtering. Legacy calendars have no depth.
-        declared = fd.get("depth")
-        valid_declared = isinstance(declared, int) and not isinstance(declared, bool) and declared > 0
-        minimum = declared if valid_declared else (3 if timeline or fine_key else 1)
-        depth = max(_hierarchy_depth(source, minimum), _hierarchy_depth(running))
-        if fine_key != "calendar":
-            depth = max([depth] + [r["level"] for r in fine_rows if isinstance(r.get("level"), int)])
-        coverage = ([{**row, "level": 2, "coverage_chain": [row.get("mahadasha"), row.get("antardasha")]}
-                     for row in overlaps] + calendar_coverage + _running_coverage_rows(served))
-        incomplete = not _timing_coverage(coverage, q_s, q_e, depth)
-        if "depth" in fd and not valid_declared:
-            incomplete = True
-        scope.update(required_period_depth=depth, periods_incomplete=incomplete)
+                    else:
+                        calendar_ancestors.append(row)
+        declarations = {}
+        if "depth" in fd:
+            declarations["fine_dasha.depth"] = fd["depth"]
+        if "running_depth" in dasha:
+            declarations["dasha.running_depth"] = dasha["running_depth"]
+        observed = max(_hierarchy_depth(source), _hierarchy_depth(running),
+                       max([1] + [r["period_fact"]["level"] for r in fine_rows + calendar_ancestors]))
+        minimum = 3 if timeline or fine_key else 1
+        # An explicit shallow calculation is not automatically a request for depth three.
+        if timing_contract.positive_depth(fd.get("depth")) or timing_contract.positive_depth(dasha.get("running_depth")):
+            minimum = 2 if timeline else 1
+        incomplete = _period_scope(doc, scope, overlaps + fine_rows + calendar_ancestors + served,
+                                   declarations, observed, minimum)
         if overlaps or fine_rows:
             value = {"overlapping_antardashas": _paged(overlaps, 8, page=page),
                      "fine_periods_incomplete": incomplete}
             if fine_rows:
                 value["pratyantardashas"] = _paged(fine_rows, 12, page=page)
+            if calendar_ancestors:
+                value["calendar_ancestor_periods"] = _paged(calendar_ancestors, 12, page=page)
             if served:
                 value["running_periods"] = _paged(served, 8, page=page)
             sources = []
             if overlaps:
                 sources.append("dasha.vimsottari_timeline")
-            if fine_rows:
+            if fine_rows or calendar_ancestors:
                 sources.append(f"fine_dasha.{fine_key}")
             if served:
                 sources.append("dasha.running_vimsottari")
@@ -1196,7 +1193,6 @@ def query_chart(
         running = nar.get("running")
         served = _running_rows(running, q_s, q_e, "narayana.running", narayana=True)
         hits = []
-        coverage = _running_coverage_rows(served, narayana=True)
         query_span = _timing_span(q_s, q_e)
         if query_span:
             for i, r in enumerate(rows):
@@ -1206,7 +1202,10 @@ def query_chart(
                 # known boundary; an open final row proves its start only.
                 next_row = rows[i + 1] if i + 1 < len(rows) else None
                 next_start = next_row.get("start") if isinstance(next_row, dict) else None
-                end_at = r.get("end") or next_start
+                # An inferred boundary is an exclusive instant even when
+                # its source is a date-only start at midnight.
+                inferred = _timing_bound(next_start) if not r.get("end") else None
+                end_at = r.get("end") or (inferred.isoformat() if inferred is not None else None)
                 stamp = _timing_bound(r.get("start"))
                 start_known = (not end_at and stamp is not None and query_span[0] <= stamp < query_span[1])
                 if not (start_known or _interval_overlaps(r.get("start"), end_at, q_s, q_e)):
@@ -1214,16 +1213,12 @@ def query_chart(
                 row = {**r, "end": end_at,
                        "evidence_path": f"narayana.antardasha_timeline[{i}]",
                        **({"end_evidence_path": f"narayana.antardasha_timeline[{i + 1}].start"}
-                          if not r.get("end") and next_start else {})}
+                          if inferred is not None else {})}
+                row["period_fact"] = timing_contract.fact(row, system="narayana", section="coarse")
                 hits.append(row)
-                if row.get("maha_sign") and row.get("antar_sign"):
-                    coverage.append({**row, "level": 2,
-                                     "coverage_chain": [row.get("maha_lord"), row.get("antar_lord")]})
-        declared = nar.get("depth")
-        depth = max(_hierarchy_depth(running, 2 if rows else 1),
-                    declared if isinstance(declared, int) and declared > 0 else 1)
-        incomplete = not _timing_coverage(coverage, q_s, q_e, depth)
-        scope.update(required_period_depth=depth, periods_incomplete=incomplete)
+        declarations = {f"narayana.{key}": nar[key] for key in ("running_depth", "depth") if key in nar}
+        incomplete = _period_scope(doc, scope, hits + served, declarations,
+                                   _hierarchy_depth(running), 2 if rows else 1)
         conv = {"dasha_system": "Narayana Rasi Dasha (sign-based)"}
         # Do not let a partial or non-overlapping timeline suppress running
         # periods. Both sources contribute, each with its own pagination.

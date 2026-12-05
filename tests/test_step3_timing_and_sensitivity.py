@@ -463,11 +463,11 @@ class TestStep3TimingAndSensitivity(unittest.TestCase):
         from astro import resolve_path
         rows = [
             {"mahadasha": f"M{i}", "antardasha": f"A{i}",
-             "start": f"2026-01-{1 + i:02d}", "end": f"2026-01-{2 + i:02d}"}
+             "start": f"2026-01-{1 + i:02d} 00:00", "end": f"2026-01-{2 + i:02d} 00:00"}
             for i in range(14)
         ]
         rows[9] = {"mahadasha": "Mars", "antardasha": "Jupiter",
-                   "start": "2026-01-10", "end": "2026-01-11"}
+                   "start": "2026-01-10 00:00", "end": "2026-01-11 00:00"}
         doc = {
             "__meta__": {"chart_id": "syn-page", "reference_date": "2026-01-01"},
             "__query__": {"reference_date": "2026-01-01",
@@ -512,8 +512,8 @@ class TestStep3TimingAndSensitivity(unittest.TestCase):
         ]
         fine = [
             {"level": 3, "lords": ["Mars", "Venus", "Saturn" if i == 12 else f"L{i}"],
-             "chidra": False, "start": f"2026-01-{1 + i:02d}",
-             "end": f"2026-01-{2 + i:02d}",
+             "chidra": False, "start": f"2026-01-{1 + i:02d} 00:00",
+             "end": f"2026-01-{2 + i:02d} 00:00",
              "period_start": f"2026-01-{1 + i:02d}", "period_end": f"2026-01-{2 + i:02d}"}
             for i in range(13)
         ]
@@ -750,6 +750,85 @@ class TestStep3TimingAndSensitivity(unittest.TestCase):
         self.assertEqual(evaluate_predicate(pred, doc, astro.resolve_path)["status"], "unknown")
         # The same damaged calendar can still prove a different day.
         self.assertEqual(evaluate_predicate({**pred, "date": "2027-02-14"},
+                                            doc, astro.resolve_path)["status"], "failed")
+
+    def test_inferred_narayana_midnight_is_exclusive(self):
+        from tools.rule_eval import evaluate_predicate
+        for suffix in ("", " 00:00"):
+            doc = {"narayana": {"antardasha_timeline": [
+                {"maha_sign": "Aries", "maha_lord": "Mars", "antar_sign": "Aries", "antar_lord": "Mars", "start": "2026-01-01" + suffix},
+                {"maha_sign": "Taurus", "maha_lord": "Venus", "antar_sign": "Libra", "antar_lord": "Venus", "start": "2026-01-02" + suffix},
+                {"maha_sign": "Taurus", "maha_lord": "Venus", "antar_sign": "Gemini", "antar_lord": "Mercury", "start": "2026-01-03" + suffix},
+            ]}}
+            pred = {"op": "dasha_lord_active", "system": "narayana", "lords": ["Mars"]}
+            prior = evaluate_predicate({**pred, "date": "2026-01-01"}, doc, astro.resolve_path)
+            self.assertEqual(prior["status"], "met")
+            self.assertIn("narayana.antardasha_timeline[1].start", prior["paths"])
+            self.assertEqual(evaluate_predicate({**pred, "date": "2026-01-02"}, doc, astro.resolve_path)["status"], "failed")
+            self.assertEqual(evaluate_predicate({**pred, "date": "2026-01-03"}, doc, astro.resolve_path)["status"], "unknown")
+            last = evaluate_predicate({**pred, "date": "2026-01-03", "lords": ["Mercury"]}, doc, astro.resolve_path)
+            self.assertEqual(last["status"], "met")
+            self.assertTrue(last["matches"][0]["start_only"])
+            self.assertEqual(evaluate_predicate({**pred, "date": "2026-01-03", "lords": ["Mercury"], "quantifier": "whole"}, doc, astro.resolve_path)["status"], "unknown")
+
+    def test_running_depth_declarations_and_shallow_selector(self):
+        from tools.rule_eval import evaluate_predicate
+        for system, section, key, chain in (
+            ("vimshottari", "dasha", "running_vimsottari", {"lords": ["Sun"]}),
+            ("narayana", "narayana", "running", {"signs": ["Leo(Sun)"]}),
+        ):
+            doc = {section: {"running_depth": 4, key: [
+                {"level": 1, **chain, "start": "2026-01-01", "end": "2026-01-01"}
+            ]}}
+            pred = {"op": "dasha_lord_active", "system": system, "lords": ["Jupiter"], "date": "2026-01-01"}
+            res = evaluate_predicate(pred, doc, astro.resolve_path)
+            self.assertEqual((res["status"], res["requested_depth"], res["proven_depth"]), ("unknown", 4, 1))
+            self.assertEqual(evaluate_predicate({**pred, "level": 1}, doc, astro.resolve_path)["status"], "failed")
+            self.assertEqual(evaluate_predicate({**pred, "lords": ["Sun"]}, doc, astro.resolve_path)["status"], "met")
+        doc["narayana"]["depth"] = 2
+        self.assertEqual(evaluate_predicate(pred, doc, astro.resolve_path)["requested_depth"], 4)
+
+    def test_timing_conflicts_gaps_quantifiers_and_ordered_chain(self):
+        from tools.rule_eval import evaluate_predicate
+        for system, section, key in (("vimshottari", "dasha", "running_vimsottari"), ("narayana", "narayana", "running")):
+            def row(lord, start, end):
+                chain = {"lords": ["Sun", lord]} if system == "vimshottari" else {"signs": ["Leo(Sun)", ("Cancer(Moon)" if lord == "Moon" else "Aries(Mars)")]}
+                return {"level": 2, **chain, "start": start, "end": end}
+            a = row("Moon", "2026-01-01 00:00", "2026-01-01 12:00")
+            b = row("Mars", "2026-01-01 12:00", "2026-01-02 00:00")
+            doc = {section: {"running_depth": 2, key: [a, b]}}
+            pred = {"op": "dasha_lord_active", "system": system, "lords": ["Mars"], "date": "2026-01-01"}
+            run = lambda **kw: evaluate_predicate({**pred, **kw}, doc, astro.resolve_path)
+            self.assertEqual(run()["status"], "met")
+            self.assertEqual(run(quantifier="whole")["status"], "failed")
+            self.assertEqual(run(level=1)["status"], "failed")
+            self.assertEqual(run(lords=["Sun"], quantifier="whole")["status"], "met")
+            ordered = {k: v for k, v in pred.items() if k != "lords"}
+            self.assertEqual(evaluate_predicate({**ordered, "chain": ["Sun", "Mars"]}, doc, astro.resolve_path)["status"], "met")
+            self.assertEqual(evaluate_predicate({**ordered, "chain": ["Mars", "Sun"]}, doc, astro.resolve_path)["status"], "failed")
+            b["start"] = "2026-01-01 12:01"
+            self.assertEqual(run(lords=["Jupiter"])["status"], "unknown")
+            b["start"] = "2026-01-01 11:59"
+            self.assertEqual(run()["status"], "unknown")
+            self.assertTrue(run()["conflicts"])
+            self.assertEqual(run(lords=["Sun"], level=1)["status"], "met")
+            doc[section][key] = [a, deepcopy(a), row("Moon", "2026-01-01 12:00", "2026-01-02 00:00")]
+            self.assertEqual(run(lords=["Moon"], quantifier="whole")["status"], "met")
+            self.assertEqual(run(lords=["Jupiter"])["status"], "failed")
+
+    def test_predicate_paths_replay_through_dated_verifier(self):
+        from tools.rule_eval import evaluate_predicate
+        doc = self._actual_timing_fixture()
+        pred = {"op": "dasha_lord_active", "lords": ["Mercury"], "date": "2027-02-14", "level": 3, "quantifier": "whole"}
+        result = evaluate_predicate(pred, doc, astro.resolve_path)
+        self.assertEqual(result["status"], "met")
+        self.assertIn("fine_dasha.calendar[1].lords[2]", result["paths"])
+        window = (date(2027, 2, 14), date(2027, 2, 14))
+        self.assertEqual(reading_method.dated_support(doc, "fine_dasha.calendar[1]", window, astro.resolve_path),
+                         ("period", ("vimshottari", ["Rahu", "Sun", "Mercury"])))
+        self.assertTrue(any(reading_method.dated_support(doc, path, window, astro.resolve_path)
+                            for path in result["paths"]))
+        self.assertEqual(evaluate_predicate({**pred, "lords": ["Venus"], "date": "2027-02-04", "level": 2},
                                             doc, astro.resolve_path)["status"], "failed")
 
 
