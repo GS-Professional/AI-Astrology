@@ -135,7 +135,8 @@ def discover_capabilities() -> dict[str, Any]:
             {"syntax": "shadbala:<planet>", "description": "Sixfold planetary strength (rupas, required minimum, ratio, meets_minimum)", "date_required": False},
             {"syntax": "vimshottari", "description": "Running Vimshottari MD/AD/PD at --date or overlapping --start..--end", "date_required": "optional (uses query date/window if omitted)"},
             {"syntax": "narayana", "description": "Active Narayana sign-period MD/AD at --date or overlapping --start..--end", "date_required": "optional"},
-            {"syntax": "transit:<planet>", "description": "Sidereal transit sign, house from natal Moon & Lagna, Gochara favorability, and Vedha obstruction check (PHALA:L001630)", "date_required": "optional (matches transit date or window)"},
+            {"syntax": "transit:<planet>", "description": "Sidereal transit sign, house from natal Moon & Lagna, Gochara favorability, and Vedha obstruction check (PHALA:L001630)", "date_required": "optional (exact snapshot date only)"},
+            {"syntax": "transit_window:<exact spec>", "description": "Overlapping windows from an exact prepared transit search; not a placement", "date_required": "optional"},
             {"syntax": "sav:<1..12|sign>", "description": "Sarvashtakavarga bindus for a house or sign", "date_required": False},
             {"syntax": "arudha:<AL|UL|A1..A12>", "description": "Parashari Bhava Arudha sign and lord", "date_required": False},
             {"syntax": "karaka:<AK|AmK|DK|PK|...>", "description": "Chara Karaka planet and its placement", "date_required": False},
@@ -227,14 +228,23 @@ def _base_convention(doc: dict[str, Any], extra: dict[str, Any] | None = None) -
     meta = doc.get("__meta__") or {}
     q = doc.get("__query__") or {}
     settings = q.get("settings") or {}
-    conv: dict[str, Any] = {
-        "ayanamsa": meta.get("ayanamsa") or settings.get("ayanamsa") or "LAHIRI",
-        "nodes": meta.get("node_mode") or settings.get("nodes") or "True",
-        "houses": settings.get("houses") or "whole-sign",
-        "calculation_version": meta.get("calculation_version"),
-    }
+    conv: dict[str, Any] = {}
+    provenance = {}
+    for field, keys in (("ayanamsa", ("ayanamsa",)), ("nodes", ("nodes", "node_mode")),
+                        ("houses", ("houses",)), ("calculation_version", ("calculation_version",))):
+        candidates = [(meta.get(k), f"__meta__.{k}") for k in keys]
+        candidates.extend((settings.get(k), f"__query__.settings.{k}") for k in keys)
+        present = [(value, path) for value, path in candidates if value is not None and value != ""]
+        conv[field] = present[0][0] if present else None
+        provenance[field] = {"status": "recorded", "path": present[0][1]} if present else {"status": "unknown"}
+        if any(v != conv[field] for v, _ in present[1:]):
+            provenance[field] = {"status": "conflict", "alternatives": [{"value": v, "path": p} for v,p in present]}
+            conv[field] = None
+    conv["provenance"] = provenance
     if extra:
         conv.update(extra)
+        for key in extra:
+            provenance.setdefault(key, {"status": "method_description"})
     return conv
 
 
@@ -713,7 +723,7 @@ def _check_date_scope(doc: dict[str, Any], date: str | None, start: str | None, 
     """Validate requested date/interval against the document's computed timing window / reference date."""
     meta = doc.get("__meta__") or {}
     q = doc.get("__query__") or {}
-    ref_date = str(q.get("reference_date") or meta.get("reference_date") or (doc.get("transits") or {}).get("date") or "")[:10]
+    ref_date = str(q.get("reference_date") or meta.get("reference_date") or meta.get("now_reference_date") or (doc.get("transits") or {}).get("date") or "")[:10]
     tw = q.get("timing_window") or q.get("window") or meta.get("timing_window") or {}
     w_start = str(tw.get("start") or "")[:10]
     w_end = str(tw.get("end") or "")[:10]
@@ -726,8 +736,8 @@ def _check_date_scope(doc: dict[str, Any], date: str | None, start: str | None, 
         "document_reference_date": ref_date or None,
         "document_window": {"start": w_start, "end": w_end} if w_start and w_end else None,
     }
-    if req_start and req_end and req_end < req_start:
-        return False, scope, f"Invalid interval: end {req_end} precedes start {req_start}."
+    if req_start and req_end and not _timing_span(req_start, req_end):
+        return False, scope, f"Invalid local interval: {req_start}..{req_end}."
     return True, scope, None
 
 
@@ -744,6 +754,8 @@ def query_chart(
     expand_counter: bool = False,
 ) -> dict[str, Any]:
     """Execute one compact, deterministic factor query against a chart or query evidence pack."""
+    if not isinstance(page, int) or isinstance(page, bool) or page < 1:
+        raise ValueError("page must be a positive integer")
     canon_frame = _normalize_frame(frame)
     kind, raw_arg = _parse_factor(factor)
     chart_id = _chart_owner(doc)
@@ -1055,20 +1067,43 @@ def query_chart(
         planet = _normalize_planet(raw_arg)
         if not planet or planet in ("Rahu", "Ketu"):
             raise ValueError(f"Shadbala is computed for the seven classical planets (Sun..Saturn); got {raw_arg!r}.")
-        sb = ((doc.get("strengths") or {}).get("shad_bala_summary")
-              or (doc.get("strength_full") or {}).get("shad_bala_summary"))
-        sb_root = "strengths.shad_bala_summary" if (doc.get("strengths") or {}).get("shad_bala_summary") else "strength_full.shad_bala_summary"
-        if not sb:
-            return _reply(canonical_factor=f"shadbala:{planet}", value=None, availability="missing_section", evidence_path=sb_root)
-        val = {
-            "planet": planet,
-            "total_rupas": (sb.get("total_rupas_by_planet") or {}).get(planet),
-            "required_minimum_rupas": (sb.get("required_minimum_rupas_by_planet") or {}).get(planet),
-            "strength_ratio": (sb.get("strength_ratio_by_planet") or {}).get(planet),
-            "meets_required_minimum": (sb.get("meets_required_minimum") or {}).get(planet),
-        }
-        return _reply(canonical_factor=f"shadbala:{planet}", value=val, availability="available",
-                      evidence_path=f"{sb_root}.strength_ratio_by_planet.{planet}",
+        import math
+        summaries = [(name, (doc.get(name) or {}).get("shad_bala_summary"))
+                     for name in ("strengths", "strength_full")]
+        fields = {"total_rupas": "total_rupas_by_planet",
+                  "required_minimum_rupas": "required_minimum_rupas_by_planet",
+                  "strength_ratio": "strength_ratio_by_planet",
+                  "meets_required_minimum": "meets_required_minimum"}
+        # A summary is one calculation profile; never splice missing fields
+        # from another summary without explicit matching profile provenance.
+        candidates = []
+        for name, summary in summaries:
+            if not isinstance(summary, dict):
+                continue
+            vals, paths, states = {}, {}, {}
+            for output, source in fields.items():
+                table = summary.get(source)
+                value = table.get(planet) if isinstance(table, dict) else None
+                valid = (isinstance(value, bool) if output == "meets_required_minimum" else
+                         isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value))
+                vals[output] = value if valid else None
+                states[output] = "available" if valid else ("invalid" if value is not None else "missing")
+                if valid:
+                    paths[output] = f"{name}.shad_bala_summary.{source}.{planet}"
+            candidates.append((vals, paths, states))
+        available = [c for c in candidates if c[1]]
+        if not available:
+            return _reply(canonical_factor=f"shadbala:{planet}", value=None,
+                          availability="missing_section", evidence_path="strengths.shad_bala_summary",
+                          note="No valid Shadbala field for the requested planet.")
+        vals, paths, states = available[0]
+        conflicts = [field for field in paths if any(field in other_paths and other_vals[field] != vals[field]
+                     for other_vals, other_paths, _ in available[1:])]
+        status = "conflicting_data" if conflicts else "available" if len(paths) == len(fields) else "partial"
+        return _reply(canonical_factor=f"shadbala:{planet}",
+                      value={"planet": planet, **vals, "field_availability": states,
+                             "field_paths": paths, "conflicting_fields": conflicts},
+                      availability=status, evidence_path=list(paths.values()),
                       extra_conv={"strength_system": "Parashari Shadbala (BPHS Ch. 27)"})
 
     # --- VIMSHOTTARI ---
@@ -1241,6 +1276,52 @@ def query_chart(
         return _reply(canonical_factor="narayana", value=None, availability="missing_section",
                       evidence_path="narayana", date_scope=scope)
 
+    # --- TRANSIT SEARCH PREDICATE WINDOWS (not planetary placements) ---
+    if kind == "transit_window":
+        ok, scope, err = _check_date_scope(doc, date, start, end)
+        if not ok:
+            return _reply(canonical_factor=f"transit_window:{raw_arg}", value=None,
+                          availability="wrong_date_scope", evidence_path="transit_search", date_scope=scope, note=err)
+        searched = (doc.get("transit_search") or {}).get("queries") or []
+        query_span = _timing_span(scope["requested_start"], scope["requested_end"])
+        matched = [(i, query) for i, query in enumerate(searched)
+                   if isinstance(query, dict) and query.get("spec") == raw_arg]
+        if not matched or not query_span:
+            return _reply(canonical_factor=f"transit_window:{raw_arg}", value=None,
+                          availability="missing_section", evidence_path="transit_search.queries", date_scope=scope,
+                          note="No exact prepared transit search specification or requested interval.")
+        windows, searches = [], []
+        complete = False
+        for i, query in matched:
+            root = f"transit_search.queries[{i}]"
+            scan = _timing_span(query.get("from"), query.get("to"), inclusive_day_end=False)
+            search_rows = query.get("windows")
+            valid_scan = bool(scan and isinstance(search_rows, list) and "__error__" not in query)
+            searches.append({"path": root, "from": query.get("from"), "to": query.get("to"),
+                             "step_days": query.get("step_days"), "valid_scan": valid_scan})
+            if valid_scan and scan[0] <= query_span[0] and scan[1] >= query_span[1]:
+                complete = True
+            if not valid_scan:
+                continue
+            for j, row in enumerate(search_rows):
+                if not isinstance(row, dict):
+                    complete = False
+                    continue
+                bounds = _timing_span(row.get("start"), row.get("end"), inclusive_day_end=False)
+                if not bounds:
+                    complete = False
+                    continue
+                lo, hi = max(bounds[0], scan[0], query_span[0]), min(bounds[1], scan[1], query_span[1])
+                if lo < hi:
+                    windows.append({**row, "matched_start": lo.isoformat(), "matched_end": hi.isoformat(),
+                                    "evidence_path": f"{root}.windows[{j}]"})
+        status = "available" if complete else "partial" if windows else "wrong_date_scope"
+        return _reply(canonical_factor=f"transit_window:{raw_arg}",
+                      value={"spec": raw_arg, "windows": _paged(windows, 12, page=page),
+                             "searches": searches, "scan_covers_interval": complete,
+                             "semantics": "sampled predicate windows, not planet placements or continuous numerical certification"},
+                      availability=status, evidence_path=[s["path"] for s in searches], date_scope=scope)
+
     # --- TRANSIT (WITH CLASSICAL GOCHARA VEDHA CHECK FROM PHALA:L001630!) ---
     if kind == "transit":
         planet = _normalize_planet(raw_arg)
@@ -1252,37 +1333,15 @@ def query_chart(
                           evidence_path="transits", date_scope=scope, note=err)
         tr = doc.get("transits") or {}
         tr_date = str(tr.get("date") or "")[:10]
-        # If an explicit date differs from the snapshot date, check transit_search window; never return wrong-date transit!
-        if date and tr_date and date != tr_date:
-            ts = doc.get("transit_search") or {}
-            tw = scope.get("document_window") or {}
-            if not (ts and tw and tw["start"] <= date <= tw["end"]):
-                return _reply(
-                    canonical_factor=f"transit:{planet}", value=None, availability="wrong_date_scope",
-                    evidence_path="transits.date", date_scope=scope,
-                    note=f"Transit snapshot is for {tr_date}, not {date}. Prepare/query with the target date or interval.",
-                )
-        if (start or end) and not (date and date == tr_date):
-            tw = scope.get("document_window") or {}
-            ts = doc.get("transit_search")
-            if tw and (scope["requested_start"] < tw["start"] or scope["requested_end"] > tw["end"]):
-                return _reply(
-                    canonical_factor=f"transit:{planet}", value=None, availability="wrong_date_scope",
-                    evidence_path="transit_search", date_scope=scope,
-                    note=f"Requested interval {scope['requested_start']}..{scope['requested_end']} lies outside prepared window {tw['start']}..{tw['end']}.",
-                )
-            if isinstance(ts, dict):
-                matches = [
-                    r for r in (ts.get("results") or ts.get("matches") or [])
-                    if isinstance(r, dict) and str(r.get("planet") or "").lower() == planet.lower()
-                ]
-                if matches:
-                    return _reply(
-                        canonical_factor=f"transit:{planet}",
-                        value={"interval_matches": matches, "snapshot_date": tr_date},
-                        availability="available", evidence_path="transit_search", date_scope=scope,
-                        extra_conv={"transit_reference": "Sidereal ingress/window scan"},
-                    )
+        # A point placement is only valid on the actual snapshot date.
+        # Search windows are predicate evidence, not a substitute placement.
+        if not (date or start or end):
+            scope["requested_start"] = scope["requested_end"] = tr_date or None
+        if not tr_date or scope["requested_start"] != tr_date or scope["requested_end"] != tr_date:
+            return _reply(canonical_factor=f"transit:{planet}", value=None, availability="wrong_date_scope",
+                          evidence_path="transits.date", date_scope=scope,
+                          note=f"Transit snapshot is for {tr_date or 'an unknown date'}; request a matching point snapshot or transit_window:<exact spec>.")
+
         t_rows = tr.get("transits") or []
         by_planet = {r.get("planet"): (idx, r) for idx, r in enumerate(t_rows) if isinstance(r, dict) and r.get("planet")}
         if planet not in by_planet:
