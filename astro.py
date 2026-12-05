@@ -1926,6 +1926,19 @@ def extend_evidence(args: argparse.Namespace) -> int:
     return 0
 
 
+def browse_snapshot(args: argparse.Namespace) -> int:
+    """Discover every stored JSON field without a technique-specific projection."""
+    from tools.snapshot_browser import browse
+    chart_id = require_chart(args.chart)
+    document, identity = load_access_snapshot(chart_id, args.query, args.dated)
+    if args.snapshot and args.snapshot != identity["sha256"]:
+        raise ValueError("stale_snapshot: the source changed; start a new query.")
+    out = browse(document, identity, pointer=args.pointer, mode=args.mode,
+                 cursor=args.cursor, max_bytes=args.max_bytes, limit=args.limit)
+    print_bounded_json(out, args.max_bytes)
+    return 0
+
+
 def extract_value(args: argparse.Namespace) -> int:
     if getattr(args, "discover", False):
         print(json.dumps(chart_query.discover_capabilities(), ensure_ascii=False, indent=2))
@@ -2695,6 +2708,17 @@ def build_parser() -> argparse.ArgumentParser:
     extract.add_argument("--discover", action="store_true", help="List supported fields, aliases, frames, and date rules")
     extract.add_argument("paths", nargs="*")
     extract.set_defaults(func=extract_value)
+    browser = sub.add_parser("data", help="Browse every computed JSON field with exact pointers and byte-bounded pages")
+    browser.add_argument("--chart")
+    browser.add_argument("--query", help="Optional prepared query snapshot")
+    browser.add_argument("--dated", action="store_true", help="Read the query's dated context")
+    browser.add_argument("--pointer", default="", help="RFC 6901 JSON pointer; empty string is root")
+    browser.add_argument("--mode", choices=("children", "value"), default="children")
+    browser.add_argument("--snapshot", help="Require the exact source SHA-256")
+    browser.add_argument("--cursor", help="Resume the preceding children page with unchanged options")
+    browser.add_argument("--limit", type=int, default=50)
+    browser.add_argument("--max-bytes", type=int, default=16384)
+    browser.set_defaults(func=browse_snapshot)
     include = sub.add_parser("include", help="Add an exact path to a pending query's evidence")
     include.add_argument("--chart")
     include.add_argument("--query", required=True)

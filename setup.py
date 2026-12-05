@@ -36,7 +36,7 @@ def install_swiss_binding():
         raise RuntimeError("Swiss Ephemeris installation failed. Use Python 3.11 with a published wheel or install the platform C/C++ toolchain.") from exc
 
 
-def install_engine():
+def install_engine(local_source=None):
     if not shutil.which("git"):
         raise RuntimeError("Git is required to fetch the pinned PyJHora source.")
     from engine.installation_integrity import MANIFEST_NAME, write_manifest
@@ -45,7 +45,21 @@ def install_engine():
     with tempfile.TemporaryDirectory(prefix="jyotish-engine-") as temp:
         source = Path(temp)
         run("git", "init", "-q", cwd=source)
-        run("git", "fetch", "-q", "--depth", "1", PYJHORA_REPOSITORY, PYJHORA_COMMIT, cwd=source)
+        # A trusted local Git repository or bundle may preserve the pinned
+        # object when the network source is unavailable. Never install the
+        # user's working tree, branch HEAD, or a similarly named PyPI release.
+        origin = PYJHORA_REPOSITORY
+        if local_source is not None:
+            origin = str(Path(local_source).expanduser().resolve(strict=True))
+        env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+        try:
+            # A Git bundle may not support a shallow fetch.
+            shallow = [] if local_source is not None else ["--depth", "1"]
+            run("git", "fetch", "-q", *shallow, origin, PYJHORA_COMMIT, cwd=source, env=env)
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(
+                "Pinned PyJHora commit could not be fetched. Supply a trusted local Git repository "
+                "or bundle containing the exact commit using --pyjhora-source; no version substitution.") from exc
         run("git", "-c", "advice.detachedHead=false", "checkout", "-q", "FETCH_HEAD", cwd=source)
         if run("git", "rev-parse", "HEAD", cwd=source, capture=True).strip() != PYJHORA_COMMIT:
             raise RuntimeError("The fetched PyJHora revision differs from the pinned revision.")
@@ -77,13 +91,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repair", action="store_true", help="Reinstall the engine and rerun checks")
     parser.add_argument("--compute-only", action="store_true", help="Install and test computation without the private reference corpus")
+    parser.add_argument("--pyjhora-source", type=Path, help="Trusted local Git repository or bundle containing the exact pinned commit")
     args = parser.parse_args()
     if not (3, 11) <= sys.version_info[:2] <= (3, 13):
         raise RuntimeError("Use Python 3.11–3.13 with venv and pip available.")
     if not PYTHON.is_file():
         venv.EnvBuilder(with_pip=True).create(VENV)
     import json
-    if not args.repair:
+    if not args.repair and args.pyjhora_source is None:
         status = subprocess.run([PYTHON, ROOT / "astro.py", "status"], capture_output=True, text=True)
         try:
             info = json.loads(status.stdout)
@@ -101,7 +116,7 @@ def main():
     run(PYTHON, "-m", "pip", "install", "--only-binary=:all:", "setuptools==80.9.0", "wheel==0.45.1")
     run(PYTHON, "-m", "pip", "install", "--only-binary=:all:", "-r", ROOT / "requirements.txt")
     install_swiss_binding()
-    install_engine()
+    install_engine(args.pyjhora_source)
     run(PYTHON, "-m", "pip", "check")
     if args.compute_only:
         run(PYTHON, ROOT / "engine" / "selftest.py", "--compute-only")

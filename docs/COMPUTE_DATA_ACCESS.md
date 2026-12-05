@@ -1,0 +1,34 @@
+# Compute-only agent data access
+
+## Snapshot browser
+
+Use `astro.py data` to discover stored JSON values independently of the compact astrology factor projections. It uses the same checked snapshot loader as `extract` and `chart-query`.
+
+Examples (replace CHART with a saved chart ID):
+
+```sh
+python astro.py data --chart CHART
+python astro.py data --chart CHART --pointer /dasha
+python astro.py data --chart CHART --pointer /dasha/vimsottari_timeline --limit 20
+python astro.py data --chart CHART --pointer /core/planets/0 --mode value
+```
+
+The children mode returns descriptors of immediate children, not the entire subtree. Follow each returned pointer; `--mode value` returns the original JSON value. The exact RFC 6901 encoding supports dictionary keys containing dots, square brackets, slash, tilde, empty strings, and Unicode. Zero, false, null, empty containers, and explicit calculation-error objects are distinct. A stored value is not necessarily a verified calculation.
+
+The response carries source snapshot identity, total and returned child counts, completeness and a continuation cursor. Repeat the same request with `--cursor TOKEN` to advance. Changing snapshot, pointer, mode, limit, or byte budget invalidates the cursor. Use `--snapshot SHA256` on subsequent requests when exact snapshot continuity matters. A single oversized value raises an explicit error; drill down into a container or explicitly increase the budget (up to 2,000,000 bytes).
+
+`--query Q0001` selects the prepared evidence snapshot; adding `--dated` selects its bound dated context. Neither silently substitutes the natal chart for a missing consultation.
+
+## Restoring the exact runtime
+
+The initial pinned-compute CI run failed fetching upstream, after installing dependencies. No engine arithmetic executed. If the exact pinned source is retained locally, use:
+
+```sh
+python setup.py --repair --compute-only --pyjhora-source /path/to/trusted/checkout
+```
+
+A Git bundle containing the exact commit can also be supplied. Setup fetches the pinned commit into a temporary repository, checks HEAD, verifies the pinned ephemeris assets and records installed source and binding hashes. It does not trust a local working tree or accept an arbitrary PyPI version as equivalent. A valid local source must actually contain the pinned Git object. The installation manifest is local integrity attestation, not an independent publisher signature.
+
+## Limits
+
+This is an access contract, not a certification of all stored calculations. A full numerical and technique-level audit remains gated on the verified engine and independent reference results. The snapshot browser does not compute omitted sections, search books, or interpret chart data.

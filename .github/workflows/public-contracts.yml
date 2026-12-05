@@ -21,3 +21,6 @@ jobs:
         run: python -m compileall -q astro.py tools tests
       - name: Timing, verifier and public access contracts
         run: python tests/run_tests.py --pattern 'test_step3*' -v
+
+      - name: Generic snapshot browser tests
+        run: python tests/run_tests.py --pattern 'test_snapshot_browser.py' -v

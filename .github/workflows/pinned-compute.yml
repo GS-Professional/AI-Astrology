@@ -22,9 +22,15 @@ jobs:
       - name: Actual Swiss provenance and polar angle contract
         run: .venv/bin/python tests/run_tests.py --pattern 'test_astronomy_contract.py' -v
       - name: Runtime report (reference corpus not required)
+        if: always()
         run: |
-          .venv/bin/python astro.py status > runtime-status.json || test "$?" = 1
-          .venv/bin/python -c 'import json; d=json.load(open("runtime-status.json")); print(json.dumps(d, indent=2)); assert d["compute_ready"]'
+          if [ -x .venv/bin/python ]; then
+            .venv/bin/python astro.py status > runtime-status.json || test "$?" = 1
+            .venv/bin/python -c 'import json; d=json.load(open("runtime-status.json")); print(json.dumps(d, indent=2)); assert d["compute_ready"]'
+          else
+            echo 'Virtual environment not created; see install step.' >&2
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
